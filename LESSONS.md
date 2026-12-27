@@ -99,6 +99,8 @@ which `tools/report.py` rebuilds by itself.
 - A picture-in-picture showcase hides cuts: the frame around it never changes, so the detector reported 0 cuts although the After card has seven scene changes. Crop to the inner card first. _(violet-cutout-worlds)_
 - ChatGPT cut-outs with black clothes or hair came back see-through (only 10 to 34% solid). Ask for lit mid tones and test each cut-out on a plain green page before building. _(violet-cutout-worlds)_
 - Rendering in six parallel parts made a 30 s film in about 25 s, so a full render is cheaper than a long debate over stills. _(violet-cutout-worlds)_
+- Putting two finished videos on one page with ffmpeg shifted the violet. Name the colour matrix on every video input (scale in_color_matrix=bt709), overlay in RGB (format=gbrap / gbrp), then measure the card against the full film: the difference was 0.8 to 2.1 of 255 after the fix. _(violet-cutout-worlds)_
+- A Before and After promo costs almost nothing once the film exists: one page image, two rounded masks and one ffmpeg command made a 30 s video in about 6 seconds. Offer it with every talking-head rebuild. _(violet-cutout-worlds)_
 
 ## What works in videos
 
@@ -110,7 +112,7 @@ which `tools/report.py` rebuilds by itself.
 - The ask comes at about three quarters, after the payoff, and gets its own layout and its own animation.
 - Measured phrase starts were within about 0.1-0.25 s of the known beat times once snapped to the sound; raw whisper times were off by up to 0.4 s.
 
-### Chat fake-out, then website reveal (riyam_design)
+### Chat fake-out, then website reveal
 
 - A video with no voice and no face can hold attention for 29 s if a question is asked on screen in the first 3 s and answered late (here 6.7 s later).
 - The wait is the content: 6 of 29 seconds show almost nothing moving. Do not fill a suspense hold with extra animation.
@@ -120,7 +122,7 @@ which `tools/report.py` rebuilds by itself.
 - The music level follows the story (dip during the wait, full on the reveal). We can do this with a gain envelope on our generated bed.
 - The proof is the real product: the showcase is just the page being scrolled, 14 s, no cuts.
 
-### Kinetic-type explainer with voiceover: the SCRIPT method (the_fxj)
+### Kinetic-type explainer with voiceover: the SCRIPT method
 
 - A faceless explainer can run 41 s when the voice never pauses (181 words a minute) and the picture changes every 2.4 s on average.
 - Hard cuts are saved for chapter changes (5 of them); inside a chapter everything moves by transition. That is why it feels fast but not choppy.
@@ -130,7 +132,7 @@ which `tools/report.py` rebuilds by itself.
 - A comment-keyword ask produced more comments (7,347) than likes (4,945). It only works if every commenter really gets the reply.
 - Structure to reuse: accusation hook, what you do, what it costs, name the fix, how it works, before, after, scope, ask.
 
-### Worked-example explainer in one fixed frame: the missing booking link (addictive.storytelling)
+### Worked-example explainer in one fixed frame: the missing booking link
 
 - A how-to holds together for 46 s when one made-up business carries every step: problem, fix and result all use the same sentence.
 - The problem is told from the customer's side in first person; the fix is told to the owner. The switch is what makes it feel like a story.
@@ -139,7 +141,7 @@ which `tools/report.py` rebuilds by itself.
 - The ask is 'save this', and the caption makes saving worth it. It asks for nothing we could not deliver.
 - This video has 4 likes: we are studying how it is built, not proof that it performs.
 
-### Talking head with words behind the speaker: a 10 s hiring intro (nikhilmotion.vlc)
+### Talking head with words behind the speaker: a 10 s hiring intro
 
 - A plain talking-head take becomes a designed video when the keyword of each phrase is set huge and placed behind the head. That one layer order does most of the work.
 - Record on a plain, evenly lit backdrop with space above the head. It makes the cut-out easy and leaves room for the type.
@@ -148,7 +150,7 @@ which `tools/report.py` rebuilds by itself.
 - Put the only cutaway where the message turns (from who I am to what I want), not at random.
 - About 3 to 5 words on screen per second of speech is the ceiling here, and only one of them is big.
 
-### One ball that never leaves: a voice product film (bezier_lab)
+### One ball that never leaves: a voice product film
 
 - Choose one hero object and give it a job in every scene. That is what lets a film with about ten worlds and 0 cuts feel like one shot.
 - Start every transition from the object or the click. A wipe with an origin feels caused; a wipe from the edge of the screen does not.
@@ -158,7 +160,7 @@ which `tools/report.py` rebuilds by itself.
 - End by turning the last thing on screen into the logo instead of cutting to an end card.
 - This film has no call to action. Ours needs one if it must bring people to the class.
 
-### One card that keeps changing: an AI assistant product film (nelvo.motion)
+### One card that keeps changing: an AI assistant product film
 
 - Tell a whole task with one object: box, button, pill, page. The viewer never has to find the new thing.
 - Show request, material, wait and result, in that order. The wait gets its own calm scene (1.7 s) because it builds the question 'what comes back?'.
@@ -167,7 +169,7 @@ which `tools/report.py` rebuilds by itself.
 - Do not expect anyone to read a long document on screen. Light up its headings.
 - Four of the 14 seconds are only logo. That suits a brand film; a film that must bring people somewhere should give part of that time to an ask.
 
-### A client chat, then the work behind it (johnstark_motion)
+### A client chat, then the work behind it
 
 - Spend 40% of the film on one simple wait. The fast part feels faster because the chat was slow.
 - Let the client's line, not the maker's, introduce the work.
@@ -176,7 +178,7 @@ which `tools/report.py` rebuilds by itself.
 - In very fast shots use one object, one to three words and one flat world each.
 - Keep the cut grid and compose the music to it, then every hit is already on the picture.
 
-### One mark that never moves: a logo reveal on a slowing wheel (komquest)
+### One mark that never moves: a logo reveal on a slowing wheel
 
 - Keep one thing still and everything else can change as fast as you like.
 - A rhythm that slows down is a promise: it makes people wait for the stop.
@@ -185,7 +187,7 @@ which `tools/report.py` rebuilds by itself.
 - The fast part cannot carry words. Anything that must be read needs its own calm picture.
 - This film says who, not why. Ours needs a reason and a place to go.
 
-### One glowing dot that never leaves: a motion studio film (kinevo.studio)
+### One glowing dot that never leaves: a motion studio film
 
 - Give the hero object the punctuation: full stop, i-dots, question mark, dot of the address
 - Dim the light, not the colour: a dimmed yellow turns olive, a dimmed light stays orange
@@ -193,12 +195,13 @@ which `tools/report.py` rebuilds by itself.
 - Show the grey, dead version first, then the living one with the same layout
 - Tune the effect to the music: a gong-chime in the same key is a voice, not a beep
 
-### Before and after: a talking head turned into a violet motion piece (ziishan.ox)
+### Before and after: a talking head turned into a violet motion piece
 
 - Relighting the room does more than any graphic: the same take looks like a studio set.
 - Leave the face for a built scene only on nouns that can be pictured, then come straight back.
 - One big word per phrase, linking words small. The eye reads the big one alone.
 - Low hits sit on scene changes, not on every word.
+- The owner liked this version (2026-12-27) and asked at once for a second video to promote himself: a finished film is also the raw material for a Before and After.
 
 ## Recipes we have
 

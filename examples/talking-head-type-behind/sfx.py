@@ -2,7 +2,7 @@
 # effects we already own from the promo kit (whoosh, pop, chirp, ding). Placed on the picture hits, mixed under the voice.
 import json,subprocess,numpy as np,wave
 SR=48000; rng=np.random.default_rng(7)
-KIT='sfx/'  # your own folder of effects (whoosh, pop, chirp, ding)
+KIT='sfx/'
 def load(p,extra=''):
     af='aresample=48000'+(','+extra if extra else '')
     raw=subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-af',af,'-f','f32le','-'],capture_output=True).stdout

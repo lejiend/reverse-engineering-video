@@ -43,6 +43,8 @@ when a video needs one that is missing. A term is used only for something visibl
 - `report.py` then updates the skill by itself on every run: `LESSONS.md` is rebuilt from all videos,
   the recipe is copied into `recipes/`, and craft terms the vocabulary did not have are added to
   `references/craft-terms.md`.
+- What is learned during a rebuild counts too (a fix, a mistake, the owner's verdict): add it to `method_notes` or `lessons`
+  of that video the moment it happens, then run `report.py` again. A finished rebuild with no new note is not finished.
 - When a method note is really a tool gap or a missing step, fix the tool or this file in the same session
   and say so in the report. Do not leave it as a note.
 

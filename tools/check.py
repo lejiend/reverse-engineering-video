@@ -126,6 +126,11 @@ def main():
     if mp.exists():
         out = subprocess.run([sys.executable, str(mp), "check"], capture_output=True, text=True)
         say(out.returncode == 0, "every style is in the /create-short-video pop-up" + ("" if out.returncode == 0 else ": " + out.stdout.strip()[:300]))
+    # what was learned must be on GitHub too (owner, 2026-12-27)
+    pp = Path(__file__).resolve().parents[1] / "publish/publish.py"
+    if pp.exists():
+        out = subprocess.run([sys.executable, str(pp), "--status"], capture_output=True, text=True)
+        say(out.returncode == 0, "lessons are on GitHub" + ("" if out.returncode == 0 else ": " + (out.stdout + out.stderr).strip()[-300:]))
     print("\n" + ("ALL PASS" if not fails else f"{fails} FAIL"))
     sys.exit(1 if fails else 0)
 
