@@ -1,0 +1,125 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*__FONTS__*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root,.L{position:absolute;inset:0;overflow:hidden}
+#wall{background:radial-gradient(900px 1500px at -6% 34%,#9a10ff 0%,#7a00e6 34%,#3d0783 62%,transparent 100%),linear-gradient(100deg,#4b0a9c,#120a2c 58%,#07060d)}
+#cv{position:absolute;left:0;top:0}
+#shade{background:linear-gradient(180deg,transparent 44%,rgba(4,2,10,.5) 62%,rgba(3,2,8,.9) 84%,#030208)}
+.world{background:#000;display:none}
+.gl{position:absolute;border-radius:50%;filter:blur(150px)}
+.ob{position:absolute;will-change:transform}
+.giant{position:absolute;left:50%;top:-90px;font:400 1560px/1 "League Gothic";letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(105deg,#8b16ff 0%,#5a1a9e 45%,#34204f 100%);-webkit-background-clip:text;color:transparent;opacity:.82}
+.hill{position:absolute;left:-1160px;width:3400px;height:1900px;border-radius:50%;background:radial-gradient(700px 620px at 50% 34%,#12002a 0%,#3d007a 55%,#7206d2 100%)}
+.g{position:absolute;white-space:nowrap;display:none}
+.g>div{position:relative;display:block}
+.w{display:inline-block;will-change:transform,filter,opacity}
+.big{font-family:"League Gothic";font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:-.005em}
+.big .w{background:linear-gradient(100deg,var(--a,#b07cff) 0%,var(--b,#fff) 75%);-webkit-background-clip:text;color:transparent;padding:.03em .03em .05em .01em;margin-right:.16em}
+.thin{font-family:"Urbanist";font-weight:400;color:#fff;letter-spacing:-.035em;line-height:1.1;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.thin .w{margin-right:.24em}.w:last-child{margin-right:0!important}
+.bar{position:absolute!important;left:-10px;bottom:2px;height:40px;background:#b51cff;z-index:-1}
+#badge{position:absolute;width:150px;height:150px;display:none}
+svg{overflow:visible;position:absolute;left:0;top:0}
+#dots{position:absolute;inset:0;display:none}
+#leak{position:absolute;inset:-200px;opacity:0;background:radial-gradient(700px 900px at 50% 45%,#a53dff,transparent 75%),radial-gradient(900px 900px at 85% 20%,#5a00ff,transparent 75%),#7a00e6}
+#flash{position:absolute;inset:0;background:#b45cff;opacity:0}
+</style></head><body><div id="root">
+<div class="L" id="sp"><div class="L" id="wall"></div><canvas id="cv" width="1080" height="1920"></canvas><div class="L" id="shade"></div></div>
+<div class="L world" id="wA"><div class="gl" style="left:-330px;top:120px;width:800px;height:900px;background:#7a00e6;opacity:.85"></div><div class="gl" style="left:640px;top:1180px;width:760px;height:760px;background:#6f06d8;opacity:.75"></div><img class="ob" id="laptop"></div>
+<div class="L world" id="wB"><div class="gl" style="left:-300px;top:-100px;width:900px;height:1200px;background:#7a00e6;opacity:.8"></div><div class="giant" id="ai">AI</div><div class="gl" style="left:620px;top:1240px;width:800px;height:760px;background:#7806e6;opacity:.85"></div>
+ <img class="ob" id="animation"><img class="ob" id="editing"><img class="ob" id="automation"><img class="ob" id="websites"></div>
+<div class="L world" id="wC"><div class="gl" style="left:-360px;top:0;width:820px;height:1100px;background:#7a00e6;opacity:.85"></div><div class="gl" style="left:560px;top:420px;width:620px;height:900px;background:#5a05b5;opacity:.6"></div><div class="L" id="cam" style="overflow:visible;transform-origin:0 0"><div class="hill" style="top:1330px"></div></div></div>
+<div class="L world" id="wD"><div class="gl" style="left:-330px;top:0px;width:800px;height:1000px;background:#7a00e6;opacity:.85"></div><div class="gl" style="left:600px;top:1100px;width:820px;height:820px;background:#7806e6;opacity:.8"></div><img class="ob" id="phone"></div>
+<svg id="box" width="1080" height="1920"></svg><svg id="neon" width="1080" height="1920"></svg>
+<div id="badge"><svg width="150" height="150" viewBox="0 0 150 150"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b98cff"/></linearGradient></defs><g id="tk" stroke="#e9d8ff" stroke-width="4" stroke-linecap="round"></g><circle cx="75" cy="75" r="50" fill="url(#bg)"/><g fill="none" stroke="#2a0a55" stroke-width="5" stroke-linecap="round"><rect x="64" y="46" width="22" height="36" rx="11"/><path d="M54 72a21 21 0 0 0 42 0M75 93v11M64 104h22"/></g></svg></div>
+<div id="groups"></div><div id="dots"></div><div id="leak"></div><div id="flash"></div></div>
+<script>
+const $=q=>document.querySelector(q),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,k)=>a+(b-a)*k,p=(t,a,d)=>cl((t-a)/d),eo=k=>1-Math.pow(1-k,3),bk=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
+const END=29.875,SFPS=24,NF=718;window.END=END;
+// ---- speaker framing: [start, scale, face x, face y]
+const SH=[[0,1.32,590,650],[2.75,1.72,822,730],[11.3,1.32,590,650],[20.15,1.32,560,650],[21.6,1.62,545,650],[28.05,1.75,545,650]];
+const SP=[[0,6.02],[11.3,13.47],[20.15,22.72],[28.05,99]];              // speaker on screen
+const WD=[['wA',6.02,7.3],['wB',7.3,11.3],['wC',13.47,20.15],['wD',22.72,28.05]];
+const FL=[0,2.75,7.3,11.3,28.05],LK=[6.02,13.47,22.72];
+// ---- words: t0,t1,x,y,align,[class,size,[[word,time,colour?]..]]
+const G=[
+ {t:[.05,2.72],x:112,y:905,rot:-19,L:[['thin',62,[['Hi',.08],['guys',.4]]]]},
+ {t:[1.2,2.72],x:130,y:1035,L:[['thin',54,[['ni',1.26]]],['big',196,[['Setup',1.5],['baru',1.95]]],['thin',54,[['saya',2.3]],'r']]},
+ {t:[2.85,3.78],x:84,y:640,bar:1,L:[['thin',60,[['Saya',2.92]]],['big',196,[['Lejiend',3.18]]]]},
+ {t:[3.78,5.98],x:84,y:590,bar:1,L:[['thin',60,[['founder',3.82],['of',4.2]]],['big',196,[['Lejiend',4.63]]],['big',142,[['Education',5.05]]]]},
+ {t:[6.08,7.28],x:540,y:350,c:1,L:[['thin',66,[['Saya',6.1],['ada',6.24],['ajar',6.42]]],['big',250,[['Claude',6.66]]]]},
+ {t:[7.32,8.14],x:540,y:380,c:1,z:1,L:[['big',240,[['Animation',7.36]]]]},
+ {t:[8.14,9.26],x:540,y:380,c:1,z:1,L:[['big',204,[['Video',8.2],['editing',8.6]]]]},
+ {t:[9.26,10.52],x:540,y:330,c:1,z:1,L:[['big',230,[['Automation',9.3]]],['thin',66,[['business',9.98]],'r']]},
+ {t:[10.52,11.3],x:540,y:380,c:1,z:1,L:[['big',250,[['Websites',10.58]]]]},
+ {t:[11.36,13.44],x:200,y:1000,L:[['thin',56,[['and',11.4],['apa',11.56],['je',11.76],['yang',12.08],['you',12.24],['guys',12.4]]],['big',194,[['Nak',12.62],['belajar',12.82]]]]},
+ {t:[13.55,15.22],x:540,y:380,c:1,L:[['thin',64,[['Sesuai',13.6],['untuk',13.92]]],['big',186,[['Semua',14.14],['individu',14.5]]]]},
+ {t:[15.28,16.4],x:540,y:255,c:1,L:[['thin',64,[['termasuk',15.31]]],['big',250,[['Student',15.78]]]]},
+ {t:[16.4,17.14],x:540,y:310,c:1,L:[['big',260,[['Cikgu',16.45]]]]},
+ {t:[17.14,18.3],x:540,y:275,c:1,L:[['big',250,[['Marketing',17.18]]],['thin',64,[['people',17.72]],'r']]},
+ {t:[18.3,19.08],x:540,y:350,c:1,L:[['big',188,[['Small',18.36],['business',18.6]]]]},
+ {t:[19.08,20.15],x:540,y:290,c:1,L:[['thin',64,[['and',19.12]]],['big',182,[['Team',19.3],['corporate',19.52]]]]},
+ {t:[20.2,21.58],x:225,y:1010,L:[['big',230,[['Semua',20.26],['lah',20.54]]],['thin',58,[['basically',20.72]],'r']]},
+ {t:[21.62,22.7],x:145,y:1010,L:[['thin',58,[['Boleh',21.66],['join',21.9]]],['big',186,[['Free',22.08],['and',22.18],['paid',22.28]]]]},
+ {t:[22.78,24.02],x:540,y:310,c:1,L:[['thin',64,[['Contact',22.82],['me',23.08],['at',23.2]]],['big',250,[['WhatsApp',23.32]]]]},
+ {t:[24.02,26.1],x:540,y:310,c:1,L:[['thin',64,[['boleh',24.07],['dapatkan',24.35],['at',24.75]]],['big',230,[['Lejiend.link',24.9]]]]},
+ {t:[26.1,28.03],x:540,y:310,c:1,L:[['thin',64,[['and',26.16],['find',26.32],['my',26.54],['personal',26.7]]],['big',250,[['WhatsApp',27.1]]],['thin',58,[['there',27.5]],'r']]},
+ {t:[28.12,99],x:165,y:1030,L:[['thin',58,[['See',28.15],['you',28.28],['guys',28.42]]],['big',200,[['Insya',28.72],['Allah',28.95]]]]},
+];
+for(const g of G){const d=document.createElement('div');d.className='g';d.style.cssText=`left:${g.x}px;top:${g.y}px;`;g.el=d;g.ws=[];
+ for(const [c,s,ws,al] of g.L){const l=document.createElement('div');l.className=c;l.style.cssText=`font-size:${c=='thin'?s*1.14:s}px;text-align:${al=='r'?'right':g.c?'center':'left'};`+(c=='thin'&&al=='r'?'margin-top:-6px;':'');
+  if(g.bar&&c=='thin'){const b=document.createElement('i');b.className='bar';l.style.width='max-content';l.style.zIndex=0;l.appendChild(b);g.barEl=b}
+  ws.forEach(([w,t],i)=>{const e=document.createElement('span');e.className='w';e.textContent=w;l.appendChild(e);g.ws.push({e,t,c,i})});d.appendChild(l)}
+ (g.z?$('#wB').insertBefore(d,$('#animation')):$('#groups').appendChild(d))}
+// ---- objects
+const OB={laptop:[540,1090,900,760],animation:[540,1010,860,760],editing:[540,1010,800,760],automation:[540,1040,820,780],websites:[540,1010,880,760],phone:[540,1150,760,940]};
+const PPL=[['student',120,650],['cikgu',310,615],['marketing',505,665],['shop',705,650],['corporate',925,650]];
+const IM=[];for(const k in OB){const e=$('#'+k);e.src='__ASSETS__/'+k+'.png';IM.push(e)}
+for(const [k,x,h] of PPL){const e=new Image();e.className='ob';e.id='p_'+k;e.src='__ASSETS__/'+k+'.png';$('#cam').appendChild(e);IM.push(e)}
+window.ready=Promise.all(IM.map(e=>e.decode().catch(()=>console.error("missing",e.src)))).then(()=>{
+ for(const k in OB){const e=$('#'+k),[x,y,w,h]=OB[k],s=Math.min(w/e.naturalWidth,h/e.naturalHeight);e.style.cssText=`width:${e.naturalWidth*s}px;left:${x-e.naturalWidth*s/2}px;top:${y-e.naturalHeight*s/2}px`}
+ for(const [k,x,h] of PPL){const e=$('#p_'+k),w=e.naturalWidth*h/e.naturalHeight,b=1346+950*(1-Math.sqrt(1-Math.pow((x-540)/1700,2)));e.style.cssText=`height:${h}px;left:${x-w/2}px;top:${b-h}px`}});
+let tk='';for(let i=0;i<9;i++){const a=(-160+i*28)*Math.PI/180;tk+=`<path d="M${75+60*Math.cos(a)} ${75+60*Math.sin(a)}L${75+71*Math.cos(a)} ${75+71*Math.sin(a)}"/>`}$('#tk').innerHTML=tk;
+const cx=$('#cv').getContext('2d'),pc=document.createElement('canvas');pc.width=1080;pc.height=1920;const px=pc.getContext('2d');
+const load=async s=>{const i=new Image();i.src=s;await i.decode();return i};
+async function speaker(t){let k=SH[0];for(const s of SH)if(t>=s[0])k=s;const age=t-k[0],s=1.5*k[1]*(1+.012*age),x=k[2]-355*s,y=k[3]-510*s,n=String(Math.min(NF,Math.floor(t*SFPS+1e-4)+1)).padStart(4,'0');
+ const [c,m]=await Promise.all([load('__FOOT__/c/'+n+'.jpg'),load('__FOOT__/p/'+n+'.webp')]);
+ cx.clearRect(0,0,1080,1920);const W=720*s,H=1280*s;
+ // desk and microphone from the real picture, darkened
+ cx.save();cx.beginPath();cx.rect(0,y+1062*s,1080,1920);const M=[[0,775],[28,768],[62,770],[86,788],[92,815],[82,862],[52,930],[34,985],[34,1062],[0,1062]];M.forEach((q,i)=>cx[i?'lineTo':'moveTo'](x+q[0]*s,y+q[1]*s));cx.clip();cx.filter='brightness(.42) saturate(.7)';cx.drawImage(c,x,y,W,H);cx.filter='none';cx.fillStyle='rgba(50,0,110,.42)';cx.fillRect(0,0,1080,1920);cx.restore();
+ px.globalCompositeOperation='source-over';px.clearRect(0,0,1080,1920);px.filter='contrast(1.2) saturate(1.14) brightness(1.04)';px.drawImage(m,x,y,W,H);px.filter='none';
+ px.globalCompositeOperation='source-atop';
+ const ny=y+655*s;let g=px.createLinearGradient(0,ny-50*s,0,ny+330*s);g.addColorStop(0,'rgba(10,5,24,0)');g.addColorStop(.1,'rgba(12,6,28,.55)');g.addColorStop(.3,'rgba(10,5,24,.8)');g.addColorStop(1,'rgba(6,3,16,.9)');px.fillStyle=g;px.fillRect(0,0,1080,1920);
+ g=px.createLinearGradient(x+235*s,0,x+420*s,0);g.addColorStop(0,'rgba(150,20,255,.55)');g.addColorStop(.45,'rgba(150,20,255,.12)');g.addColorStop(1,'rgba(150,20,255,0)');px.fillStyle=g;px.globalAlpha=.55;px.fillRect(0,0,1080,1920);px.globalAlpha=1;g=px.createLinearGradient(x+240*s,0,x+470*s,0);g.addColorStop(0,'rgba(170,40,255,.85)');g.addColorStop(.6,'rgba(200,40,200,.28)');g.addColorStop(1,'rgba(120,30,220,.1)');px.globalCompositeOperation='overlay';px.fillStyle=g;px.fillRect(0,0,1080,1920);px.globalCompositeOperation='destination-in';px.drawImage(m,x,y,W,H);px.globalCompositeOperation='source-atop';
+ g=px.createLinearGradient(x+400*s,0,x+470*s,0);g.addColorStop(0,'rgba(8,4,26,0)');g.addColorStop(1,'rgba(8,4,26,.5)');px.fillStyle=g;px.fillRect(0,0,1080,ny);
+ cx.drawImage(pc,0,0)}
+window.T=async t=>{
+ const sp=SP.some(([a,b])=>t>=a&&t<b);$('#sp').style.display=sp?'block':'none';if(sp)await speaker(t);
+ for(const [i,a,b] of WD)$('#'+i).style.display=t>=a&&t<b?'block':'none';
+ for(const g of G){const on=t>=g.t[0]&&t<g.t[1];g.el.style.display=on?'block':'none';if(!on)continue;const o=p(t,g.t[1]-.07,.07);
+  g.el.style.transform=(g.c?'translateX(-50%) ':'')+(g.rot?`rotate(${g.rot}deg) `:'')+`scale(${1+.008*(t-g.t[0])})`;g.el.style.filter=o>0?`blur(${o*9}px)`:'';
+  for(const w of g.ws){const k=p(t,w.t-.05,w.c=='big'?.26:.2),e=eo(k);w.e.style.opacity=cl(k*2.2);
+   w.e.style.transform=w.c=='big'?`translateY(${(1-e)*(w.i%2?46:-46)}px) scale(${lp(1.12,1,e)})`:`translateY(${(1-e)*-34}px)`;w.e.style.filter=k<1?`blur(${(1-e)*(w.c=='big'?22:7)}px)`:''}
+  if(g.barEl)g.barEl.style.width=`calc(${eo(p(t,g.ws[0].t-.1,.5))} * (100% + 20px))`}
+ // objects
+ const ob=(k,a,b)=>{const e=$('#'+k),on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';if(on){const q=p(t,a,.34);e.style.transform=`translateY(${Math.sin((t-a)*1.7)*9}px) scale(${lp(.62,1,bk(q))*(1+.03*(t-a))}) rotate(${lp(-5,0,eo(q))+Math.sin((t-a)*1.2)*1.2}deg)`;e.style.filter=`brightness(${1+1.1*(1-q)})`}};
+ ob('laptop',6.02,7.3);ob('animation',7.3,8.14);ob('editing',8.14,9.26);ob('automation',9.26,10.52);ob('websites',10.52,11.3);ob('phone',22.72,28.05);
+ $('#ai').style.transform=`translateX(-50%) scale(${1.02+.03*(t-7.3)})`;
+ // people camera
+ {const ST=[[13.47,540,1000,1],[15.24,120,1010,2],[16.38,310,1010,2],[17.12,505,1010,2],[18.28,705,1010,2],[19.06,915,1010,1.85]];let i=0;while(i<5&&t>=ST[i+1][0])i++;const c=ST[i],b=ST[Math.max(0,i-1)],k=eo(p(t,c[0],.42)),X=lp(b[1],c[1],k),Y=lp(b[2],c[2],k),Z=lp(b[3],c[3],k)*(1+.025*(t-c[0]));
+  $('#cam').style.transform=`translate(${540-X*Z}px,${lp(1000,1130,cl(Z-1))-Y*Z}px) scale(${Z})`;
+  PPL.forEach(([n],j)=>{const e=$('#p_'+n),f=i>0&&j!=i-1?lp(1,.28,i==1?k:1):1;e.style.filter=`brightness(${f*1.12}) drop-shadow(-1.5px -1px 0 rgba(160,60,255,${.75*f})) drop-shadow(0 0 7px rgba(130,20,255,${.7*f}))`;const q=eo(p(t,13.47+j*.07,.4));e.style.transform=`translateY(${(1-q)*60}px)`;e.style.opacity=q})}
+ // dashed selection box round the laptop
+ {const on=t>=6.5&&t<7.3||t>=24.7&&t<26.1,s=$('#box');s.style.display=on?'block':'none';if(on){const L=t<8,a=L?6.5:24.7,k=eo(p(t,a,.35)),r=L?[95,760,890,690]:[104,392,872,232],w=r[2]*k,h=r[3]*k;s.innerHTML=`<rect x="${r[0]}" y="${r[1]}" width="${w}" height="${h}" fill="none" stroke="#e6d4ff" stroke-width="3" stroke-dasharray="14 10" opacity=".85"/>`+[[0,0],[w,0],[0,h],[w,h]].map(q=>`<rect x="${r[0]+q[0]-13}" y="${r[1]+q[1]-13}" width="26" height="26" fill="#9a1cff"/>`).join('')}}
+ // neon line running round the first lockup
+ {const on=t>=1.95&&t<2.75,s=$('#neon');s.style.display=on?'block':'none';if(on){const k=(t-1.95)/.8;s.innerHTML=[0,.5].map(o=>`<rect x="104" y="1098" width="790" height="212" rx="10" pathLength="1" fill="none" stroke="#c46bff" stroke-width="6" stroke-linecap="round" stroke-dasharray=".2 .8" stroke-dashoffset="${-(k*.8+o)}" style="filter:drop-shadow(0 0 10px #a020ff) drop-shadow(0 0 28px #8a00ff)"/>`).join('')}}
+ {const on=t>=1.7&&t<2.73,k=bk(p(t,1.7,.3));const b=$('#badge');b.style.display=on?'block':'none';b.style.cssText+=`;left:770px;top:930px;transform:scale(${Math.max(0,k)});`;$('#tk').setAttribute('transform',`rotate(${(t-1.7)*30} 75 75)`)}
+ // print dots at the edges
+ {const k=p(t,20.15,.75),on=t>=20.15&&k<1,d=$('#dots');d.style.display=on?'block':'none';if(on){d.style.background=`radial-gradient(circle,#efe2ff ${lp(8,0,k)}px,transparent ${lp(9,.5,k)}px) 0 0/27px 27px`;const m=lp(30,7,k);d.style.webkitMaskImage=`linear-gradient(180deg,#000,transparent ${m}%,transparent ${100-m}%,#000)`}}
+ let f=0;for(const a of FL){const d=t-a;if(d>=-.07&&d<.24)f=Math.max(f,d<0?1+d/.07:1-d/.24)}if(t<.001)f=.55;
+ let l=0;for(const a of LK){const d=t-a;if(d>=-.2&&d<.36)l=Math.max(l,d<0?1+d/.2:1-d/.36)}
+ $('#flash').style.opacity=f*f*.2;$('#leak').style.opacity=l*.93;$('#leak').style.transform=`scale(${1.3-.3*l})`;
+ $('#root').style.filter=f>0?`brightness(${1+f*1.15}) blur(${f*7}px)`:l>0?`blur(${l*5}px)`:'';
+};
+</script></body></html>

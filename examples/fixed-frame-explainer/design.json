@@ -1,0 +1,95 @@
+{
+ "note": "The look of THIS reference, read from 46 one-per-second frames (work/look/). Source is only 360x640, so sizes are proportions, not pixels. A rebuild follows it with our own drawings, mascot, fonts and words.",
+ "canvas": {
+  "size": "1080x1920",
+  "safe": "x 68..928, y 240..1350",
+  "content_band": "reference keeps everything between 15% and 85% of the height"
+ },
+ "worlds": [
+  {
+   "name": "paper desk",
+   "used_for": "the whole video (one world, no colour script)",
+   "background": "warm cream paper with a faint street-map line pattern; two tilted measuring-tape strips printed with the example's place name drift slowly across the top and bottom",
+   "colours": {
+    "paper": "#ead7a8 (approx.)",
+    "ink": "#141414",
+    "card": "#ffffff",
+    "accent": "#d9574a (mascot only)",
+    "caption_box": "paper with a 2 px ink outline"
+   }
+  }
+ ],
+ "frame": [
+  {
+   "part": "header pill",
+   "where": "top, full width",
+   "what": "outline pill: small logo + @handle on the left, the example's name in mono capitals on the right"
+  },
+  {
+   "part": "title label",
+   "where": "under the header, centred",
+   "what": "white box, ink outline, hard offset shadow, tilted 1-2 degrees, bold sans; 2-5 words; changes with the scene"
+  },
+  {
+   "part": "stage",
+   "where": "middle third",
+   "what": "the only area that changes: drawings, cards, a screen recording in a card, a notepad"
+  },
+  {
+   "part": "caption box",
+   "where": "below the stage",
+   "what": "outline box, 2-3 spoken words in bold sans, current word in an ink box with paper-coloured text"
+  },
+  {
+   "part": "progress bar",
+   "where": "bottom edge of the caption box",
+   "what": "thin line, moving dot, small flag per chapter, time code left, 'SERIES / CHAPTER' in mono capitals right"
+  }
+ ],
+ "type": {
+  "sans": {
+   "ref_look": "rounded geometric sans, bold",
+   "ours": "Urbanist 700/800 (already installed)",
+   "use": "labels, cards, captions"
+  },
+  "mono": {
+   "ref_look": "small monospace capitals, wide tracking",
+   "ours": "JetBrains Mono 400",
+   "use": "frame fine print, links, typed text"
+  },
+  "rules": [
+   "no serif, no italics",
+   "label size about 1.4x caption size",
+   "sentence case for labels, capitals only in mono fine print"
+  ]
+ },
+ "components": [
+  "cut-out card (white, ink outline, solid shadow, slight tilt, sometimes a stack of 2-3 sheets)",
+  "black tag for bad news ('No booking link') and for the rival's card",
+  "search bar with type-on",
+  "spiral notepad as the prompt box, with a link pill and a round send button",
+  "answer cards with an ink highlight on the key words and a close mark",
+  "date buttons and a full-width ink button",
+  "line drawings in ink with halftone texture (bicycle, skyline, tower)",
+  "mascot sprite: one small pixel character in the accent colour, in every scene",
+  "cursor arrow as an actor"
+ ],
+ "depth": [
+  "solid offset shadows only, no blur",
+  "stacked sheets behind cards",
+  "background strips drift slowly"
+ ],
+ "motion": [
+  "scenes change by sideways push with motion blur, never a cut",
+  "labels swap in place with a small tilt change",
+  "type-on for anything typed",
+  "cursor moves, then the thing reacts",
+  "punch-in on screen recordings to follow the cursor",
+  "caption highlight jumps word to word"
+ ],
+ "ours_not_theirs": [
+  "our own mascot (not their pixel character), our own drawings, our example business and sentence",
+  "no app logos or screen recordings of tools we are not teaching",
+  "LEJIEND in the header where their handle sits"
+ ]
+}

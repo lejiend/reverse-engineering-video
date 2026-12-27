@@ -1,0 +1,21 @@
+{
+ "worlds": {
+  "speaker": "wall violet #8A00FF at left falling to #14082a and near black at right, clothes darkened towards the bottom",
+  "scene": "black with violet glows top left and bottom right",
+  "frame (optional)": "light grey #f3f3f3 page with faint grid, Before 42% size card behind After card, pills with red / green dot"
+ },
+ "type": {
+  "key word": "League Gothic 400 capitals, gradient #b98cff to #ffffff",
+  "linking": "Urbanist 300-400, white"
+ },
+ "components": [
+  "round lilac icon badge with ticks",
+  "violet highlight bar",
+  "neon corner trace",
+  "dashed selection box with square handles",
+  "giant letters",
+  "halftone edges"
+ ],
+ "motion": "blur-in or drop 0.25 s per word; 5-frame flash; slow push all the time",
+ "card_radius": "about 7% of card width"
+}

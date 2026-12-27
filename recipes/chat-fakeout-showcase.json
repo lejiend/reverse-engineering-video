@@ -1,0 +1,22 @@
+{
+ "name": "Chat fake-out, then showcase reveal",
+ "from": "chat-fakeout-showcase",
+ "fits": "A 25-30 s voiceless 9:16 video that shows off something real on a screen (a site, an app, a course page, a dashboard) by first staging a short chat about it.",
+ "build_with": "none yet",
+ "length_s": [25, 30],
+ "beats": [
+  {"role": "hook", "share": 0.10, "does": "Open inside a chat: three or four short sent messages ending in a question", "picture": "Fake UI bubbles pop in with stagger; virtual camera drifts"},
+  {"role": "suspense", "share": 0.21, "does": "Make the viewer wait for the reply; first reply sounds like bad news and trails off", "picture": "Typing dots, one hesitant reply, dots again; beat hold; music dips"},
+  {"role": "fake-out payoff", "share": 0.06, "does": "Second reply turns it around with strong emotion", "picture": "Punch-in on the reply"},
+  {"role": "bridge", "share": 0.13, "does": "Promise to show the thing", "picture": "Pattern interrupt: different medium or background, type lockup with one big word; music full again"},
+  {"role": "reveal", "share": 0.08, "does": "The thing appears", "picture": "3D device mockup fades up in a dark scene with glow and floor reflection"},
+  {"role": "name the work", "share": 0.16, "does": "Say what it is and who it is for", "picture": "Eased scroll starts; type lockup in the lower third"},
+  {"role": "proof", "share": 0.11, "does": "Let the work speak, no text", "picture": "Scroll continues through the strongest sections"},
+  {"role": "call to action", "share": 0.15, "does": "One ask, held to the last frame", "picture": "Same lockup returns under the panel while the scroll reaches the end"}
+ ],
+ "pacing": {"first_text_by_s": 0.4, "question_by_s": 2.5, "answer_at_share": 0.31, "hard_cuts": 2, "hold_s": [5, 6], "words_outside_chat": "about 20", "scroll": "one take, top to bottom"},
+ "captions": "No subtitles. All words are in the picture: chat bubbles, then one three-line lockup used three times",
+ "sound": "No voice. Music bed throughout with a dip during the hold and full level from the bridge",
+ "moves": ["Fake UI chat", "Pop-in with stagger", "Virtual camera drift", "Beat hold", "Fake-out", "Punch-in", "Pattern interrupt", "Type lockup x3", "3D device mockup with glow and reflection", "Eased scroll", "Music dip and return"],
+ "do_not_copy": ["The chat lines, the client name, the site and its design", "The green chat look and the serif title style: use our own brand colours and type", "The music", "The desk footage", "A staged client review presented as real: our chat must be an obvious skit or a real message used with permission"]
+}

@@ -1,0 +1,79 @@
+{
+  "note": "The look of THIS reference, read from 48 frames at 5 per second and 4 larger frames. Download is 720x1280.",
+  "canvas": {
+    "size": "1080x1920",
+    "safe": "x 68..928, y 240..1350",
+    "content_band": "reference puts type between about 8% and 45% of the height and the speaker in the lower 60%; ours moves the type down into the safe area"
+  },
+  "worlds": [
+    {
+      "name": "white studio",
+      "used_for": "every speaker section (0-4.9 s, 7.33-9.66 s)",
+      "background": "seamless white backdrop that turns to a very light warm grey floor, soft contact shadow under the chair",
+      "colours": {
+        "backdrop": "#ececef (approx.)",
+        "accent": "#e3000f (approx.)",
+        "accent_dark": "#7a0010 (approx.)",
+        "accent_soft": "#f6b6bf (approx.)",
+        "type_thin": "#8a1020 (approx.)"
+      }
+    },
+    {
+      "name": "sky cutaway",
+      "used_for": "the one B-roll section (4.9-7.33 s)",
+      "background": "blue sky, white cumulus clouds, green hill; glass phone outline in front",
+      "colours": {
+        "sky": "#8fc7d6 (approx.)",
+        "cloud": "#f3f7f8",
+        "accent": "#e3000f"
+      }
+    }
+  ],
+  "type": {
+    "keyword": {
+      "ref_look": "heavy italic neo-grotesque, tight tracking, dark-red to bright-red gradient left to right, soft shadow",
+      "ours": "an open-licence heavy italic grotesque (Inter Tight 800 italic or Archivo 800 italic; add to fonts/)",
+      "use": "one or two words per beat, 250-320 px"
+    },
+    "lead_in": {
+      "ref_look": "thin or light weight of the same family, tight tracking, dark red",
+      "ours": "same family, 300",
+      "use": "linking words, 40-48 px"
+    },
+    "caps": {
+      "ref_look": "bold upright capitals, tight, red, with thin rules and a small 'and' between lines",
+      "ours": "same family 800 upright",
+      "use": "the list inside the device outline"
+    },
+    "rules": [
+      "one family only",
+      "keywords italic, lists upright",
+      "no outline, no stroke"
+    ]
+  },
+  "components": [
+    "keyword behind the head (needs the person cut-out)",
+    "photo card: rounded rectangle, 3 px red border, soft shadow, slight tilt when stacked",
+    "pill label: red rounded pill with thin white italic text",
+    "phone-shaped card: tall rounded screenshot with a light border",
+    "device outline: glass phone shape with a red notch, text inside",
+    "sticker icon: white outline sticker (rocket) and a red app-style tile with a white glyph",
+    "pixel blocks: 3 to 6 red and pink squares near a top corner",
+    "halftone ring: dots growing outward",
+    "light streak: red ribbon with a white core"
+  ],
+  "depth": [
+    "three layers: backdrop, type, person; cards float in front of the person",
+    "soft shadows under cards; contact shadow under the chair"
+  ],
+  "motion": [
+    "each section starts with a 2 to 6 frame hit: negative flash, blur with streak, white flash, colour split",
+    "keywords wipe or type on in about 0.3 s, leading letter blurred",
+    "speaker re-framed by scale and position in about 0.2 s with blur",
+    "cards pop in with overshoot, staggered about 0.1 s",
+    "final layout of each section holds 0.4 to 1 s"
+  ],
+  "ours_not_theirs": [
+    "the owner's own recording on a plain backdrop, our accent colour may stay red or follow the topic, our own screenshots and class pages in the cards, our own generated illustration for the cutaway, no celebrity or third-party photos, no product logos"
+  ]
+}

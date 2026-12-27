@@ -1,0 +1,67 @@
+{
+ "name": "Relit talking head with cut-out worlds",
+ "from": "violet-cutout-worlds",
+ "fits": "A 15-35 s talking clip shot in an ordinary room that names things that can be pictured.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "talking-head-type-behind",
+ "length_s": [
+  15,
+  32
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.11,
+   "does": "First phrase as a lockup",
+   "picture": "Mid shot, relit, neon trace"
+  },
+  {
+   "role": "idea one",
+   "share": 0.2,
+   "does": "Who or what, one word at a time",
+   "picture": "Tight shot, words beside the face"
+  },
+  {
+   "role": "picture scenes",
+   "share": 0.25,
+   "does": "Each noun becomes an object or people",
+   "picture": "Black world, one accent colour, cut-outs"
+  },
+  {
+   "role": "return",
+   "share": 0.09,
+   "does": "Reconnect with the speaker",
+   "picture": "Flash back to the mid shot"
+  },
+  {
+   "role": "collage",
+   "share": 0.1,
+   "does": "The largest idea",
+   "picture": "Giant letters behind an object"
+  },
+  {
+   "role": "close",
+   "share": 0.25,
+   "does": "Contrast then key word",
+   "picture": "Dot edges, then punch-in"
+  }
+ ],
+ "pacing": {
+  "hard_scene_change_every_s": 2,
+  "words_per_minute": 197,
+  "flash_frames": 5
+ },
+ "captions": "Thin linking words, one tall key word, entering word by word",
+ "sound": "Voice forward, quiet bed, low hits on scene changes only",
+ "moves": [
+  "Relight",
+  "Two-size lockup",
+  "Flash with punch-in",
+  "Cut-out worlds",
+  "Dashed selection box",
+  "Giant backdrop letters"
+ ],
+ "do_not_copy": [
+  "Speaker, sentences, pictures (brain head, bench, statue, chess), handle and music"
+ ]
+}

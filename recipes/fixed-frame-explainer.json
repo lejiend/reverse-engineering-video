@@ -1,0 +1,117 @@
+{
+  "name": "One worked example in a fixed frame: gap, fix steps, one-tap payoff, save",
+  "from": "fixed-frame-explainer",
+  "fits": "A 40-60 s faceless how-to that teaches one small fix through one made-up business, with real screen steps in the middle. Good for our SQL, data and AI tips where a single query or prompt is the lesson. Needs a recorded or approved voice and one screen recording.",
+  "build_with": "reverse-engineering-video",
+  "length_s": [
+    40,
+    60
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "share": 0.09,
+      "does": "Name the gap in the viewer's own numbers and promise one check",
+      "picture": "Objects gather into two things that should be joined and are not; title label asks the question"
+    },
+    {
+      "role": "example: set the scene",
+      "share": 0.07,
+      "does": "Introduce one made-up business in one line",
+      "picture": "A drawing of the business and its place; pan"
+    },
+    {
+      "role": "example: the line",
+      "share": 0.04,
+      "does": "Show the one real sentence or item the lesson is about",
+      "picture": "A single card with that item"
+    },
+    {
+      "role": "problem: the gap",
+      "share": 0.05,
+      "does": "The customer tries to act on it and cannot",
+      "picture": "Cursor on the card, nothing happens, a black tag names what is missing"
+    },
+    {
+      "role": "problem: what it costs",
+      "share": 0.06,
+      "does": "Where the customer goes next",
+      "picture": "Search bar types; the rival's result is the dark one"
+    },
+    {
+      "role": "fix: setup steps",
+      "share": 0.19,
+      "does": "Three to five clicks to get the tool ready",
+      "picture": "Screen recording in a card, punch-in on each click, new label per step"
+    },
+    {
+      "role": "fix: the prompt",
+      "share": 0.16,
+      "does": "The exact thing to paste and ask",
+      "picture": "Notepad with type-on; short version on screen, full version in the caption"
+    },
+    {
+      "role": "result: choose",
+      "share": 0.07,
+      "does": "Two answers come back; ask the viewer which, discard the wrong one",
+      "picture": "Two cards, highlight, close mark"
+    },
+    {
+      "role": "result: the fix itself",
+      "share": 0.12,
+      "does": "Bring back the card from earlier and change the exact words",
+      "picture": "Same card, underline then highlight"
+    },
+    {
+      "role": "payoff",
+      "share": 0.08,
+      "does": "The customer does it in one tap",
+      "picture": "Push into the destination page; one click"
+    },
+    {
+      "role": "call to action",
+      "share": 0.07,
+      "does": "Save it and try it on your best item",
+      "picture": "Same scene, bookmark icon ticks"
+    }
+  ],
+  "pacing": {
+    "first_text_by_s": 0,
+    "first_word_by_s": 0.4,
+    "words_per_minute": [
+      150,
+      240
+    ],
+    "talk_share": 0.95,
+    "hard_cuts": 0,
+    "scene_changes": 24,
+    "seconds_per_scene": 1.9,
+    "words_on_screen_per_beat": [
+      2,
+      5
+    ],
+    "one_pause_before": "the prompt"
+  },
+  "captions": "Word-highlight subtitles, 2-3 words at a time, in a fixed box; a separate title label names each scene",
+  "sound": "Continuous voice with pauses trimmed and one kept pause before the main step; music only from a real track, otherwise none",
+  "moves": [
+    "Fixed template frame",
+    "Title label per scene",
+    "Karaoke captions",
+    "Chapter progress bar",
+    "Worked example",
+    "Customer point of view",
+    "Callback card",
+    "Screen recording in a card with punch-in",
+    "Push transitions, no cuts",
+    "Mascot as the single accent",
+    "Save ask backed by the caption"
+  ],
+  "do_not_copy": [
+    "The bike shop, Paris, the sentence, the prompt wording and every label",
+    "Their mascot, their drawings and their handle",
+    "The voice",
+    "The plugin they recommend: we only show tools we use and can vouch for"
+  ],
+  "build_example": "examples/fixed-frame-explainer (scene.html + render.mjs)"
+}

@@ -1,0 +1,6 @@
+{"name":"Make your own film","from":"one-card-product-film","format":"16:9 only (owner, 2026-12-23)",
+"worlds":{"light":{"base":"#FBF7EF","tint":"#F6CC6E and #F0705A, low strength","used":"0 to 2.2 s"},"dark":{"base":"#061426","glow":"#12386B blue, #5A3F12 brass","used":"2.2 s to the end"}},
+"type":{"interface and labels":"Inter Tight 500/600","question and headings":"Instrument Serif 400","logo":"own shapes (LET), never a font"},
+"accent":{"gold":"#F6CC6E = the card is working","coral":"#F0705A = small second accent"},
+"components":["one card: prompt box, button, pill, player","border light","halftone ring","particle E","paper note + hand cursor","two service cards"],
+"motion":"card morphs 0.3 to 0.45 s, motion blur from sub-frames, still for the last 1.8 s"}

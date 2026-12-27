@@ -1,0 +1,19 @@
+// node render.mjs still <t,t,..> <out%.jpg>   |   node render.mjs video <out.mp4> [audio.wav]
+import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import http from "node:http";
+import { chromium } from "playwright-core";
+const ROOT = (process.env.REV_VIDEO_HOME || process.cwd()), HERE = path.dirname(new URL(import.meta.url).pathname), FPS = 60, END = 44.8, WORKERS = 4, [, , mode, a1, a2] = process.argv, cache = path.join(os.homedir(), "Library/Caches/ms-playwright");
+const FD = `${(process.env.REV_VIDEO_SKILL || path.join(os.homedir(), ".claude/skills/reverse-engineering-video"))}/fonts/node_modules/@fontsource/outfit/files/outfit-latin-`;
+const MAP = { "/sf.ttf": "/System/Library/Fonts/SFNS.ttf", "/out500.woff2": FD + "500-normal.woff2", "/out600.woff2": FD + "600-normal.woff2", "/bathulah.png": ROOT + "/assets/brand/people/bathulah-wave.png" };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url), f = MAP[u] || path.join(HERE, path.normalize(u)); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": u.endsWith("html") ? "text/html" : u.endsWith("webp") ? "image/webp" : u.endsWith("png") ? "image/png" : "application/octet-stream" }); r.end(d); }); }).listen(0, "127.0.0.1"); await new Promise(r => srv.once("listening", r));
+const dd = fs.readdirSync(cache).filter(x => /^chromium_headless_shell-\d+$/.test(x)).sort((a, b) => +b.split("-")[1] - +a.split("-")[1])[0];
+const b = await chromium.launch({ executablePath: path.join(cache, dd, "chrome-headless-shell-mac-arm64/chrome-headless-shell"), args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const open = async () => { const pg = await b.newPage({ viewport: { width: 400, height: 300 } }); pg.on("pageerror", e => console.error("PAGE ERROR", e.message)); pg.on("console", m => m.type() === "error" && console.error(m.text())); await pg.goto(`http://127.0.0.1:${srv.address().port}/${process.env.SCENE || "scene.html"}`); await pg.evaluate(() => window.READY); return pg; };
+if (mode === "still") { const pg = await open(), t0 = Date.now(), ts = a1.split(","); for (const t of ts) fs.writeFileSync(a2.replace("%", t), Buffer.from(await pg.evaluate(v => window.J(v, .9), +t), "base64")); console.log(((Date.now() - t0) / ts.length).toFixed(0), "ms per frame"); }
+else {
+  const N = Math.round(END * FPS), out = a1.replace(/\.mp4$/, ".part.mp4"), buf = new Map(); let next = 0, write = 0;
+  const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-framerate", FPS, "-c:v", "mjpeg", "-i", "-", ...(a2 ? ["-i", a2] : []), "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", ...(a2 ? ["-c:a", "aac", "-b:a", "256k"] : []), "-t", END, "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const flush = async () => { while (buf.has(write)) { const d = buf.get(write); buf.delete(write); write++; if (!ff.stdin.write(d)) await new Promise(r => ff.stdin.once("drain", r)); if (write % 300 === 0) console.log(write, "/", N); } }; let lock = Promise.resolve();
+  await Promise.all(Array.from({ length: WORKERS }, async () => { const pg = await open(); for (;;) { const i = next++; if (i >= N) break; while (i - write > 60) await new Promise(r => setTimeout(r, 20)); buf.set(i, Buffer.from(await pg.evaluate(v => window.J(v, .95), i / FPS), "base64")); lock = lock.then(flush); } }));
+  await lock; ff.stdin.end(); const code = await new Promise(r => ff.on("close", r)); if (code !== 0 || write !== N) { console.error("render failed", code, write); process.exit(1); } fs.renameSync(out, a1); console.log("frames", write);
+}
+await b.close(); srv.close();

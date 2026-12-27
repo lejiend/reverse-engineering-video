@@ -1,0 +1,104 @@
+<!doctype html><meta charset="utf-8">
+<style>
+/*__FONTS__*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07101d;font-family:Inter,sans-serif;color:#fff}
+.layer{position:absolute;inset:0}
+#bgA{background:radial-gradient(900px 900px at 60% 32%,#12233d 0%,#0a1526 55%,#060d18 100%)}
+#grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px}
+#chat{transform-origin:640px 700px}
+.b{position:absolute;padding:20px 30px 22px;border-radius:26px;font-size:42px;font-weight:600;line-height:1.22;white-space:nowrap;transform-origin:100% 100%;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.b small{font-size:19px;font-weight:500;opacity:.6;margin-left:18px;position:relative;top:6px}
+.s{right:152px;background:linear-gradient(180deg,#f0c75c,#d9a441);color:#0b1626;border-bottom-right-radius:8px}
+.s.link{color:#0b3a8a;text-decoration:underline;text-underline-offset:6px}
+.r{left:80px;background:#1b2a41;color:#eef2f8;border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:8px;transform-origin:0 100%}
+.dots{left:80px;width:120px;height:66px;padding:0;display:flex;gap:11px;align-items:center;justify-content:center}
+.dots i{width:13px;height:13px;border-radius:50%;background:#aeb9c9;display:block}
+#bridge{background:linear-gradient(160deg,#f4cf6a 0%,#e0aa3e 55%,#c98f2b 100%)}
+.lock{position:absolute;left:0;width:1080px;text-align:center}
+.lock .a,.lock .c{font-size:44px;font-weight:500;letter-spacing:.5px}
+.lock .c{margin-top:14px}
+.lock .big{font-size:150px;font-weight:800;letter-spacing:-5px;line-height:1.02}
+#lap{position:absolute;left:290px;top:930px;width:500px;height:330px;perspective:1400px}
+#lid{position:absolute;left:0;top:0;width:500px;height:312px;border-radius:18px 18px 4px 4px;background:#0b1626;border:10px solid #14233a;transform-origin:50% 100%;overflow:hidden}
+#lidglow{position:absolute;inset:0;background:radial-gradient(closest-side,#2a4f8f,#0b1626)}
+#base{position:absolute;left:-40px;top:312px;width:580px;height:20px;border-radius:4px 4px 16px 16px;background:#14233a}
+#stage{background:#050a13}
+#glow{position:absolute;left:-200px;top:140px;width:1480px;height:1300px;background:radial-gradient(closest-side,rgba(190,210,255,.36),rgba(120,150,220,.10) 55%,transparent 75%)}
+#floor{position:absolute;left:0;top:1010px;width:1080px;height:910px;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
+#rig{position:absolute;left:100px;top:470px;width:880px;height:550px;perspective:1700px}
+.panel{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0b1626;border:7px solid #0d1524;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.panel img.pg{position:absolute;left:0;top:0;width:866px}
+#refl{top:10px;transform-origin:50% 100%;opacity:.2;filter:blur(3px);-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.9),transparent 62%)}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1626}
+#load img{width:330px}
+#cur{position:absolute;width:26px;height:26px}
+#logo{position:absolute;left:390px;top:262px;width:300px}
+.gold{color:#f0c75c}.navy{color:#0b1626}
+</style>
+<div class="layer" id="A"><div class="layer" id="bgA"></div><div class="layer" id="grid"></div>
+ <div class="layer" id="chat">
+  <div class="b s" id="m1" style="top:400px">Bro!<small>9:41 PG ✓✓</small></div>
+  <div class="b s" id="m2" style="top:508px">Kelas SQL hari tu dah naik..<small>9:41 PG ✓✓</small></div>
+  <div class="b s link" id="m3" style="top:616px">blueprint.lejiend.com<small>9:41 PG ✓✓</small></div>
+  <div class="b s" id="m4" style="top:724px">Free je. Dah tengok?<small>9:42 PG ✓✓</small></div>
+  <div class="b r dots" id="d1" style="top:860px"><i></i><i></i><i></i></div>
+  <div class="b r" id="r1" style="top:860px">free? mesti ada catch ni...<small>9:50 PG</small></div>
+  <div class="b r dots" id="d2" style="top:972px"><i></i><i></i><i></i></div>
+  <div class="b r" id="r2" style="top:972px;font-weight:800">EH SERIUS FREE??<br>SIAP ADA VIDEO SEKALI 🔥🔥<small>9:50 PG</small></div>
+ </div></div>
+<div class="layer" id="bridge">
+ <div class="lock navy" id="L1" style="top:470px"><div class="a">okay... jom</div><div class="big">tengok</div><div class="c">sendiri</div></div>
+ <div id="lap"><div id="lid"><div id="lidglow"></div></div><div id="base"></div></div></div>
+<div class="layer" id="stage"><div id="glow"></div><div id="floor"></div>
+ <img id="logo" src="__LOGO__">
+ <div id="rig"><div id="tilt" style="position:absolute;inset:0;transform-style:preserve-3d">
+   <div class="panel" id="p1"><img class="pg" src="__PAGE__"><div id="load"><img src="__LOGO__"></div>
+     <svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 11h-8l-3 8z" fill="#fff" stroke="#0b1626" stroke-width="1.5"/></svg></div>
+   <div class="panel" id="refl"><img class="pg" src="__PAGE__"></div></div></div>
+ <div class="lock" id="L2" style="top:1085px"><div class="a">kelas penuh</div><div class="big gold" style="font-size:132px">SQL</div><div class="c">dengan PostgreSQL</div></div>
+ <div class="lock" id="L3" style="top:1085px"><div class="a">nak belajar</div><div class="big gold" style="font-size:132px">free?</div><div class="c" style="font-weight:700">blueprint.lejiend.com</div></div>
+</div>
+<script>
+const END=28.6, CUT1=10.83, CUT2=14.6, PAGE_H=__PAGE_H__, VIEW=536;
+const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>cl((t-a)/d);                     // 0..1 progress
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};   // overshoot
+function pop(el,t,at,d=.32){const k=p(t,at,d);el.style.opacity=cl(k*3);el.style.transform=`scale(${k<=0?0:.6+.4*back(k)})`}
+function lock(el,t,a,b){const i=eo(p(t,a,.55)),o=p(t,b,.4);el.style.opacity=i*(1-o);
+  el.children[0].style.transform=`translateY(${(1-i)*24}px)`;el.children[2].style.transform=`translateY(${(i-1)*24}px)`;
+  const k=p(t,a+.12,.5);el.children[1].style.transform=`scale(${k<=0?0:.7+.3*back(k)})`}
+// scroll stops: [time, fraction of the page]
+const STOPS=[[15.2,0],[16.3,0],[18.6,.16],[19.4,.16],[21.6,.36],[22.2,.36],[24.6,.62],[25.2,.62],[27.9,1],[END,1]];
+function scrollAt(t){for(let i=0;i<STOPS.length-1;i++){const [a,x]=STOPS[i],[b,y]=STOPS[i+1];if(t<=b)return x+(y-x)*eio(cl((t-a)/(b-a)))}return 1}
+window.T=function(t){
+  $("A").style.display=t<CUT1?"block":"none"; $("bridge").style.display=(t>=CUT1&&t<CUT2)?"block":"none"; $("stage").style.display=t>=CUT2?"block":"none";
+  if(t<CUT1){
+    pop($("m1"),t,.40);pop($("m2"),t,.90);pop($("m3"),t,1.40);pop($("m4"),t,2.30);
+    const dots=(el,a,b)=>{const on=t>=a&&t<b;el.style.opacity=on?cl((t-a)/.2):0;el.style.transform="scale(1)";
+      [...el.children].forEach((d,i)=>{d.style.transform=`translateY(${-7*Math.max(0,Math.sin((t*6)-i*.9))}px)`;d.style.opacity=.45+.55*Math.max(0,Math.sin((t*6)-i*.9))})};
+    dots($("d1"),3.6,5.5); pop($("r1"),t,5.5); dots($("d2"),6.3,9.0); pop($("r2"),t,9.0,.36);
+    // virtual camera: orbit + push-in on the hook, slow drift in the hold, punch-in on the payoff
+    const push=Math.sin(Math.PI*p(t,1.7,1.5))*.10, drift=p(t,3,6)*.045, punch=eo(p(t,8.85,.38));
+    const s=(1+push+drift)*(1-punch)+1.32*punch, ry=-9+7*eo(p(t,0,3))+punch*2-p(t,3,6)*2, rx=3-3*p(t,0,3);
+    $("chat").style.transform=`perspective(1500px) translate(${punch*175}px,${-punch*283}px) rotateY(${ry*(1-punch)}deg) rotateX(${rx}deg) scale(${s})`;
+    $("grid").style.transform=`translate(${-t*3}px,${-t*5}px) scale(1.1)`;
+  } else if(t<CUT2){
+    lock($("L1"),t,CUT1+.1,99);
+    const o=eio(p(t,12.5,1.9)); $("lid").style.transform=`rotateX(${-86+o*84}deg)`; $("lidglow").style.opacity=o;
+    $("lap").style.transform=`scale(${1+.25*eio(p(t,13.4,1.2))})`; $("lap").style.opacity=eo(p(t,11.5,.5));
+  } else {
+    const f=eo(p(t,CUT2,.5)), lit=eo(p(t,15.2,.6));
+    $("rig").style.opacity=f; $("load").style.opacity=1-lit; $("glow").style.opacity=.25+.75*lit; $("floor").style.opacity=.3+.7*lit;
+    const u=(t-CUT2)/(END-CUT2);
+    $("tilt").style.transform=`rotateX(${9-3*u}deg) rotateY(${-17+10*u}deg) rotateZ(${1.2-1.2*u}deg) scale(${.94+.08*u})`;
+    const y=-scrollAt(t)*(PAGE_H-VIEW); document.querySelectorAll(".pg").forEach(e=>e.style.transform=`translateY(${y}px)`);
+    $("refl").style.transform="scaleY(-1)"; 
+    $("cur").style.left=(520+150*Math.sin(t*.9))+"px"; $("cur").style.top=(300+70*Math.cos(t*.7))+"px"; $("cur").style.opacity=lit;
+    $("logo").style.opacity=.9*eo(p(t,15.6,.6));
+    lock($("L2"),t,17.0,21.3); lock($("L3"),t,25.3,99);
+    $("stage").style.opacity=1-p(t,END-.35,.35)*.0;
+  }
+};
+</script>

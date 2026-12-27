@@ -1,0 +1,98 @@
+{
+ "name": "One light that never leaves",
+ "from": "glowing-dot-film",
+ "fits": "A 25 to 45 s brand or class film with a voice, few words and one small object that can stand for the viewer or the brand",
+ "build_with": "reverse-engineering-video",
+ "build_example": ".claude/skills/reverse-engineering-video/examples/glowing-dot-film",
+ "length_s": [
+  25,
+  45
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.09,
+   "does": "Point at the object and say what it is or dare the viewer",
+   "picture": "Object lights the sentence word by word, ends as punctuation"
+  },
+  {
+   "role": "turn",
+   "share": 0.07,
+   "does": "A short second line that touches the viewer",
+   "picture": "First line shatters, the object writes the next"
+  },
+  {
+   "role": "answer",
+   "share": 0.08,
+   "does": "Turn the feeling around",
+   "picture": "Dive into the object, a warm world opens"
+  },
+  {
+   "role": "list",
+   "share": 0.18,
+   "does": "Four to five single words",
+   "picture": "One bar splits into glass pills, each acts out its word"
+  },
+  {
+   "role": "rule",
+   "share": 0.14,
+   "does": "Three short phrases that show a path",
+   "picture": "Object rides a curve on a grid, then a flat graph"
+  },
+  {
+   "role": "request",
+   "share": 0.09,
+   "does": "Somebody asks for something",
+   "picture": "Message box typed by the object"
+  },
+  {
+   "role": "peak",
+   "share": 0.1,
+   "does": "The request comes alive",
+   "picture": "Grey card, a gap in the music, then light and 3D objects"
+  },
+  {
+   "role": "doubt and answer",
+   "share": 0.13,
+   "does": "A worry, then the reply that solves it",
+   "picture": "World changes colour, things come apart, then snap back"
+  },
+  {
+   "role": "callback",
+   "share": 0.05,
+   "does": "Ask about the first feeling again",
+   "picture": "Everything folds into the object, near silence"
+  },
+  {
+   "role": "sign-off",
+   "share": 0.07,
+   "does": "Name or address",
+   "picture": "Object bursts and becomes a dot in the name"
+  }
+ ],
+ "pacing": {
+  "hard_cuts": 0,
+  "first_word_by_s": 0.4,
+  "big_picture_change_every_s": [
+   2,
+   4
+  ],
+  "hold_words_at_least_s": 1.8,
+  "fps": 60
+ },
+ "captions": "None; the spoken words are the picture",
+ "sound": "Single notes, groove from the second world, a 0.4 s gap before the peak, no bass before the sign-off",
+ "moves": [
+  "Hero object in every scene",
+  "Object as punctuation",
+  "Heat on touch",
+  "Object is the transition",
+  "Word acts itself out",
+  "Grey first, then alive",
+  "Callback"
+ ],
+ "do_not_copy": [
+  "Their sentences, name and closing line",
+  "Their footage, sound and logo"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Talking head with keywords behind the speaker, re-framed per phrase, one cutaway",
+  "from": "talking-head-type-behind",
+  "fits": "The first 10 to 20 s of any talking-head video where the owner introduces himself, a class or an offer: intros, hiring or enrolment calls, announcement openers. Needs a recording on a plain backdrop.",
+  "build_with": "reverse-engineering-video",
+  "length_s": [
+    10,
+    20
+  ],
+  "beats": [
+    {
+      "role": "hook: who is speaking",
+      "share": 0.12,
+      "does": "Give the name in the first second",
+      "picture": "Flash in; speaker centred; small lead-in line, name huge behind the head"
+    },
+    {
+      "role": "credential 1",
+      "share": 0.19,
+      "does": "Say the role and where",
+      "picture": "Fast pull-out; speaker small at the bottom; one photo card above; title huge at the top; small pills for linking words"
+    },
+    {
+      "role": "credential 2",
+      "share": 0.19,
+      "does": "Say what the organisation does",
+      "picture": "Speaker moved to one side; two big words in the upper third; three small cards stacked on the free side"
+    },
+    {
+      "role": "the ask, part 1",
+      "share": 0.25,
+      "does": "Say what is wanted, as two or three qualities",
+      "picture": "Full-frame illustrated cutaway in a new colour; text inside a device outline; punch-in when the key words arrive"
+    },
+    {
+      "role": "the ask, part 2",
+      "share": 0.25,
+      "does": "Say the job or the next step",
+      "picture": "Colour-split flash back to the speaker; keyword behind the head; pull-out and two example cards; hold"
+    }
+  ],
+  "pacing": {
+    "first_text_by_s": 0.2,
+    "first_word_by_s": 0.5,
+    "words_per_minute": [
+      150,
+      200
+    ],
+    "hard_cuts_per_10s": 2,
+    "sections": 5,
+    "seconds_per_section": [
+      1.2,
+      2.5
+    ],
+    "big_words_per_section": [
+      1,
+      2
+    ],
+    "hold_at_end_of_section_s": [
+      0.4,
+      1.0
+    ]
+  },
+  "captions": "No subtitle strip. Each phrase is a lockup: a small thin lead-in line and one or two huge italic keywords in the accent colour, placed in the upper part of the frame, behind the head where possible.",
+  "sound": "On-camera voice with no pause over 0.6 s. A real track from the owner under it, or none. Short effects on the hits are allowed.",
+  "moves": [
+    "Keyword behind the head",
+    "Re-frame the speaker per phrase",
+    "Lead-in plus huge keyword lockup",
+    "Bordered photo cards that pop in",
+    "One cutaway at the turn of the message",
+    "A 2 to 6 frame hit at each section start",
+    "Pixel blocks and dot rings as repeating texture"
+  ],
+  "do_not_copy": [
+    "The speaker, her name and company, every photo and portrait in the cards, the astronaut picture, the wording of the lines, the sound, the on-screen spelling mistakes"
+  ],
+  "build_example": "examples/talking-head-type-behind (scene.html + render.mjs + tools/person_matte)"
+}

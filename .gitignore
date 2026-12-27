@@ -1,7 +1,12 @@
 analysis/
+output/
+node_modules/
 __pycache__/
 .DS_Store
+MY_LESSONS.md
+tools/person_matte
 *.mp4
 *.mov
 *.webm
 *.wav
+*.mp3

@@ -1,0 +1,29 @@
+{
+ "name": "Make your own film",
+ "tagline": "Learn to make videos with AI.",
+ "question": "What do you want to make?",
+ "answer": "My own short film",
+ "button": "Add your idea",
+ "note": "A story about my mother",
+ "wait": "Learning to make it",
+ "made_by": "Made by Lejiend",
+ "also": "Also at Lejiend",
+ "card1": "Business workflows",
+ "card2": "Threads marketing automation",
+ "ask": "Want to learn? Contact us.",
+ "address": "lejiend.link",
+ "clips": [
+  {
+   "file": "output/ai-videos/sarapan-kampung/satu-pinggan-lebih-60s.mp4",
+   "start": 36.4
+  },
+  {
+   "file": "output/ai-videos/sarapan-kampung/satu-pinggan-lebih-60s.mp4",
+   "start": 29.96
+  },
+  {
+   "file": "output/ai-videos/sarapan-kampung/satu-pinggan-lebih-60s.mp4",
+   "start": 44.92
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "name": "One hero object, one word, many moods",
+ "from": "hero-object-brand-film",
+ "fits": "A 20 to 25 s brand or product film, 16:9 or 9:16, that shows one ability (a tool, a class, a service) without a face and with very few words.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "hero-object-brand-film",
+ "length_s": [
+  20,
+  25
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.06,
+   "does": "One spoken command word",
+   "picture": "Our own line motif collapses to a point that opens the first world; hero object lands as punctuation"
+  },
+  {
+   "role": "words that act",
+   "share": 0.145,
+   "does": "Two more single words, each performing its meaning",
+   "picture": "Hero object moves into the word and becomes a letter; second word brings the first dark world"
+  },
+  {
+   "role": "the control",
+   "share": 0.055,
+   "does": "Show the one thing the viewer can choose",
+   "picture": "Letters leave, hero object grows, a small switch and a cursor appear"
+  },
+  {
+   "role": "proof A",
+   "share": 0.135,
+   "does": "Same line, two variations",
+   "picture": "Each choice opens a new colour world from the click; typeface changes with it"
+  },
+  {
+   "role": "proof B",
+   "share": 0.19,
+   "does": "One short word in three moods, rising to the loudest",
+   "picture": "Punctuation morphs over the fixed object; biggest type at the peak"
+  },
+  {
+   "role": "breath",
+   "share": 0.085,
+   "does": "No words",
+   "picture": "The last letter loosens into flowing lines"
+  },
+  {
+   "role": "meaning",
+   "share": 0.155,
+   "does": "Two short phrases that say what the viewer gets",
+   "picture": "Plain light world; only one word is swapped"
+  },
+  {
+   "role": "sign-off and ask",
+   "share": 0.175,
+   "does": "Name, then one ask",
+   "picture": "Last tool on screen becomes our logo; hold at least 1.4 s"
+  }
+ ],
+ "pacing": {
+  "hard_cuts": 0,
+  "whole_picture_changes": 10,
+  "seconds_per_world": "1 to 1.7 early, 3 at the end",
+  "wipe_s": [
+   0.35,
+   0.5
+  ],
+  "spoken_words": "about 12",
+  "first_word_by_s": 0.4,
+  "breath_after_peak_s": 1.5,
+  "final_hold_s": 1.4,
+  "fps": 60
+ },
+ "captions": "No subtitles. One or two huge centred words, which are also the spoken words; small monospace tags for the mood",
+ "sound": "A few single spoken words in clearly different deliveries; low end held back until the first dark world, fullest in the breath, fading before the name; one effect per wipe. About -16 LUFS",
+ "moves": [
+  "One hero object is in nearly every scene and always has a job",
+  "Every world change grows out of the hero object, never a cut",
+  "The word performs its meaning",
+  "Punctuation carries the emotion",
+  "One word, changed one thing at a time",
+  "A text-free breath after the loudest moment",
+  "The last tool on screen becomes the logo"
+ ],
+ "do_not_copy": [
+  "The words, languages and their order",
+  "The blue and red silk ball: our hero object needs its own shape or material and colours",
+  "Both logos and the bars that turn into one",
+  "The recorded voices and the music",
+  "The exact pill switch design"
+ ]
+}

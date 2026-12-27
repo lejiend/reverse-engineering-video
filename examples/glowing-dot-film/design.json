@@ -1,0 +1,41 @@
+{
+ "note": "Look of THIS reference, read from 23 full-size frames. Ours is drawn by our own code with our words.",
+ "canvas": "1920x1080, 60 fps",
+ "worlds": [
+  {
+   "name": "black with a grid of points",
+   "colour": "#000000, points #3C3838",
+   "used_for": "hook, turn, callback"
+  },
+  {
+   "name": "amber cloth",
+   "colour": "black gaps, folds #A8500C, hot spots #F5C416",
+   "used_for": "everything else, dimmed and softly out of focus behind objects"
+  },
+  {
+   "name": "blue",
+   "colour": "folds #1846C8 on #02040C",
+   "used_for": "only while things are broken"
+  }
+ ],
+ "dot": "white-hot core, orange glow, tapering tail, soft orange shock ring on landings",
+ "type": {
+  "big": "Inter Tight 600, tight, 78 to 88 % of the width",
+  "loud": "Inter Tight 700 on the card and the address",
+  "small": "JetBrains Mono 500"
+ },
+ "components": [
+  "glass pill and message box with rim light near the dot",
+  "ladder curve on a grid",
+  "timeline rows",
+  "card with sphere, cube, cone and ring",
+  "glass pill round the address"
+ ],
+ "ours_not_theirs": [
+  "words, story and voice",
+  "curve goes up, not down",
+  "things come apart in the blue world and are fixed",
+  "gong-chime (bonang), rebana and gong in D",
+  "reflection picture made with Codex"
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "title": "SQL hook (our own): SQL before Python and AI",
+ "one_line": "A 32 s talking-head hook: one question to the viewer, a ranked answer, one reason, then a follow ask. Every picture is drawn from the words being said, in a code-editor window above or beside the speaker.",
+ "hook": {
+  "type": "Direct question to one kind of viewer, then a command to stay",
+  "picture": "Face large and centred from the first frame; a small editor window above him already typing the question (0.0-2.5 s)",
+  "words": "Nak jadi data analyst? Dengar ni dulu.",
+  "text": "The question types itself in the window with the job title in gold; a gold pill with a down arrow repeats the command; word-by-word caption on his chest",
+  "why_it_works": "The viewer is named in the first second, the picture moves before he finishes the first word (first sound at 0.25 s), and the three parts do different jobs: face = trust, window = the question, pill = the instruction."
+ },
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 3.0,
+   "role": "hook",
+   "say": "Nak jadi data analyst? Dengar ni dulu.",
+   "show": "Face layout: speaker card large, editor window small above him",
+   "text": "Typed headline, gold pill 'Dengar ni dulu', caption word by word",
+   "edit": "Headline types letter by letter; pill pops in at 1.6 s on the second sentence",
+   "frames": [
+    "h_0000500.jpg",
+    "h_0001500.jpg",
+    "h_0002500.jpg"
+   ]
+  },
+  {
+   "start": 3.0,
+   "end": 8.25,
+   "role": "answer",
+   "say": "Skil pertama yang awak kena kuasai ialah SQL, bukan Python, bukan AI.",
+   "show": "Layout glides: window grows to fill the top, speaker shrinks to the bottom right. A query types out and its 'result' is the answer chip",
+   "text": "SELECT skill FROM data_analyst ORDER BY penting LIMIT 1; then chips SQL (gold), Python, AI (struck out in red)",
+   "edit": "Layout change at 3.0 s (biggest picture change in the video); each chip lands on its own word at 5.9, 6.6, 7.1 s",
+   "frames": [
+    "c_0003300.jpg",
+    "f_0004885.jpg",
+    "c_0006470.jpg"
+   ]
+  },
+  {
+   "start": 8.25,
+   "end": 16.4,
+   "role": "nuance",
+   "say": "Python adalah additional dalam data analyst, dan AI adalah untuk bantu awak selepas awak dah faham fundamental SQL.",
+   "show": "The same three chips stay; their labels change as he re-ranks them",
+   "text": "Tags change: WAJIB DULU, + TAMBAHAN, BUKAN DULU becomes PEMBANTU; a progress bar fills on the SQL chip",
+   "edit": "No new scene for 8 s: the existing picture is edited in place (strike clears, colour changes, bar fills)",
+   "frames": [
+    "f_0008506.jpg",
+    "f_0010542.jpg",
+    "f_0012578.jpg",
+    "f_0014614.jpg"
+   ]
+  },
+  {
+   "start": 16.4,
+   "end": 22.5,
+   "role": "reason",
+   "say": "Kenapa SQL? Sebab hampir semua company simpan data dalam database.",
+   "show": "Window clears to a big two-line question, then office buildings rise, gold dots fall into a database cylinder",
+   "text": "Kenapa SQL? / Hampir semua company / DATABASE",
+   "edit": "Jump cut in the voice at 16.35 s hidden by the scene change; one object per phrase (buildings, dots, database)",
+   "frames": [
+    "c_0016650.jpg",
+    "c_0017980.jpg",
+    "f_0020430.jpg"
+   ]
+  },
+  {
+   "start": 22.5,
+   "end": 24.95,
+   "role": "payoff",
+   "say": "So itu sebabnya kenapa SQL.",
+   "show": "A second query types and returns rows",
+   "text": "SELECT * FROM database;",
+   "edit": "Typing again, echoing the answer beat",
+   "frames": [
+    "f_0022880.jpg"
+   ]
+  },
+  {
+   "start": 24.95,
+   "end": 30.0,
+   "role": "call to action",
+   "say": "Follow saya kalau nak belajar SQL dari kosong, banyak lagi di video akan datang.",
+   "show": "Layout glides back to the face; in the window a cursor clicks Follow, which turns into Following, then a 5-step learning track lights up",
+   "text": "Following, Belajar SQL dari kosong, track 0 > SELECT > WHERE > JOIN > GROUP BY",
+   "edit": "Second layout change at 25.0 s; the ask is acted out (cursor click) at the word Follow",
+   "frames": [
+    "c_0025330.jpg",
+    "f_0026997.jpg",
+    "f_0028663.jpg"
+   ]
+  },
+  {
+   "start": 30.0,
+   "end": 32.4,
+   "role": "end card",
+   "say": "",
+   "show": "Full-screen brand card",
+   "text": "LEJIEND, FOLLOW UNTUK Belajar SQL dari kosong, a typed query, lejiend.link pill, community line",
+   "edit": "Fades in line by line after the voice ends",
+   "frames": [
+    "c_0030330.jpg",
+    "s001b_0032100.jpg"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "opens": 0.25,
+   "question": "What should someone who wants this job hear first?",
+   "closes": 5.9
+  },
+  {
+   "opens": 5.9,
+   "question": "Why that skill and not the two popular ones?",
+   "closes": 22.5
+  },
+  {
+   "opens": 26.0,
+   "question": "What comes after the basics? (the track, answered only in later videos)",
+   "closes": null
+  }
+ ],
+ "captions": {
+  "style": "Two to three words at a time, bold white with a dark outline, the word being spoken turns gold",
+  "position": "On his chest in the face layout; centred under the window in the art layout",
+  "keywords": "SQL, Python, AI, data, analyst, database, Follow stay gold"
+ },
+ "sound": {
+  "voice": "Close, steady, about 133 words a minute, 65 words in 30 s",
+  "bed": "Very quiet bed under the voice (about -47 dBFS between words)",
+  "effects": "Typing while text types, a whoosh on each layout or scene change",
+  "pauses": "None longer than 0.6 s: the pauses in the recording were trimmed"
+ },
+ "cta": {
+  "ask": "Follow, with a reason (learn it from zero) and a promise (more videos coming)",
+  "when": "24.95 s, 77% of the way in, after the payoff",
+  "shown_as": "The follow button is clicked on screen, then a learning track, then the end card with the link"
+ },
+ "signature_moves": [
+  {
+   "move": "The words decide the picture",
+   "evidence": "chips at 5.9, 6.6, 7.1 s, each on its own word",
+   "how_we_do_it": "tiktok-hook-video beat sheet: one beat per phrase"
+  },
+  {
+   "move": "Two layouts, used with intent",
+   "evidence": "changes at 3.0 s and 25.0 s (frames c_0003300, c_0025330)",
+   "how_we_do_it": "hook.json layout: face for hook and ask, art for the explanation"
+  },
+  {
+   "move": "The topic's own tool is the stage",
+   "evidence": "editor window from 0.0 s, query typed at 3.1 s",
+   "how_we_do_it": "scenes.html stage themed to the topic"
+  },
+  {
+   "move": "Edit the picture in place instead of replacing it",
+   "evidence": "8.25-16.4 s, frames f_0008506 to f_0014614",
+   "how_we_do_it": "keep one scene, animate labels and colours"
+  },
+  {
+   "move": "Act out the call to action",
+   "evidence": "cursor click at 25.0 s (frame c_0025330)",
+   "how_we_do_it": "Follow button scene in the face layout"
+  },
+  {
+   "move": "Hide voice cuts under a scene change",
+   "evidence": "16.35 s soft change (frame c_0016650)",
+   "how_we_do_it": "put keep-range seams where the stage changes"
+  }
+ ],
+ "numbers": {},
+ "studied": [
+  "Our own published SQL hook, chosen as the first test because its beat sheet is known, so the measurements could be checked against the truth",
+  "The first 3 s frame by frame (7 frames, every 0.5 s): what is on screen before and during the first sentence",
+  "Where the picture really changes: 0 hard cuts, 6 soft changes found by frame difference, each one looked at in its frame",
+  "Speech timing: 65 words, 13 phrases, starts snapped to the sound; compared with the beat times in the hook's own beat sheet",
+  "Sound: loudness per second and the level between words",
+  "Structure: which sentence does which job, and how long each job gets"
+ ],
+ "lessons": [
+  "Hard-cut counting says nothing about this style: it has 0 cuts but the picture changes on almost every phrase. Soft changes and frames are the real evidence.",
+  "The hook is 3 s, the answer arrives by 6 s. Nothing is held back for long; the second loop (why?) carries the middle.",
+  "Half the video (8-16 s nuance) uses no new scene. Changing labels on a picture the viewer already understands is cheaper to make and easier to follow.",
+  "The ask comes at about three quarters, after the payoff, and gets its own layout and its own animation.",
+  "Measured phrase starts were within about 0.1-0.25 s of the known beat times once snapped to the sound; raw whisper times were off by up to 0.4 s."
+ ],
+ "unsure": [
+  "Whether the quiet bed is music or room tone: the level alone cannot tell",
+  "Whisper spelling for Manglish was poor (data analyst became 'datang analogis'); the lines here were corrected from the captions visible in the frames",
+  "No view or like numbers: this was read from a local file, so performance is not part of this study"
+ ],
+ "method_notes": [
+  "A video with 0 hard cuts can still change on every phrase. Read the soft changes and the fill frames, not the cut count.",
+  "Whisper base spells Manglish badly. Correct every spoken line from the captions visible in the frames.",
+  "Phrase starts snapped to the sound are the times to trust (within about 0.1-0.25 s); raw whisper word times drift up to 0.4 s."
+ ],
+ "craft": [
+  {
+   "term": "Kinetic typography",
+   "area": "motion",
+   "plain": "Text that is animated as the main visual.",
+   "seen": "0.3-2.5 s headline types out (h_0000500, h_0001500)",
+   "why": "The question is read while it is heard",
+   "how_we_make_it": "typed() helper in scenes.html"
+  },
+  {
+   "term": "Type-on",
+   "area": "motion",
+   "plain": "Text appearing letter by letter like typing.",
+   "seen": "3.1 s query (c_0003300), 22.5 s second query (f_0022880)",
+   "why": "Looks like the real tool being used",
+   "how_we_make_it": "typed() with typing clicks in sfx"
+  },
+  {
+   "term": "Layout change (2.5D glide)",
+   "area": "camera",
+   "plain": "The frame is rearranged smoothly: the speaker shrinks and the stage grows.",
+   "seen": "3.0 s and 25.0 s (c_0003300, c_0025330)",
+   "why": "Works like a cut without losing the speaker",
+   "how_we_make_it": "hook.json layout, 0.45 s glide"
+  },
+  {
+   "term": "Pop-in with stagger",
+   "area": "motion",
+   "plain": "Items grow in one after another.",
+   "seen": "chips at 5.9, 6.6, 7.1 s (c_0006470)",
+   "why": "One item per spoken word",
+   "how_we_make_it": "pop() per beat"
+  },
+  {
+   "term": "Jump cut",
+   "area": "edit",
+   "plain": "A cut inside the same shot to remove a pause.",
+   "seen": "16.35 s (c_0016650), hidden by a scene change",
+   "why": "Keeps pace without the viewer noticing",
+   "how_we_make_it": "hook.json keep ranges"
+  },
+  {
+   "term": "Word-by-word captions",
+   "area": "motion",
+   "plain": "Subtitles shown two or three words at a time with the spoken word highlighted.",
+   "seen": "whole video, e.g. h_0001000",
+   "why": "Readable with sound off",
+   "how_we_make_it": "hook.json captions and gold list"
+  },
+  {
+   "term": "SFX tied to motion",
+   "area": "sound",
+   "plain": "Short sounds on things that move: typing clicks and whooshes.",
+   "seen": "whoosh near 3.0 s (sound starts before the voice at 3.1 s)",
+   "why": "Makes graphics feel physical",
+   "how_we_make_it": "hook.json sfx typing / whoosh"
+  }
+ ]
+}

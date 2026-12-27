@@ -1,0 +1,20 @@
+{
+ "name": "One fixed mark, a slowing wheel of worlds, then the logo",
+ "from": "fixed-mark-logo-wheel",
+ "fits": "A short brand film or logo reveal for a brand with a simple symbol. 9:16 or 16:9, no voice.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "none yet: to be saved as an example after the rebuild",
+ "length_s": [8, 20],
+ "beats": [
+  {"role": "hook", "share": 0.07, "does": "Make the eye lock on the mark", "picture": "Very fast flicker of worlds around a fixed mark"},
+  {"role": "build", "share": 0.28, "does": "Slow the wheel so pictures become readable", "picture": "Same worlds again, dark against light"},
+  {"role": "reading time", "share": 0.41, "does": "Say the message, one sentence per picture", "picture": "Calm worlds with one small movement each"},
+  {"role": "turn and reveal", "share": 0.07, "does": "Let the mark open the ending", "picture": "Circle opens from the mark, mark slides into the name"},
+  {"role": "end card", "share": 0.17, "does": "Hold the logo and give the address", "picture": "Plain light frame"}
+ ],
+ "pacing": {"first_hold_frames_at_30fps": 2, "last_hold_frames_at_30fps": 16, "growth_per_cut": 1.1, "cuts": 30, "mark_width_share": 0.11, "iris_s": 0.23, "end_hold_s": 1.5},
+ "captions": "No subtitles. Words live inside the pictures; a sentence only appears once the wheel is slow",
+ "sound": "One tap per cut from the cut list, no deep sound until the circle opens, then one low hit and a tone that rings out",
+ "moves": ["One mark locked in place", "The slowing wheel", "The mark recolours to suit each world", "The mark belongs to the world it is in", "Dark and light versions of one world", "Quiet life inside a hold", "The circle opens out of the mark", "The mark becomes the logo"],
+ "do_not_copy": ["The symbol, the company name and its verbs", "The red, black and white palette", "The exact pictures and their layouts", "The sounds"]
+}

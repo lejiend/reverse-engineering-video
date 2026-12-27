@@ -1,0 +1,21 @@
+{
+ "name": "Question, ranked answer, one reason, follow",
+ "from": "sql-hook-take-10",
+ "fits": "A 25-35 s talking-head hook that corrects where a beginner should start.",
+ "build_with": "tiktok-hook-video",
+ "length_s": [25, 35],
+ "beats": [
+  {"role": "hook", "share": 0.09, "does": "Name the viewer with a question, then tell them to stay", "picture": "Face large; small themed window types the question; pill repeats the command"},
+  {"role": "answer", "share": 0.16, "does": "Give the answer early as a ranking: the right first step and two popular wrong ones", "picture": "Switch to the big stage; the topic's tool produces the answer; one chip per item, wrong ones struck out"},
+  {"role": "nuance", "share": 0.25, "does": "Be fair to the two rejected items: say what each is really for and when", "picture": "Same chips, labels and colours change in place; no new scene"},
+  {"role": "reason", "share": 0.19, "does": "Ask why out loud, then give one concrete reason from the real world", "picture": "Clear the stage; big question; one object per phrase"},
+  {"role": "payoff", "share": 0.08, "does": "Close the reason in one short line", "picture": "Echo the answer beat's animation"},
+  {"role": "call to action", "share": 0.16, "does": "Ask for the follow with a reason and a promise of what comes next", "picture": "Back to the face; act out the follow; show the path ahead"},
+  {"role": "end card", "share": 0.07, "does": "Brand, promise, link", "picture": "Full-screen card after the voice ends"}
+ ],
+ "pacing": {"first_sound_by_s": 0.3, "answer_by_s": 6, "words_per_minute": [125, 140], "hard_cuts": 0, "picture_change": "on nearly every phrase", "pauses": "trim anything over 0.6 s", "layout_changes": 2},
+ "captions": "Two to three words at a time, spoken word highlighted, keywords stay highlighted",
+ "sound": "Voice forward, a very quiet bed, typing and whoosh effects tied to what moves",
+ "moves": ["Words decide the picture", "Face layout for hook and ask, stage layout for explaining", "The topic's own tool is the stage", "Edit the picture in place", "Act out the ask", "Hide voice cuts under scene changes"],
+ "do_not_copy": ["The topic, the sentences and the ranking itself: write new ones for the new subject", "Any on-screen wording", "For a recipe taken from someone else's video: also their footage, music, logo, face and voice"]
+}

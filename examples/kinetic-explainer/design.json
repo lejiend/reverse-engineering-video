@@ -1,0 +1,37 @@
+{
+ "note": "The look of THIS reference, measured from 16 full-size frames (work/look/). Our rebuild follows it with our own plates, fonts, icons and words. Not a house style: every reference gets its own design.json.",
+ "canvas": {"size": "1080x1920", "safe": "x 68..928, y 240..1350", "centre_x": 500},
+ "worlds": [
+  {"name": "dream-pink", "used_for": "hook, what you do", "ref": "0-9.2 s",
+   "background": "soft-focus 3D landscape plate: pink grass hills, stream, hazy pale sky; white haze over the top third and a coral wash rising from the bottom",
+   "colours": {"ink": "#3a2533", "accent": "#e8415b", "accent_soft": "#f7a8b4", "glass": "rgba(255,255,255,.42)", "glow": "#ff8a5c"}},
+  {"name": "night-red", "used_for": "what it costs, how it works, before", "ref": "9.2-13.5, 17.6-28.4 s",
+   "background": "flat near-black #1b1b1e with a large soft coral-red gradient bleeding in from one edge (bottom for the cost, top corner for the process)",
+   "colours": {"ink": "#ffffff", "accent": "#e8392b", "accent_soft": "#f79a94", "panel": "#ffffff", "line": "rgba(255,255,255,.35)"}},
+  {"name": "dream-violet", "used_for": "name the fix, after", "ref": "13.5-17.6, 28.4-35.7 s",
+   "background": "soft-focus 3D landscape plate: lavender lake, violet grass and bell flowers out of focus in the lower corners, periwinkle sky",
+   "colours": {"ink": "#2a1d4a", "accent": "#8b4be8", "accent_deep": "#5b2ea6", "glass": "rgba(255,255,255,.38)", "panel": "#ffffff"}},
+  {"name": "plain-night", "used_for": "call to action", "ref": "35.7-41.6 s",
+   "background": "flat #1b1b1e, nothing else", "colours": {"ink": "#ffffff", "accent": "#e8392b"}}
+ ],
+ "type": {
+  "sans": {"ref_look": "geometric grotesk, medium weight, tight tracking, lower case", "ours": "Urbanist 500/700/800", "use": "labels, UI text, lockups"},
+  "serif": {"ref_look": "condensed high-contrast serif, upright and italic, used for ONE emphasised word or a number", "ours": "Instrument Serif 400 + italic", "use": "the key word of a lockup, list numbers, the product name"},
+  "mono": {"ref_look": "light monospace in the accent colour", "ours": "JetBrains Mono 400", "use": "typed text, status pills, code"},
+  "rules": ["mix sans + one serif-italic word in the same lockup", "sizes jump hard: label 46-52 px, lockup 120-260 px on 1080 wide", "lower case for labels, capitals only for the single payoff lockup"]
+ },
+ "components": [
+  {"name": "label", "what": "white rectangle, square corners, sans 50 px, dark or accent text; the caption of the scene", "where": "top third, about y 300"},
+  {"name": "selection handles", "what": "four small white squares at the corners of a label or frame, joined by a hairline; sometimes extended into full-height guide lines", "why": "the design-app motif that ties every scene together"},
+  {"name": "glass card", "what": "frosted panel: blur 20-30 px, white 35-45 % fill, 1.5 px light inner border, radius 36-48, soft outer glow, often a second larger faint frame behind it"},
+  {"name": "status pill", "what": "white or glass rounded pill with a small spinning asterisk and mono text"},
+  {"name": "numbered row", "what": "white rounded row, accent block on the left with a serif number, a squiggle or text on the right; rows fan wider in the middle then settle"},
+  {"name": "icon tile", "what": "square accent tile (or white tile on dark) with one line icon; a small round check badge on the corner when done"},
+  {"name": "number chips", "what": "white squares with a serif-italic number, scattered around a central card at different depths"},
+  {"name": "braces", "what": "the last line sits between a pair of mono curly braces on the plain dark frame"},
+  {"name": "glow orb", "what": "round coral or white orb with a 4-point sparkle and a soft halo; floating 4-point glass sparkles as depth props"}
+ ],
+ "depth": ["plate drifts slowly (2-3 % scale over the scene)", "props at three depths: far blurred, mid sharp, near large and blurred", "soft coloured shadow under every card, never black on the pastel worlds"],
+ "motion": ["blur-in for words (16 px to 0, 0.3 s)", "labels swap in place with a quick wipe, text typed", "rows stagger 0.05-0.08 s", "cards scale from 0.9 with slight overshoot", "transitions inside a chapter: push / zoom through; between chapters: hard cut", "guide lines draw across before the handles pop"],
+ "ours_not_theirs": ["our own plates (generated for this video, 2026-12-17)", "open-licence fonts", "our own icons drawn as SVG", "no product logos of other AI tools, no 'Clauding' pill, none of their words", "LEJIEND wordmark on the last frame"]
+}

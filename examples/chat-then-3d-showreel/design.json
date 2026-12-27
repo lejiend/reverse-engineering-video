@@ -1,0 +1,50 @@
+{
+ "chat": {
+  "note": "Owner: keep the WhatsApp text colour and box as in the reference",
+  "background": "#1f272c with line drawings #2a3338",
+  "sent": "#015e4d",
+  "preview_box": "#014f40",
+  "received": "#504d52",
+  "text": "#ffffff with a soft white glow",
+  "link": "#18dbb4",
+  "ticks_read": "#6ccff0",
+  "radius": 48,
+  "tail": "top corner, 66 x 112",
+  "font": "Apple system sans (on this Mac)"
+ },
+ "rooms": {
+  "A": "White wall, sun through blinds, terracotta desk on white drawer units, ultrawide screen, laptop, blue desk mat, white mesh chair, black shelf with books, monstera, round rug, armchair",
+  "B": "Wood slats and rough stone, shelves with light strips and hanging plants, wooden desk on white drawers, graphite ergonomic chair, red screens, round red lamp, sofa, white rug, herringbone floor"
+ },
+ "hero": "Glitter arrow, violet to red in room A, red in room B",
+ "type": {
+  "heavy": "Apple system sans 700 to 850",
+  "geometric": "Outfit 500 to 600",
+  "code": "Menlo",
+  "brush": "Marker Felt on the toys"
+ },
+ "worlds": [
+  "cutting-mat white",
+  "sky blue",
+  "orange on white",
+  "pale grey tiles",
+  "magenta and black",
+  "cream and dark red",
+  "pink and violet gradients",
+  "mint and violet",
+  "black and ember",
+  "amber",
+  "burnt orange and cream",
+  "black with white and gold logo"
+ ],
+ "motion": {
+  "chat_camera": "measured keys",
+  "enter": "slide and settle 0.13 to 0.19 s",
+  "cuts": "hard cuts only, no blurred swipes",
+  "blur": "6 sub-frames in 2D, half shutter in 3D"
+ },
+ "changed_from_reference": [
+  "All words, pictures, objects and music are ours",
+  "Logo and address on the final black"
+ ]
+}

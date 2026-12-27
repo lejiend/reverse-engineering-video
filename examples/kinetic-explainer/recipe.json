@@ -1,0 +1,22 @@
+{
+ "name": "Accusation hook, problem, named fix, before/after, comment ask",
+ "from": "kinetic-explainer",
+ "fits": "A 35-45 s faceless explainer with a fast voiceover that sells one free resource (a guide, a class, a template) by first showing what the viewer does wrong. Needs a recorded or approved voice.",
+ "build_with": "video-generation-promo",
+ "length_s": [35, 45],
+ "beats": [
+  {"role": "hook", "share": 0.10, "does": "Accuse one common habit: if you do this, you are probably doing it wrong", "picture": "Kinetic type from frame 0 under a colour wipe; problem palette"},
+  {"role": "problem: what you do", "share": 0.12, "does": "Describe the lazy version of the habit and its dull result", "picture": "Fake UI of the tool being used the lazy way, type-on"},
+  {"role": "problem: what it costs", "share": 0.10, "does": "Name the real damage and the public embarrassment", "picture": "Palette turns dark; evidence shown as a card (errors found, reactions)"},
+  {"role": "solution: name it", "share": 0.10, "does": "Name the fix, its size in a number, and that it is ready to use", "picture": "Hard cut to the solution palette; name card blurs in; numbered tiles"},
+  {"role": "how it works", "share": 0.15, "does": "Three things it does, in order", "picture": "One label that swaps per phrase; stagger list; icons with ticks"},
+  {"role": "before", "share": 0.11, "does": "Four short pains, one per second", "picture": "Dark frame, one changing label, icons piling up"},
+  {"role": "after", "share": 0.18, "does": "Three matching gains, then the time claim", "picture": "Solution palette; icons joined by connector lines; big type lockup"},
+  {"role": "call to action", "share": 0.14, "does": "Who it is for, then one ask with a keyword and a second way to get it", "picture": "Hard cut to an empty frame; keyword typed in a box"}
+ ],
+ "pacing": {"first_text_by_s": 0, "first_word_by_s": 0.4, "words_per_minute": [170, 185], "talk_share": 0.95, "hard_cuts": 5, "scene_changes": 17, "seconds_per_scene": 2.4, "words_on_screen_per_beat": [1, 4]},
+ "captions": "No subtitles: keywords only, each inside the scene design; one repeated label device",
+ "sound": "Continuous voice with pauses trimmed; music only from a real track, even level",
+ "moves": ["Kinetic typography synced to voice", "Blur-in", "Colour script by story part", "Glass cards and fake UI", "One label device", "Stagger list for numbers", "Transitions inside chapters, hard cuts between", "Before/after told as mirrored scenes", "Empty frame for the ask"],
+ "do_not_copy": ["The topic, the method name, every sentence and on-screen phrase", "Their landscapes, colours, typefaces and the status-pill joke: use our brand", "The music and the voice", "A comment-keyword ask we cannot fulfil, or any claim (numbers, speed) we cannot back"]
+}

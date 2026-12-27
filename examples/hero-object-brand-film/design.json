@@ -1,0 +1,20 @@
+{
+ "note": "The look of THIS reference, read from 16 full-size frames (work/look/full16.jpg) and 72 hand-off frames (work/look/handoffs.jpg). Ours keeps the method and uses our own object, colours, fonts and words. Not a house style.",
+ "canvas": {"master": "1920x1080, 60 fps", "vertical": "1080x1920, same scenes, words centred at 43 % of the height, inside x 90..990 and y 260..1330"},
+ "hero_object": {"reference": "a ball with moving blue or red silk inside", "ours": "the gold bar from the first E of the LEJIEND logo: brushed gold with a slow moving sheen, soft glow in the dark worlds, flat logo gold when it lands"},
+ "worlds": [
+  {"name": "ink", "colour": "#0B0B10", "used_for": "stuck, I can't, the breath"},
+  {"name": "paper", "colour": "#FAF6EF", "used_for": "start, small, the choice, can I, the ending"},
+  {"name": "navy silk", "colour": "#071427 to #1F4E8C", "used_for": "AI"},
+  {"name": "coral silk", "colour": "#7A1F1C to #FF9A7A", "used_for": "Data"},
+  {"name": "sand silk", "colour": "#F3E3BC to #FFF9EC", "used_for": "Cloud"},
+  {"name": "gold silk", "colour": "#E39A1F to #FFD978", "used_for": "I can (peak)"}],
+ "type": {
+  "plain": {"reference": "neutral grotesk, tight, heavy medium", "ours": "Inter Tight 600"},
+  "question": {"reference": "high-contrast serif italic", "ours": "Instrument Serif italic"},
+  "loud": {"reference": "heavy capitals", "ours": "Archivo 900"},
+  "small": {"reference": "small sans under the picture", "ours": "Inter Tight 500"}},
+ "components": ["one or two huge centred words", "topic switch with a sliding pill and a cursor", "thin contour lines over the silk", "concentric rings on one wipe", "echo outlines at the peak", "ribbon of about 120 thin lines in the breath", "logo that grows out of the hero object"],
+ "motion": ["wipes 0.45 s, always from the bar or the click", "bar moves 0.3 to 0.45 s with a slight overshoot", "4 sub-frames per frame for real motion blur", "letters stagger 0.03 s", "scene changes on a 120 BPM grid (every 0.5 s)"],
+ "ours_not_theirs": ["no ball, no languages, no sound waves, no bracket tags", "all textures drawn by our own shader", "LEJIEND wordmark from our own file"]
+}

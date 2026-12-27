@@ -1,0 +1,96 @@
+{
+ "name": "Chat wait, then the work",
+ "from": "chat-then-3d-showreel",
+ "fits": "A 25 to 32 s film without a voice that shows a lot of finished work: showreel, services, class results. 16:9.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "chat-then-3d-showreel",
+ "length_s": [
+  25,
+  32
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.1,
+   "does": "Start a chat the viewer can read at once",
+   "picture": "Sent bubbles slide up, link card"
+  },
+  {
+   "role": "read",
+   "share": 0.05,
+   "does": "Show that it was seen",
+   "picture": "Snap zoom on the ticks turning blue"
+  },
+  {
+   "role": "wait",
+   "share": 0.17,
+   "does": "Make the viewer wait twice",
+   "picture": "Typing dots, half an answer, dots again"
+  },
+  {
+   "role": "verdict",
+   "share": 0.09,
+   "does": "The other person reacts loudly",
+   "picture": "Capital letters, burning emoji, lens bulge"
+  },
+  {
+   "role": "rooms",
+   "share": 0.06,
+   "does": "First proof, highest quality",
+   "picture": "Two 3D desk rooms, one flying object"
+  },
+  {
+   "role": "objects",
+   "share": 0.18,
+   "does": "Range of work",
+   "picture": "Keys, clouds, screen, collage, product and type"
+  },
+  {
+   "role": "sentence",
+   "share": 0.07,
+   "does": "One thought in type",
+   "picture": "Three type cards and a click"
+  },
+  {
+   "role": "worlds",
+   "share": 0.22,
+   "does": "More range, shorter and shorter",
+   "picture": "Toys, website, big words, desk, gauge, phone, letters, products"
+  },
+  {
+   "role": "sign-off",
+   "share": 0.06,
+   "does": "Name and address",
+   "picture": "Logo on black"
+  }
+ ],
+ "pacing": {
+  "first_part_cuts": 0,
+  "showreel_shots": 21,
+  "shot_s": [
+   0.27,
+   1.3
+  ],
+  "median_shot_s": 0.75,
+  "tempo_bpm": 168,
+  "fps": 60
+ },
+ "captions": "None. Words are messages first, then one to three words per shot",
+ "sound": "Soft bed and message pops in the chat, a breath, then a full groove; one low hit per big change; about -15 LUFS",
+ "moves": [
+  "The chat camera follows every message",
+  "Punch-in on the ticks turning blue",
+  "Two waits with typing dots",
+  "Flames that really burn on the reply",
+  "A 3D desk room with sun, blinds and full furniture",
+  "One arrow flies through the rooms",
+  "Every shot is its own small world",
+  "Letterbox bars change height per shot"
+ ],
+ "do_not_copy": [
+  "The messages and the client's reply",
+  "Other companies' names, products and logos seen in the shots",
+  "The people and photos in it",
+  "The music"
+ ]
+}

@@ -1,0 +1,244 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*__FONTS__*/
+:root{--paper:#ead7a8;--ink:#141414;--red:#d9574a;--lite:#f4e6c0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:Urbanist,sans-serif;color:var(--ink)}
+#bg{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><g fill='none' stroke='%23f3e5bf' stroke-width='7'><path d='M-10 70H430M-10 210H430M-10 330H430M90 -10V430M250 -10V430M370 -10V430'/><path d='M-10 140L160 -10M120 430L430 150' stroke-width='11'/><circle cx='250' cy='210' r='34'/></g><g fill='%23e4d09c' opacity='.55'><rect x='104' y='84' width='56' height='50'/><rect x='170' y='84' width='66' height='112'/><rect x='264' y='224' width='92' height='92'/><rect x='14' y='224' width='62' height='92'/><rect x='264' y='344' width='92' height='62'/></g></svg>");opacity:.9}
+.tape{position:absolute;left:-200px;width:1700px;height:74px;background:#efdfb4;border-top:2px solid #cdb882;border-bottom:2px solid #cdb882;font:400 22px "JetBrains Mono";letter-spacing:5px;color:#a8935f;white-space:nowrap;overflow:hidden}
+.tape i{position:absolute;left:0;bottom:0;width:4000px;height:16px;background:repeating-linear-gradient(90deg,#bfa972 0 2px,transparent 2px 20px)}
+.tape span{position:absolute;top:12px;left:0;width:4000px}
+#head{position:absolute;left:68px;top:250px;width:864px;height:68px;border:3px solid var(--ink);border-radius:34px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 14px;font:400 21px "JetBrains Mono";letter-spacing:3px}
+#head b{display:flex;align-items:center;gap:12px;font:800 27px Urbanist;letter-spacing:3px}
+#head img{height:44px;width:44px;border-radius:50%;background:var(--ink);object-fit:cover}
+#label{position:absolute;left:0;width:1000px;top:352px;text-align:center}
+#label span{display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:14px;box-shadow:9px 9px 0 var(--ink);padding:10px 34px 14px;font:800 66px Urbanist;letter-spacing:-.5px;white-space:nowrap}
+#stage{position:absolute;inset:0;filter:url(#mb)}
+.sc{position:absolute;inset:0;visibility:hidden}
+.e,.abs{position:absolute}
+.card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:11px 11px 0 var(--ink)}
+.sheet{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:20px}
+.mono{font-family:"JetBrains Mono";letter-spacing:2px}
+.tag{background:var(--ink);color:var(--lite);border-radius:14px;font:800 52px Urbanist;padding:12px 30px 16px;white-space:nowrap;box-shadow:7px 7px 0 rgba(20,20,20,.25)}
+.pill{background:#fff;border:4px solid var(--ink);border-radius:40px;font:800 40px Urbanist;padding:8px 26px 12px;white-space:nowrap;box-shadow:6px 6px 0 var(--ink)}
+.num{font:800 128px Urbanist;letter-spacing:-3px;line-height:1}
+.ncard{width:390px;height:300px;padding:30px 34px}
+.ncard .mono{font-size:24px;font-weight:700}
+.ncard .num{margin-top:44px}
+.badge{width:118px;height:118px;border-radius:50%;background:var(--ink);color:var(--lite);font:800 84px Urbanist;display:flex;align-items:center;justify-content:center;border:5px solid var(--paper);line-height:1;padding-bottom:10px}
+.hl{border-radius:10px;padding:0 8px;margin:0 2px 0 -8px}
+.hl.on{background:var(--ink);color:var(--lite)}
+.ed{background:#1b1b1b;border-radius:14px;color:#f1e2b8;font:400 34px "JetBrains Mono";padding:30px 34px;line-height:1.62;white-space:pre}
+.ed .k{color:#fff;font-weight:700}
+.bar{display:flex;align-items:center;gap:12px;height:76px;padding:0 26px;font:400 24px "JetBrains Mono";letter-spacing:2px}
+.bar u{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);display:block}
+.run{margin-left:auto;background:var(--ink);color:var(--lite);border-radius:30px;padding:8px 24px;font-weight:700}
+table{border-collapse:collapse;width:100%;font:700 31px Urbanist}
+th{font:700 22px "JetBrains Mono";letter-spacing:2px;text-align:left;padding:16px 26px;border-bottom:4px solid var(--ink)}
+td{padding:0 26px;height:51px;border-bottom:2px solid #ddd}
+td:first-child,td:last-child{font:400 25px "JetBrains Mono";color:#555}
+tr.am.on td{background:var(--ink);color:var(--lite);border-color:var(--ink)}
+tr.am.on td:first-child,tr.am.on td:last-child{color:#cdbb8c}
+#cap{position:absolute;left:68px;top:1110px;width:864px;height:232px;border:3px solid var(--ink);border-radius:38px}
+#words{position:absolute;left:0;right:0;top:34px;text-align:center;font:800 62px Urbanist;white-space:nowrap}
+#words span{display:inline-block;padding:0 14px 6px;margin:0 3px;border-radius:12px}
+#words span.on{background:var(--ink);color:var(--lite)}
+#line{position:absolute;left:40px;right:40px;top:160px;height:3px;background:rgba(20,20,20,.28)}
+#fill{position:absolute;left:0;top:-1px;height:5px;background:var(--ink)}
+#dot{position:absolute;top:-8px;width:19px;height:19px;border-radius:50%;background:var(--ink);margin-left:-9px}
+.flag{position:absolute;top:-26px;width:3px;height:26px;background:var(--ink)}
+.flag:after{content:"";position:absolute;left:3px;top:0;border-left:15px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.flag.todo{background:rgba(20,20,20,.45)}.flag.todo:after{border-left-color:rgba(20,20,20,.45)}
+#tc,#chap{position:absolute;top:182px;font:400 21px "JetBrains Mono";letter-spacing:2px}
+#tc{left:40px}#chap{right:40px}
+#mas{position:absolute;width:120px;height:120px;left:0;top:0}
+#cur{position:absolute;left:0;top:0;width:54px;height:54px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" width="140%"><feGaussianBlur id="mbk" stdDeviation="0 0"/></filter></svg>
+<div id="bg"></div>
+<div class="tape" id="tp1" style="top:70px;transform:rotate(-4deg)"><span></span><i></i></div>
+<div class="tape" id="tp2" style="top:1770px;transform:rotate(3deg)"><span></span><i></i></div>
+
+<div id="stage">
+<!-- 1 hook -->
+<div class="sc" data-a="0" data-b="5.6">
+  <div class="e card ncard" data-in="-0.2" data-fx="left" data-r="-4" style="left:86px;top:548px"><div class="mono">REPORT AWAK</div><div class="num">1,240</div></div>
+  <div class="e card ncard" data-in="2.65" data-fx="right" data-r="3" style="left:528px;top:650px"><div class="mono">NOMBOR BOSS</div><div class="num">310</div></div>
+  <div class="e badge" data-in="3.1" style="left:441px;top:690px">≠</div>
+  <div class="e tag" data-in="3.72" data-r="-2" style="left:206px;top:996px">1 benda nak check dulu</div>
+</div>
+<!-- 2 example: the shop -->
+<div class="sc" data-a="5.6" data-b="8.75">
+  <img class="abs" id="cups" src="__PLATES__/cups_a.png" style="left:200px;top:590px;width:600px">
+  <div class="abs" id="row" style="left:0;top:560px;width:1620px"><img src="__PLATES__/shops_a.png" style="width:1620px;display:block"><div style="height:5px;background:var(--ink);margin:-6px -400px 0 0"></div></div>
+</div>
+<!-- 3 the question -->
+<div class="sc" data-a="8.75" data-b="11.65">
+  <div class="sheet" style="left:128px;top:596px;width:760px;height:400px;transform:rotate(2.5deg)"></div>
+  <div class="sheet" style="left:118px;top:586px;width:760px;height:400px;transform:rotate(.8deg)"></div>
+  <div class="abs card" style="left:106px;top:566px;width:760px;height:400px;transform:rotate(-1.5deg);padding:46px 52px">
+    <div class="mono" style="font-size:26px;font-weight:700">BOSS TANYA:</div>
+    <div style="font:800 74px/1.18 Urbanist;margin-top:26px;letter-spacing:-1px">Berapa ramai <span class="hl" data-in="10.5">customer</span> kita bulan ni?</div>
+  </div>
+</div>
+<!-- 4 the query -->
+<div class="sc" data-a="11.65" data-b="17.7">
+  <div class="abs card" style="left:90px;top:508px;width:820px;height:572px">
+    <div class="bar"><u></u><u></u><u></u><span style="margin-left:10px">query.sql</span><span class="run" id="run4">▶ RUN</span></div>
+    <div class="ed" style="margin:0 22px;height:260px;font-size:33px"><span class="ty k" data-in="12.2" data-dur="1.4" data-t="SELECT COUNT(*)"></span>
+<span class="ty" data-in="13.7" data-dur="0.9" data-t="FROM orders"></span>
+<span class="ty" data-in="14.6" data-dur="0.4" data-t="WHERE order_date >= '2026-12-01';" style="font-size:28px;color:#b9aa82"></span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:200px">
+      <div class="e mono" data-in="15.04" data-fx="fade" style="position:static;font-size:30px;font-weight:700">JAWAPAN<br><span style="font-weight:400;color:#666">count</span></div>
+      <div class="e num" data-in="15.97" style="position:static;font-size:150px">1,240</div>
+    </div>
+  </div>
+</div>
+<!-- 5 the cost -->
+<div class="sc" data-a="17.7" data-b="21.95">
+  <div class="abs" style="left:330px;top:520px;width:340px"><img src="__PLATES__/shop1_a.png" style="width:340px;display:block"><div style="height:5px;background:var(--ink);margin:-6px -230px 0"></div></div>
+  <div class="e pill" data-in="19.0" data-r="-6" style="left:52px;top:596px">kedai kecil je</div>
+  <div class="e badge" data-in="18.25" data-r="10" style="left:706px;top:560px;width:96px;height:96px;font-size:66px">?</div>
+  <div class="e badge" data-in="18.5" data-r="-8" style="left:800px;top:680px;width:76px;height:76px;font-size:50px">?</div>
+  <div class="e tag" data-in="20.84" data-r="-2" style="left:248px;top:992px;font-size:64px">1,240 orang?</div>
+</div>
+<!-- 6 why -->
+<div class="sc" data-a="21.95" data-b="27.2">
+  <div class="abs card" style="left:100px;top:500px;width:800px;height:482px;overflow:hidden">
+    <table><tr><th>order_id</th><th>customer</th><th>tarikh</th></tr>
+    <tr class="am" data-in="23.18"><td>1001</td><td>Kak Aminah</td><td>01 Dis</td></tr>
+    <tr><td>1002</td><td>Encik Lim</td><td>01 Dis</td></tr>
+    <tr class="am" data-in="23.4"><td>1003</td><td>Kak Aminah</td><td>02 Dis</td></tr>
+    <tr class="am" data-in="23.62"><td>1004</td><td>Kak Aminah</td><td>03 Dis</td></tr>
+    <tr><td>1005</td><td>Ravi</td><td>03 Dis</td></tr>
+    <tr class="am" data-in="23.84"><td>1006</td><td>Kak Aminah</td><td>05 Dis</td></tr>
+    <tr class="am" data-in="24.06"><td>1007</td><td>Kak Aminah</td><td>06 Dis</td></tr>
+    <tr><td>1008</td><td>Siti</td><td>06 Dis</td></tr></table>
+  </div>
+  <div class="e badge" data-in="23.74" data-r="8" style="left:806px;top:440px;width:150px;height:150px;font-size:66px;padding-bottom:6px">×12</div>
+  <div class="e tag" data-in="25.62" data-r="-2" style="left:246px;top:1000px">dikira 12 kali</div>
+</div>
+<!-- 7 the change -->
+<div class="sc" data-a="27.2" data-b="31.15">
+  <div class="abs card" style="left:90px;top:560px;width:820px;height:400px">
+    <div class="bar"><u></u><u></u><u></u><span style="margin-left:10px">query.sql</span><span class="run">▶ RUN</span></div>
+    <div class="ed" style="margin:0 22px;height:290px;font-size:33px;line-height:1.9"><span class="k">SELECT COUNT(</span><span id="star" class="k">*</span><span id="dist" class="ty" data-in="28.97" data-dur="1.9" data-t="DISTINCT customer_id" style="background:#f1e2b8;color:#141414;font-weight:700;border-radius:8px"></span><span class="k">)</span>
+FROM orders
+<span style="font-size:28px;color:#b9aa82">WHERE order_date >= '2026-12-01';</span></div>
+  </div>
+  <div class="e pill" data-in="27.7" data-r="-3" style="left:120px;top:984px">tukar 1 benda je</div>
+</div>
+<!-- 8 + 9 choose, then the answer -->
+<div class="sc" data-a="31.15" data-b="43.45">
+  <div class="abs card ncard" id="cA" style="left:76px;top:540px;width:410px;height:320px;transform:rotate(-2deg)"><div class="mono">COUNT(*)</div><div class="e num" data-in="32.96" style="position:static">1,240</div></div>
+  <div class="abs card ncard" style="left:516px;top:560px;width:410px;height:320px;transform:rotate(2deg)"><div class="mono" style="font-size:21px;letter-spacing:1px">COUNT(DISTINCT customer_id)</div><div class="e num" data-in="34.87" style="position:static;margin-top:47px">310</div></div>
+  <div class="e pill" data-in="39.06" data-r="-2" style="left:96px;top:880px">jumlah <b style="background:var(--ink);color:var(--lite);border-radius:8px;padding:0 10px">order</b></div>
+  <div class="e pill" data-in="40.71" data-r="2" style="left:540px;top:896px">jumlah <b style="background:var(--ink);color:var(--lite);border-radius:8px;padding:0 10px">customer</b></div>
+  <div class="e card" data-in="42.08" data-fx="up" data-r="-1.5" style="left:150px;top:1004px;padding:8px 30px 12px;font:800 42px Urbanist;border-radius:14px;box-shadow:7px 7px 0 var(--ink);white-space:nowrap"><span class="mono" style="font-size:22px;font-weight:700;margin-right:14px">BOSS TANYA:</span>berapa ramai <span class="hl" data-in="42.77">customer</span>?</div>
+  <div class="e badge" data-in="42.77" style="left:414px;top:506px;width:92px;height:92px;font-size:60px;padding-bottom:8px">×</div>
+  <div class="e badge" data-in="42.95" style="left:862px;top:524px;width:92px;height:92px;font-size:54px;padding-bottom:2px">✓</div>
+</div>
+<!-- 10 payoff (same layout as the hook) -->
+<div class="sc" data-a="43.45" data-b="47.4">
+  <div class="abs card ncard" style="left:86px;top:548px;transform:rotate(-4deg)"><div class="mono">REPORT AWAK</div><div class="num" id="swap">1,240</div></div>
+  <div class="abs card ncard" style="left:528px;top:650px;transform:rotate(3deg)"><div class="mono">NOMBOR BOSS</div><div class="num">310</div></div>
+  <div class="e badge" data-in="45.9" style="left:441px;top:690px">=</div>
+  <div class="e tag" data-in="46.2" data-r="-2" style="left:300px;top:996px">sama dengan boss ✓</div>
+</div>
+<!-- 11 save -->
+<div class="sc" data-a="47.4" data-b="99">
+  <div class="sheet" style="left:112px;top:522px;width:780px;height:466px;transform:rotate(1.6deg)"></div>
+  <div class="abs card" style="left:100px;top:510px;width:780px;height:466px;padding:40px 46px;transform:rotate(-1deg)">
+    <div class="e" data-in="49.3" data-fx="up" style="position:static;display:flex;align-items:center;gap:26px;font:800 68px Urbanist">
+      <svg width="70" height="88" viewBox="0 0 70 88"><path id="bm" d="M8 6h54v76L35 60 8 82z" fill="#fff" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></svg>Save video ni</div>
+    <div class="e mono" data-in="50.33" data-fx="fade" style="position:static;font-size:25px;font-weight:700;margin-top:34px">CUBA PADA TABLE AWAK:</div>
+    <div class="e ed" data-in="50.33" data-fx="fade" style="position:static;margin-top:16px;font-size:29px;height:150px;padding:22px 26px"><span class="ty k" data-in="50.6" data-dur="1.0" data-t="SELECT COUNT(DISTINCT customer_id)"></span>
+<span class="ty" data-in="51.6" data-dur="0.4" data-t="FROM orders;"></span></div>
+  </div>
+  <div class="e tag" data-in="52.4" style="left:100px;top:1004px;width:800px;text-align:center;font-size:46px;border-radius:44px;padding:14px 0 18px">Kelas SQL free: link kat caption</div>
+</div>
+</div>
+
+<div id="head"><b><img src="__LOGO__">LEJIEND</b><span>CONTOH: KEDAI KOPI</span></div>
+<div id="label"><span></span></div>
+<svg id="mas" viewBox="0 0 120 120"><g id="masg">
+  <line x1="60" y1="26" x2="60" y2="8" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="7" fill="#d9574a" stroke="#141414" stroke-width="4"/>
+  <rect x="34" y="94" width="16" height="18" rx="6" fill="#d9574a" stroke="#141414" stroke-width="4"/><rect x="70" y="94" width="16" height="18" rx="6" fill="#d9574a" stroke="#141414" stroke-width="4"/>
+  <rect x="14" y="26" width="92" height="74" rx="24" fill="#d9574a" stroke="#141414" stroke-width="5"/>
+  <circle cx="43" cy="60" r="13" fill="#fff" stroke="#141414" stroke-width="4"/><circle cx="77" cy="60" r="13" fill="#fff" stroke="#141414" stroke-width="4"/>
+  <circle id="p1" cx="45" cy="61" r="5.5" fill="#141414"/><circle id="p2" cx="79" cy="61" r="5.5" fill="#141414"/>
+  <path d="M50 84q10 7 20 0" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+</g></svg>
+<svg id="cur" viewBox="0 0 54 54"><path d="M8 4l34 22-15 3 9 17-8 4-9-17-11 10z" fill="#141414" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+<div id="cap"><div id="words"></div><div id="line"><div id="fill"></div><div id="dot"></div></div><div id="tc"></div><div id="chap"></div></div>
+
+<script>
+const END=56, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, back=p=>1+2.4*Math.pow(p-1,3)+1.4*Math.pow(p-1,2);
+const W=/*__WORDS__*/[];
+const LAB=[[0,"Report awak…"],[2.4,"Lain dari boss?"],[5.6,"Katakan…"],[7.35,"Kedai kopi, Penang"],[8.75,"Soalan boss"],[11.65,"Query awak"],[15.97,"Jawapan: 1,240"],[17.7,"Boss pelik"],[21.95,"1 orang, 12 baris"],[27.2,"Tukar satu benda"],[31.15,"Dua nombor"],[36.2,"Yang mana?"],[37.95,"Order vs customer"],[43.45,"Sama dengan boss"],[47.4,"Save, cuba sendiri"],[52.4,"Kelas SQL free"]];
+const CH=[[0,"SOALAN"],[11.65,"QUERY"],[21.95,"SEBAB"],[27.2,"BAIKI"],[31.15,"PILIH"],[43.45,"SIAP"],[47.4,"SIMPAN"]];
+const MAS=[[0,700,570],[2.65,470,585],[5.6,760,600],[7.5,250,545],[8.75,850,560],[11.65,860,470],[17.7,760,600],[20.8,800,960],[21.95,130,448],[27.2,850,530],[28.97,850,1010],[31.15,500,525],[34.87,720,522],[39.06,280,502],[40.71,720,522],[43.45,500,535],[47.4,850,480]];
+const CUR=[[14.3,620,1150],[14.95,826,548],[15.6,826,548],[36.1,500,1000],[36.6,300,800],[37.2,720,820],[37.9,500,900],[49.4,400,760],[49.85,186,596],[50.4,186,596]];
+const CURON=[[14.3,15.7],[36.1,38.0],[49.4,50.5]];
+// caption groups: up to 3 words, break after punctuation
+const G=[];{let g=[];W.forEach((w,i)=>{g.push(i);if(g.length==3||/[.,?:!]$/.test(w[1])){G.push(g);g=[]}});if(g.length)G.push(g)}
+const tapeTxt=Array(40).fill("PENANG ✦ GEORGE TOWN ✦").join("   ");$$('.tape span').forEach(s=>s.textContent=tapeTxt);
+CH.forEach((c,i)=>{const f=document.createElement('div');f.className='flag';f.dataset.t=c[0];f.style.left=(c[0]/END*100)+'%';$('#line').appendChild(f)});
+const scs=$$('.sc'), es=$$('.e'), tys=$$('.ty'), hls=$$('.hl,tr.am');
+let gi=-1;
+const OFF=0.24; // whisper word times run this much ahead of the real pauses (silencedetect)
+window.T=function(tt){const t=Math.max(0,tt-OFF);
+  // background drift
+  $('#tp1 span').style.transform=$('#tp1 i').style.transform=`translateX(${-(t*14)%600-100}px)`;
+  $('#tp2 span').style.transform=$('#tp2 i').style.transform=`translateX(${(t*11)%600-700}px)`;
+  // scenes: sideways push with blur
+  let blur=0;
+  scs.forEach((s,i)=>{const a=+s.dataset.a,b=+s.dataset.b;let x=0,vis=t>=a-.14&&t<b+.22;
+    if(i>0&&t<a+.22){const p=cl((t-(a-.14))/.36);x=(1-io(p))*1080;blur=Math.max(blur,Math.sin(Math.PI*p)*30)}
+    if(i<scs.length-1&&t>b-.14){const p=cl((t-(b-.14))/.36);x=-io(p)*1080}
+    s.style.visibility=vis?'visible':'hidden';s.style.transform=`translateX(${x}px)`});
+  $('#mbk').setAttribute('stdDeviation',blur.toFixed(1)+' 0');
+  // elements
+  es.forEach(el=>{const a=+el.dataset.in,fx=el.dataset.fx||'pop',r=+(el.dataset.r||0),p=cl((t-a)/.3);let tr='',op=p>0?1:0;
+    if(fx=='pop')tr=`scale(${p<=0?0:.5+.5*back(p)})`;
+    else if(fx=='left')tr=`translateX(${-(1-eo(p))*760}px)`;
+    else if(fx=='right')tr=`translateX(${(1-eo(p))*760}px)`;
+    else if(fx=='up'){tr=`translateY(${(1-eo(p))*50}px)`;op=p}
+    else op=p;
+    el.style.opacity=op;el.style.transform=tr+` rotate(${r}deg)`});
+  tys.forEach(el=>{const a=+el.dataset.in,d=+el.dataset.dur,s=el.dataset.t,n=Math.floor(cl((t-a)/d)*s.length);el.textContent=s.slice(0,n)+(t>=a&&n<s.length?'▌':'');
+    if(el.id=='dist')el.style.padding=n?'2px 8px':'0'});
+  hls.forEach(el=>el.classList.toggle('on',t>=+el.dataset.in));
+  // specials
+  const k2=io(cl((t-7.2)/.4));$('#cups').style.transform=`translateX(${-k2*1000}px)`;
+  $('#row').style.transform=`translateX(${1080-k2*1040-eo(cl((t-7.6)/1.4))*560}px)`;
+  $('#star').style.display=t<28.97?'':'none';
+  $('#run4').style.transform=`scale(${t>=15.0&&t<15.2?.86:1})`;
+  $('#cA').style.opacity=t>=42.77?.42:1;
+  {const p=cl((t-44.8)/.28);$('#swap').textContent=t<44.8?'1,240':'310';$('#swap').style.transform=`scale(${t<44.8?1:.6+.4*back(p)})`;$('#swap').style.transformOrigin='left center'}
+  $('#bm').setAttribute('fill',t>=49.9?'#141414':'#fff');
+  // title label
+  let li=0;LAB.forEach((l,i)=>{if(t>=l[0])li=i});const ls=$('#label span');ls.textContent=LAB[li][1];
+  {const p=cl((t-LAB[li][0])/.24);ls.style.transform=`rotate(${li%2?1.4:-1.6}deg) scale(${.8+.2*back(p)})`;ls.style.opacity=p<.15?p/.15:1}
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(t>=w[0])wi=i});const g=G.findIndex(x=>x.includes(wi));
+  if(g!=gi){gi=g;$('#words').innerHTML=g<0?'':G[g].map(i=>`<span data-i="${i}">${W[i][1]}</span>`).join('')}
+  $$('#words span').forEach(s=>s.classList.toggle('on',+s.dataset.i==wi));
+  $('#words').style.opacity=(wi>=0&&t<54.9)?1:0;
+  // progress
+  const f=cl(tt/END)*100;$('#fill').style.width=f+'%';$('#dot').style.left=f+'%';
+  $$('.flag').forEach(x=>x.classList.toggle('todo',t<+x.dataset.t));
+  const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');$('#tc').textContent=mm(tt)+' / '+mm(END);
+  let ci=0;CH.forEach((c,i)=>{if(t>=c[0])ci=i});$('#chap').textContent='SQL TIP  /  '+CH[ci][1];
+  // mascot: hops to a new spot, bobs
+  {let i=0;MAS.forEach((m,j)=>{if(t>=m[0])i=j});const m=MAS[i],pv=MAS[Math.max(0,i-1)],p=cl((t-m[0])/.45),e=io(p);
+   const x=pv[1]+(m[1]-pv[1])*e,y=pv[2]+(m[2]-pv[2])*e-Math.sin(Math.PI*p)*70+Math.sin(t*3.1)*7;
+   $('#mas').style.transform=`translate(${x-60}px,${y-60}px) rotate(${Math.sin(t*2.3)*4+(p<1?(m[1]-pv[1])*.02*Math.sin(Math.PI*p):0)}deg)`;
+   const blink=(t%3.4)>3.28;['#p1','#p2'].forEach(q=>$(q).setAttribute('r',blink?1.2:5.5))}
+  // cursor
+  {const on=CURON.some(w=>t>=w[0]&&t<w[1]);$('#cur').style.opacity=on?1:0;
+   let i=0;CUR.forEach((c,j)=>{if(t>=c[0])i=j});const c=CUR[i],n=CUR[Math.min(CUR.length-1,i+1)],p=n[0]>c[0]?io(cl((t-c[0])/(n[0]-c[0]))):0;
+   $('#cur').style.transform=`translate(${c[1]+(n[1]-c[1])*p}px,${c[2]+(n[2]-c[2])*p}px)`}
+};
+window.T(0);
+</script></body></html>

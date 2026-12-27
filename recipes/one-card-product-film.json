@@ -1,0 +1,93 @@
+{
+ "name": "One card, whole task: request, material, wait, result",
+ "from": "one-card-product-film",
+ "fits": "A 14 to 18 s film with no voice that shows what a tool, a service or a workflow does from request to result. 16:9 or 9:16.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "one-card-product-film",
+ "length_s": [
+  14,
+  18
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.05,
+   "does": "Something fast opens into our mark",
+   "picture": "Light streak, icon, ring of dots on a pale frame"
+  },
+  {
+   "role": "name",
+   "share": 0.09,
+   "does": "Say who it is",
+   "picture": "Name enters letter by letter beside the mark"
+  },
+  {
+   "role": "scale",
+   "share": 0.1,
+   "does": "Make the mark feel big",
+   "picture": "Dark world; particles build a giant version, then burst"
+  },
+  {
+   "role": "request",
+   "share": 0.2,
+   "does": "Show one real request being typed",
+   "picture": "Close-up on the box, caret types, then pull-out"
+  },
+  {
+   "role": "material",
+   "share": 0.1,
+   "does": "Give it what it needs",
+   "picture": "Same card becomes a button; an item is dragged in"
+  },
+  {
+   "role": "wait",
+   "share": 0.15,
+   "does": "Let the viewer wonder",
+   "picture": "Same card becomes a small pill with a progress ring"
+  },
+  {
+   "role": "result",
+   "share": 0.13,
+   "does": "Show the finished thing",
+   "picture": "Pill shrinks, flips and becomes the result; key parts light up in turn"
+  },
+  {
+   "role": "sign-off and ask",
+   "share": 0.18,
+   "does": "Name, then one ask",
+   "picture": "Result collapses into the mark; name entrance repeats; address holds"
+  }
+ ],
+ "pacing": {
+  "hard_cuts": 1,
+  "brand_on_screen_by_s": 0.3,
+  "first_big_change_s": 2.2,
+  "states_of_the_card": 4,
+  "morph_s": [
+   0.3,
+   0.45
+  ],
+  "wait_s": 1.7,
+  "result_hold_s": 1.2,
+  "fps": 60
+ },
+ "captions": "No subtitles. Words live inside the interface: one request, one label, one status word, headings of the result",
+ "sound": "No voice. No low end for the first 2 s, full from the first close-up; one low hit per new state of the card, soft key ticks while typing. About -16 LUFS",
+ "moves": [
+  "One card plays every part",
+  "Orange means 'working', dark glass means 'at rest'",
+  "Start on a close-up corner, then pull out",
+  "Halftone shockwave on arrivals",
+  "Particles build a giant logo behind the logo",
+  "A light runs around the card's edge",
+  "Shrink before the reveal",
+  "Opening and ending use the same name entrance"
+ ],
+ "do_not_copy": [
+  "The product, its name, symbol, greeting and interface wording",
+  "The orange on brown-black colours: use our own",
+  "The document and its text",
+  "The music",
+  "Ideas specific to the creators this film says it remakes"
+ ]
+}
