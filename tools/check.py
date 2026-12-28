@@ -15,7 +15,7 @@ from common import APP  # noqa: E402
 from notes import ROOT  # noqa: E402
 
 SKILLS = {"tiktok-hook-video", "video-generation-promo", "youtube-tutorial-make-videos-with-ai",
-          "step-by-step-tutorial", "blueprint-promo", "new-shop-opening-video", "reverse-engineering-video", "none yet"}
+          "step-by-step-tutorial", "new-shop-opening-video", "reverse-engineering-video", "none yet"}
 fails = 0
 
 
@@ -105,13 +105,13 @@ def main():
     if sp.exists():
         hit = shared_run(sp.read_text(), runs)
         say(not hit, "script shares no 6-word run with the source" + (f' (found: "{hit}")' if hit else ""))
-    # every saved example must be in the owner's style list
+    # only when a style list skill is installed next to this one
     import subprocess
     sp = Path(__file__).resolve().parents[2] / "video-styles/styles.py"
     if sp.exists():
         out = subprocess.run([sys.executable, str(sp), "check"], capture_output=True, text=True)
         say(out.returncode == 0, "video styles list is complete (video-styles/styles.py check)" + ("" if out.returncode == 0 else ": " + out.stdout.strip()[:300]))
-    # the finished rebuild must fit WhatsApp (owner, 2026-12-23)
+    # the finished rebuild must fit WhatsApp
     bp = d / "breakdown.json"
     rb = json.loads(bp.read_text()).get("rebuilt") if bp.exists() else None
     import re as _re
@@ -125,8 +125,8 @@ def main():
     mp = Path(__file__).resolve().parents[2] / "create-short-video/menu.py"
     if mp.exists():
         out = subprocess.run([sys.executable, str(mp), "check"], capture_output=True, text=True)
-        say(out.returncode == 0, "every style is in the /create-short-video pop-up" + ("" if out.returncode == 0 else ": " + out.stdout.strip()[:300]))
-    # what was learned must be on GitHub too (owner, 2026-12-27)
+        say(out.returncode == 0, "every style is in the video menu" + ("" if out.returncode == 0 else ": " + out.stdout.strip()[:300]))
+    # what was learned must be on GitHub too
     pp = Path(__file__).resolve().parents[1] / "publish/publish.py"
     if pp.exists():
         out = subprocess.run([sys.executable, str(pp), "--status"], capture_output=True, text=True)

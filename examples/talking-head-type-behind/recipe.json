@@ -1,7 +1,7 @@
 {
   "name": "Talking head with keywords behind the speaker, re-framed per phrase, one cutaway",
   "from": "talking-head-type-behind",
-  "fits": "The first 10 to 20 s of any talking-head video where the owner introduces himself, a class or an offer: intros, hiring or enrolment calls, announcement openers. Needs a recording on a plain backdrop.",
+  "fits": "The first 10 to 20 s of any talking-head video that introduces a person, a service or an offer: intros, hiring calls, announcement openers. Needs a recording on a plain backdrop.",
   "build_with": "reverse-engineering-video",
   "length_s": [
     10,
@@ -62,7 +62,7 @@
     ]
   },
   "captions": "No subtitle strip. Each phrase is a lockup: a small thin lead-in line and one or two huge italic keywords in the accent colour, placed in the upper part of the frame, behind the head where possible.",
-  "sound": "On-camera voice with no pause over 0.6 s. A real track from the owner under it, or none. Short effects on the hits are allowed.",
+  "sound": "On-camera voice with no pause over 0.6 s. A real track with rights under it, or none. Short effects on the hits are allowed.",
   "moves": [
     "Keyword behind the head",
     "Re-frame the speaker per phrase",

@@ -1,4 +1,4 @@
-# Fit the music track to our cut: drop-outs before the big hits, softer under Leo, clean stop at the end.
+# Fit the music track to our cut: drop-outs before the big hits, softer under mascot, clean stop at the end.
 import json,subprocess,numpy as np,wave
 SR=48000
 C=json.load(open('work/clips.json')); INS=[[3,13.1],[9,4.3]]
@@ -10,7 +10,7 @@ def o(s):
         t+=b-a
     return t+ins(99)
 raw=lambda i:sum(b-a for a,b in C[:i]); RB0=raw(3); R1=13.1; RC0=raw(9)+R1; R2=4.3; END=o(1e9)+1.3
-x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','music/lejiend-intro-bed.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
+x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','music/your-bed.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
 # report: level per 4 s, low-band tempo
 m=x.mean(1); print('level per 4 s (dB):',' '.join(str(int(20*np.log10(np.sqrt((m[i:i+4*SR]**2).mean())+1e-6))) for i in range(0,len(m)-SR,4*SR)))
 lead=np.argmax(np.abs(m)>0.02)/SR; print('first sound at',round(lead,2),'s')

@@ -90,7 +90,7 @@ for i,t in enumerate((22.12,22.16,22.2,22.69,22.99)):S(pop(500*1.15**i,.09),t,.1
 S(noise_sweep(.35,400,3000,False),24.02,.22,.4);[S(bell(m,.9),25.35+i*.05,.13,0,.5) for i,m in enumerate((80,84,87))]  # chair passes, 100%
 S(noise_sweep(.3,3500,500,False),26.02,.2);S(swish(.35),27.25,.18)
 for i in range(4):S(pop(330*1.12**i,.09),27.66+i*.045,.18,(i-1.5)*.3)
-[S(bell(m,1.6),28.82+i*.06,.10,(i-1.5)*.3,.8) for i,m in enumerate((77,80,84,89))]                       # the gold bar lands
+[S(bell(m,1.6),28.82+i*.06,.10,(i-1.5)*.3,.8) for i,m in enumerate((77,80,84,89))]                       # the accent bar lands
 # ---- short room, side-chain, level
 ir=rg.standard_normal((int(1.3*SR),2))*np.exp(-np.arange(int(1.3*SR))/SR/.32)[:,None];L=N+len(ir)
 for c in(0,1):

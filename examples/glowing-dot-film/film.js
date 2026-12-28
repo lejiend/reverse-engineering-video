@@ -122,7 +122,7 @@ const OE=[0,-2600,0],OF=[3000,-2600,0],OG=[3000,-700,0];
 gE.position.set(...OE);gF.position.set(...OF);gG.position.set(...OG);gJ.position.set(...OG);gK.position.set(...OG);
 const add=(o,p)=>[o[0]+p[0],o[1]+p[1],(o[2]||0)+(p[2]||0)];
 async function build(){
- await Promise.all(['600 100px "Inter Tight"','700 100px "Inter Tight"','500 100px "Inter Tight"','500 40px "JetBrains Mono"'].map(f=>document.fonts.load(f,'Lejıi')));
+ await Promise.all(['600 100px "Inter Tight"','700 100px "Inter Tight"','500 100px "Inter Tight"','500 40px "JetBrains Mono"'].map(f=>document.fonts.load(f,'Abcıi')));
  const hit=(t,p,s=1,o={})=>IM.push({t,p,s,...o});
  const seg=(a,b,p,q,h=0,e=io,o={})=>SEG.push({a,b,p,q,h,e,...o});
  // --- 1. This little dot is you
@@ -159,7 +159,7 @@ async function build(){
  E.pt=[];for(let i=0;i<=24;i++){const k=i/24,e=k*k*(3-2*k),q=mesh(mat('uniform float h;void main(){float d=length(v-.5)*2.;gl_FragColor=vec4(mix(vec3(.9,.62,.42),vec3(4.,2.2,.4),h),(1.-smoothstep(.6,.95,d)));}',{h:{value:0}}),33,gE);q.position.set(...E.bz(e));q.scale.setScalar(11);E.pt.push({q,k:e})}
  const hA=Fat(2,2.6,[.55,.52,.52],27,gE),hB=Fat(2,2.6,[.55,.52,.52],27,gE);hA.set(k=>[mix(-470,40,k),-292,0]);hB.set(k=>[mix(-250,260,k),292,0]);E.hd=[hA,hB];
  E.dia=[0,1].map(i=>{const q=mesh(mat('void main(){gl_FragColor=vec4(1.6,.95,.45,1.);}',{}),34,gE);q.rotation.z=Math.PI/4;q.scale.setScalar(19);q.position.set(...E.bz(i));return q});
- E.tk=[0,1,2,3,4].map(i=>{const tx=Text('class '+(i+1),25,{par:gE,fam:'JetBrains Mono',weight:500,ls:0,res:3,color:[.2,.19,.19]});tx.g.position.set(mix(-470,260,i/4),-392,0);return tx});
+ E.tk=[0,1,2,3,4].map(i=>{const tx=Text('step '+(i+1),25,{par:gE,fam:'JetBrains Mono',weight:500,ls:0,res:3,color:[.2,.19,.19]});tx.g.position.set(mix(-470,260,i/4),-392,0);return tx});
  E.gu={D:{value:new V3},op:{value:1},w:{value:1}};E.gr=mesh(mat(`uniform vec3 D;uniform float op,w;varying vec3 P;float ln(vec2 p,float s,float w){vec2 g=abs(fract(p/s-.5)-.5)*s,f=fwidth(p);vec2 a=(1.-smoothstep(vec2(w),vec2(w)+f*1.2,g))*min(vec2(1.),w*2./f+.35);return max(a.x,a.y);}
   void main(){float n=exp(-pow(length((P.xy-D.xy)*vec2(1.,.8))/330.,2.));float far=exp(-pow(length(P.xy)/1900.,2.));vec3 c=mix(vec3(.040,.037,.042),vec3(.40,.115,.03),min(n*1.05,1.));gl_FragColor=vec4((c*ln(P.xy,88.,.9)+vec3(.05,.047,.05)*ln(P.xy,440.,1.4)+vec3(.055,.012,.001)*n)*far*op*(.22+.78*exp(-pow(length((P.xy-D.xy)*vec2(.8,1.))/760.,2.))),1.);}`,E.gu,{blending:ADD,vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz-vec3(0.,-2600.,0.);gl_Position=projectionMatrix*viewMatrix*w;}'}),10,gE);E.gr.scale.set(6400,4200,1);E.gr.position.z=-60;
  const s0=add(OE,E.bz(0));seg(T.dive[0],T.g1,top(4),s0,0,k=>k*k*(3-2*k));hit(T.g1,s0,.8,{ring:.6,yaw:1});seg(T.g1,T.run[0],s0,add(s0,[6,0,0]));
@@ -173,7 +173,7 @@ async function build(){
    const av=(lj)=>mesh(mat(lj?`void main(){vec2 p=v-.5;float d=length(p);vec3 c=vec3(1.5,.75,.18)*(1.-smoothstep(.13,.2,d))+vec3(.75,.27,.03)*exp(-d*d*28.);gl_FragColor=vec4(c,(1.-smoothstep(.40,.44,d)));}`:
     `void main(){vec2 p=v-.5;float d=length(p),a=1.-smoothstep(.46,.49,d);float b=1.-smoothstep(.15,.165,length(p-vec2(0.,.08)));b=max(b,1.-smoothstep(.27,.285,length((p-vec2(0.,-.36))*vec2(1.,1.05))));gl_FragColor=vec4(mix(vec3(.13,.12,.135),vec3(.022),b),a);}`,{}),order+4,g);
    const a1=av(0),a2=av(1);for(const a of[a1,a2]){a.position.set(-w/2+h*.385,h*.27,0);a.scale.setScalar(58*k)}
-   const l1=Text('You',54*k,{par:g,order:order+4,align:-1,weight:500,res:2.4,color:[.3,.29,.31],ls:0}),l2=Text('LEJIEND',54*k,{par:g,order:order+4,align:-1,weight:600,res:2.4,color:[.62,.42,.2],ls:.02});l1.g.position.set(-w/2+h*.385+48*k,h*.27,0);l2.g.position.copy(l1.g.position);
+   const l1=Text('You',54*k,{par:g,order:order+4,align:-1,weight:500,res:2.4,color:[.3,.29,.31],ls:0}),l2=Text('BRAND',54*k,{par:g,order:order+4,align:-1,weight:600,res:2.4,color:[.62,.42,.2],ls:.02});l1.g.position.set(-w/2+h*.385+48*k,h*.27,0);l2.g.position.copy(l1.g.position);
    const tx=(s)=>{const t=Text(s,fs,{par:g,order:order+6,align:-1,res:2});t.g.position.set(-w/2+h*.29,-h*.115,0);return t};return{g,gl,bt,bm,a1,a2,l1,l2,tx,w,h,btn:[w/2-h*.52,0],tx0:-w/2+h*.29,ty:-h*.115}};
  F.mk=mkBox;F.b=mkBox(gF,1790,316,140,60);F.t=F.b.tx('I want to build an app');
  const type=(o,b,tx,tm,inP,t0)=>{const y=b.ty-6,s=add(o,[b.tx0-8,y,0]),e=add(o,[b.tx0+tx.w+22,y-tx.size*.3,0]),m=add(o,[b.tx0+tx.w+10,y,0]);seg(t0,tm[0],inP,s,-60*b.h/316,k=>k**1.5);hit(tm[0],s,.45,{ring:.55*b.h/316+.1});seg(tm[0],tm[1],s,m,0,lin);seg(tm[1],tm[1]+.12,m,e,0,eo);return e};
@@ -212,9 +212,9 @@ async function build(){
  // --- 9. Still feel small?
  J_=Text('Still feel small?',232,{par:gJ});const inJ=add(OG,[J_.left-70,0,0]),qx=J_.L.at(-1),st4=add(OG,[qx.x-3,-J_.size*.364+13,0]),mJ=add(OG,[J_.right+20,-10,0]);
  seg(T.fold[1],T.b4[0],o0,inJ,-90,io);seg(T.b4[0],T.b4[1],inJ,mJ,0,lin);seg(T.b4[1],T.b4[1]+.16,mJ,st4,0,eo);seg(T.b4[1]+.16,T.hop4-.06,st4,st4);const top4=add(OG,[0,400,0]);seg(T.hop4-.06,T.hop4+.28,st4,top4,-40,eo);seg(T.hop4+.28,T.boom-.16,top4,top4);
- const KS=246;K.a=Text('LEJIEND',KS,{par:gK,align:1,order:64,weight:700,ls:.004});K.b=Text('link',KS,{par:gK,align:-1,order:64,weight:700,ls:-.01});const gap=50,sh=(K.b.w-K.a.w)/2;K.x=-sh;K.a.g.position.x=K.x-gap/2;K.b.g.position.x=K.x+gap/2;
+ const KS=246;K.a=Text('BRAND',KS,{par:gK,align:1,order:64,weight:700,ls:.004});K.b=Text('com',KS,{par:gK,align:-1,order:64,weight:700,ls:-.01});const gap=50,sh=(K.b.w-K.a.w)/2;K.x=-sh;K.a.g.position.x=K.x-gap/2;K.b.g.position.x=K.x+gap/2;
  const kd=add(OG,[K.x,-KS*.364+18,0]);seg(T.boom-.16,T.boom,top4,kd,0,ei);hit(T.boom,kd,2,{ring:2});seg(T.boom,T.jump[0],kd,kd);seg(T.jump[0],T.jump[1],kd,kd,230,lin,{hop:1});hit(T.jump[1],kd,.6,{ring:.6});seg(T.jump[1],99,kd,kd);
- const kw=K.a.w+K.b.w+gap+240;K.p=Glass(kw,410,205,60,gK);K.t=Text('Start small.',96,{par:gK,order:64,weight:500,res:2});K.t.g.position.y=-300;K.t2=Text('Free and paid classes',60,{par:gK,order:64,weight:500,res:2.4,color:[.70,.64,.60],ls:-.005});K.t2.g.position.y=-408;
+ const kw=K.a.w+K.b.w+gap+240;K.p=Glass(kw,410,205,60,gK);K.t=Text('Start small.',96,{par:gK,order:64,weight:500,res:2});K.t.g.position.y=-300;K.t2=Text('Your one-line offer',60,{par:gK,order:64,weight:500,res:2.4,color:[.70,.64,.60],ls:-.005});K.t2.g.position.y=-408;
  // ---------- camera: [time, x, y, distance, yaw, pitch, roll]
  const px=i=>PG[i].x*.92;CAM=[[0,-10,30,1.03,0,0,0],[T.stop1-.2,10,20,1,0,0,0],[T.stop1+.5,30,10,.985,0,0,0],[T.sweep[0],30,10,.98,0,0,0],[T.sweep[1],0,0,1,0,0,0],[T.w2[1],0,0,1,0,0,0],[T.zoom[0],10,0,.97,0,0,0],
   [T.zoom[1]-.001,st2[0],st2[1],.026,-.42,.08,.05,k=>k**1.7],[T.zoom[1],0,0,.80,0,0,.03,lin],[T.zoom[1]+.55,0,0,1,0,0,0,eo],[T.squeeze[0],0,0,.97,0,0,0],[T.drop-.1,0,40,1,0,0,0],[T.drop+.02,0,10,1.02,0,0,0],[T.pills[0],px(0)+230,40,.86,.16,0,-.02],[T.pills[1]-.1,px(0)+430,50,.80,.10,0,-.02],[T.pills[1]+.35,px(1)+110,40,.78,0,0,.02],[T.pills[2]+.1,px(2)-20,20,.80,-.06,0,0],[T.pills[3]-.2,px(2)+190,20,.80,-.05,0,0],[T.pills[3]+.35,px(3),20,.78,-.12,0,.03],[T.pills[4]+.1,px(4)-130,40,.82,-.02,0,0],[T.dive[0]-.05,px(4)-60,40,.72,0,0,0],

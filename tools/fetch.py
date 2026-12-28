@@ -6,7 +6,7 @@
 A link is downloaded with yt-dlp into output/reverse-engineering-video/<slug>/source/.
 A file is used where it is (not copied); a folder means its newest video.
 Writes <slug>/source.json and prints the folder. Never reads browser cookies: a link that
-needs a login fails here, and the owner saves the file himself.
+needs a login fails here, and you save the file yourself.
 """
 import argparse
 import json
@@ -51,7 +51,7 @@ def from_link(url, slug):
     if r.returncode or not vids:
         print(r.stderr.strip()[-1500:], file=sys.stderr)
         if re.search(r"sign in|log ?in|cookies|private", r.stderr, re.I):
-            sys.exit("\nThis site wants a sign-in before it gives the video (YouTube does this from this Mac, "
+            sys.exit("\nThis site wants a sign-in before it gives the video (YouTube sometimes does this, "
                      "seen 2026-12-17).\nThis tool never reads browser cookies. Save the video to ~/Movies "
                      "(download it in the app, or screen-record it) and pass the file instead.")
         sys.exit("\nDownload failed. Try: brew upgrade yt-dlp   (sites change often).\n"

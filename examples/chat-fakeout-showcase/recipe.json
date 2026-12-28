@@ -1,7 +1,7 @@
 {
  "name": "Chat fake-out, then showcase reveal",
  "from": "chat-fakeout-showcase",
- "fits": "A 25-30 s voiceless 9:16 video that shows off something real on a screen (a site, an app, a course page, a dashboard) by first staging a short chat about it.",
+ "fits": "A 25-30 s voiceless 9:16 video that shows off something real on a screen (a site, an app, a product page, a dashboard) by first staging a short chat about it.",
  "build_with": "none yet",
  "length_s": [25, 30],
  "beats": [

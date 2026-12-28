@@ -1,5 +1,5 @@
 # Our own music bed for the intro, made in code to follow the reference (steady low bed that drops out before the hits)
-# and our cut: 112 BPM, D minor, sub + pad + light drums + a small pluck; quieter and playful under Leo; full on the examples.
+# and our cut: 112 BPM, D minor, sub + pad + light drums + a small pluck; quieter and playful under mascot; full on the examples.
 import json,numpy as np,wave
 SR=48000; rng=np.random.default_rng(11)
 C=json.load(open('work/clips.json')); INS=[[3,13.1],[9,4.3]]
@@ -42,26 +42,26 @@ def hat(d=.05):
     t=np.arange(int(d*SR))/SR; return rng.standard_normal(len(t))*np.exp(-t/d*5)
 def pl(m,d=.5):
     t=np.arange(int(d*SR))/SR; return (np.sin(2*np.pi*hz(m)*t)+.4*np.sin(2*np.pi*2*hz(m)*t))*np.exp(-t*9)*np.minimum(1,t/.004)
-leo=lambda t:(RB0<=t<RB0+R1) or (RC0<=t<RC0+R2)
+mascot=lambda t:(RB0<=t<RB0+R1) or (RC0<=t<RC0+R2)
 ex=lambda t:o(41.31)<=t<o(47.88)
 K=kick(); nbeats=int(END/B)+1
 MOT=[(0,74),(.75,77),(1.5,81),(2.5,79),(3,77)]  # beats in the bar, D minor pentatonic
 for b in range(nbeats):
     t=b*B; intro=t<o(21.68)
-    if not intro and not leo(t) and b%4 in (0,2): add(drums,K,t,.9)
-    if not intro and b%4 in (1,3): add(hats,snap(),t,.5 if leo(t) else .8)
+    if not intro and not mascot(t) and b%4 in (0,2): add(drums,K,t,.9)
+    if not intro and b%4 in (1,3): add(hats,snap(),t,.5 if mascot(t) else .8)
     for e in (0,.5):
         if not intro: add(hats,hat(.11 if (ex(t) and e==.5) else .05),t+e*B,(.5 if e else .32)*(1.25 if ex(t) else 1))
     if ex(t):
         for e in (.25,.75): add(hats,hat(.03),t+e*B,.22)
 for k in range(nb):
     t0=k*bar
-    if (k%2==1 or leo(t0)) and t0>o(21.68)-bar:
+    if (k%2==1 or mascot(t0)) and t0>o(21.68)-bar:
         for bt,m in MOT:
-            x=pl(m+(12 if leo(t0) else 0)); add(pluck,x,t0+bt*B,.5); add(pluck,x,t0+bt*B+.75*B,.2); add(pluck,x,t0+bt*B+1.5*B,.08)
+            x=pl(m+(12 if mascot(t0) else 0)); add(pluck,x,t0+bt*B,.5); add(pluck,x,t0+bt*B+.75*B,.2); add(pluck,x,t0+bt*B+1.5*B,.08)
 drums=filt(drums,None,3000); hats=filt(hats,5500,None); snapb=None
 mix=sub*.55+pad*.055+drums*.6+hats*.2+pluck*.16
-# shape: drop-outs before the big hits (as the reference does before its cutaway), softer under Leo, clean stop
+# shape: drop-outs before the big hits (as the reference does before its cutaway), softer under mascot, clean stop
 g=np.ones(N)
 def dip(t,pre=.28,post=.04,depth=0.0):
     a,b=int((t-pre)*SR),int((t+post)*SR); f=int(.03*SR); g[a:b]=np.minimum(g[a:b],depth); g[a-f:a]=np.minimum(g[a-f:a],np.linspace(1,depth,f)); g[b:b+f]=np.minimum(g[b:b+f],np.linspace(depth,1,f))

@@ -183,7 +183,7 @@ SKILL = Path(__file__).resolve().parents[1]
 
 
 def sync_skill():
-    """The skill learns from every video, automatically (owner, 2026-12-17): each report run rebuilds
+    """The skill learns from every video, automatically: each report run rebuilds
     LESSONS.md, copies recipes into recipes/, and adds craft terms that are new to craft-terms.md."""
     import re
     import shutil

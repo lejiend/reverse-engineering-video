@@ -1,0 +1,73 @@
+{
+ "title": "<what the video is>",
+ "one_line": "<the whole video in one sentence>",
+ "hook": {
+  "type": "<question, claim, fake-out...>",
+  "picture": "<first seconds, with times>",
+  "words": "<spoken, or none>",
+  "text": "<on screen, or none>",
+  "why_it_works": "<reason>"
+ },
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 3.0,
+   "role": "hook",
+   "say": "<corrected words>",
+   "show": "<picture>",
+   "text": "<on screen>",
+   "edit": "<the move, in craft terms>",
+   "frames": [
+    "h_0000000.jpg"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "opens": 0.5,
+   "question": "<what the viewer wants to know>",
+   "closes": 9.0
+  }
+ ],
+ "captions": {
+  "style": "<measured or visible only>"
+ },
+ "sound": {
+  "level": "<LUFS>",
+  "bed": "<what the levels show>"
+ },
+ "cta": {
+  "ask": "<the ask>",
+  "where": "<time>"
+ },
+ "signature_moves": [
+  {
+   "move": "<name>",
+   "evidence": "<time or frame>",
+   "how_we_do_it": "<tool and setting>"
+  }
+ ],
+ "numbers": {},
+ "studied": [
+  "<what you examined>"
+ ],
+ "lessons": [
+  "<what to take into the next video>"
+ ],
+ "unsure": [
+  "<what could not be measured>"
+ ],
+ "method_notes": [
+  "<what to do better next time>"
+ ],
+ "craft": [
+  {
+   "term": "<from craft-terms.md>",
+   "area": "edit / camera / motion / look / sound",
+   "plain": "<simple words>",
+   "seen": "<time or frame>",
+   "why": "<effect on the viewer>",
+   "how_we_make_it": "<tool and setting>"
+  }
+ ]
+}

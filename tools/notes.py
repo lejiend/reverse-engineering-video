@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The study notes: what was done to each video and what was studied (owner's rule, 2026-12-17).
+"""The study notes: what was done to each video and what was studied (a rule of this skill).
 
 Every tool calls log() so the process writes itself into <slug>/process.json. Claude adds the
-steps a tool cannot know about (what he looked at, what he decided) with:
+steps a tool cannot know about (what you looked at, what you decided) with:
 
   notes.py <slug> "<step>" "<what was done / looked at / decided>"
 

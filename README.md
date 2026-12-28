@@ -53,19 +53,19 @@ Links that need a sign-in fail on purpose. Save the video yourself and give the 
 | Folder | Contents |
 |---|---|
 | `SKILL.md` | The steps Claude follows |
-| `LESSONS.md` | Lessons from the first 11 videos studied |
+| `LESSONS.md` | Lessons from the first 12 videos studied |
 | `tools/` | Download, measure, notes, report and check |
-| `recipes/` | 11 reusable video structures |
-| `examples/` | Scene code from finished rebuilds, plus one full study |
-| `references/` | Motion design and editing terms in plain words |
+| `recipes/` | 12 reusable video structures |
+| `examples/` | Scene code from finished rebuilds, with placeholder words, colours and logo |
+| `references/` | Motion design and editing terms in plain words, the breakdown shape and a script template |
 | `scripts/`, `templates/` | A lighter version that needs only ffmpeg and Python |
 
 ## Good to know
 
-- The examples are code and notes, not finished projects. Photos, logos, voice recordings, music and generated pictures are not included, so add your own.
+- The examples are code and notes, not finished projects. Photos, logos, voice recordings, music and generated pictures are not included, so add your own. Every name, address, colour and offer in them is a placeholder.
 - `tools/person_matte.swift` cuts out a speaker with Apple Vision (Mac only). Build it with `swiftc -O tools/person_matte.swift -o tools/person_matte`.
-- The skill mentions other LEJIEND skills that are not in this repo. It still works without them.
+- The skill mentions a few other skills that are not in this repo. It still works without them.
 - `examples/glowing-dot-film/vendor/` contains three.js (MIT licence, three.js authors).
 - Soft dissolves can be missed, and speech in mixed languages needs checking by hand.
 
-Made by [LEJIEND](https://lejiend.link).
+Made by [the author of this repository](https://github.com/lejiend/reverse-engineering-video).

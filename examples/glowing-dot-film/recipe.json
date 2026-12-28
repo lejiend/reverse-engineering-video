@@ -1,7 +1,7 @@
 {
  "name": "One light that never leaves",
  "from": "glowing-dot-film",
- "fits": "A 25 to 45 s brand or class film with a voice, few words and one small object that can stand for the viewer or the brand",
+ "fits": "A 25 to 45 s brand or product film with a voice, few words and one small object that can stand for the viewer or the brand",
  "build_with": "reverse-engineering-video",
  "build_example": ".claude/skills/reverse-engineering-video/examples/glowing-dot-film",
  "length_s": [

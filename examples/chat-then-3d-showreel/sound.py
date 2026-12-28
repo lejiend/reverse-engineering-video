@@ -87,7 +87,7 @@ for i in range(6):S(pop(440*1.13**i,.1),B(9)+.17+i*.06,.17,(i-2.5)*.18)         
 S(noise_sweep(.5,400,3000,False),B(10)+.05,.2,.4)                                                        # chair slides away
 S(swish(.35),B(11),.15,-.4);[S(pop(f,.1),B(11)+d,.16) for f,d in((420,.2),(560,.6),(500,.75))]
 for i in range(17):S(tick(2100+(i%4)*170),B(12)+.22+i*.075,.24,(i%9-4)*.1);S(pop(170,.05,.8),B(12)+.22+i*.075,.16)  # keys go down
-[S(bell(m,1.8),B(13)+.52+i*.06,.10,(i-1.5)*.3,.8) for i,m in enumerate((77,80,84,89))]                   # the gold bar lands
+[S(bell(m,1.8),B(13)+.52+i*.06,.10,(i-1.5)*.3,.8) for i,m in enumerate((77,80,84,89))]                   # the accent bar lands
 # ---- short room, side-chain, level
 ir=rg.standard_normal((int(1.3*SR),2))*np.exp(-np.arange(int(1.3*SR))/SR/.32)[:,None];L=N+len(ir)
 for c in(0,1):

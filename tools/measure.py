@@ -169,11 +169,19 @@ def silences(wav, noise, d):
 def whisper_words(wav):
     res = subprocess.run([str(WHISPER), "-m", str(WHISPER_MODEL), "-f", str(wav), "-l", "auto", "-mc", "0",
                           "-ml", "1", "-sow", "-np"], capture_output=True, text=True).stdout
-    out = []
-    for h1, m1, s1, h2, m2, s2, w in re.findall(
-            r"\[(\d+):(\d+):([\d.]+) --> (\d+):(\d+):([\d.]+)\][ \t]*(.*)", res):
+    return tidy_words(re.findall(r"\[(\d+):(\d+):([\d.]+) --> (\d+):(\d+):([\d.]+)\][ \t]*(.*)", res))
+
+
+def tidy_words(rows):
+    out, skip_to = [], -1
+    for i, (h1, m1, s1, h2, m2, s2, w) in enumerate(rows):
         w = w.strip()
-        if w and not re.fullmatch(r"[\[(].*[\])]", w):       # drop [Music], (applause)
+        # a sound tag can arrive split over several rows: "(upbeat" "music)" was counted as 2 words (2026-12-29)
+        if i > skip_to and w[:1] in ("(", "["):
+            end = next((k for k in range(i, min(i + 6, len(rows))) if rows[k][6].strip().rstrip(".,!?")[-1:] in (")", "]")), None)
+            if end is not None:
+                skip_to = end
+        if w and i > skip_to:                                # drop [Music], (applause), (upbeat music)
             a = int(h1) * 3600 + int(m1) * 60 + float(s1)
             b = int(h2) * 3600 + int(m2) * 60 + float(s2)
             out.append([round(a + WORD_SHIFT, 2), round(b + WORD_SHIFT, 2), w])
@@ -293,7 +301,7 @@ def main():
                   "longest_pause": round(max((b - a for a, b in gaps), default=0), 2),
                   "phrases": ph, "discarded": speech_note,
                   "note": "whisper base model, language auto: times are good to about 0.3 s, spelling is not "
-                          "(fix by ear and context, especially Malay / Manglish)."}
+                          "(fix by ear and context, especially when languages are mixed)."}
         sound = {"has_audio": True, "integrated_lufs": integ, "loudness_per_second": curve,
                  "music_or_sound_bed": bed, "floor_between_words_dbfs": round(floor, 1),
                  "sound_starts": onsets[:200]}

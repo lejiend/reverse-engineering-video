@@ -9,7 +9,7 @@ const face = (fam, pkg, w, st = "normal") => `@font-face{font-family:"${fam}";fo
 const FONTS = [...[400, 500, 600, 700, 800].map(w => face("Urbanist", "urbanist", w)), face("Instrument Serif", "instrument-serif", 400), face("Instrument Serif", "instrument-serif", 400, "italic"),
   face("JetBrains Mono", "jetbrains-mono", 400), face("JetBrains Mono", "jetbrains-mono", 700)].join("\n");
 const html = fs.readFileSync(path.join(HERE, "scene.html"), "utf8").replace("/*__FONTS__*/", FONTS)
-  .replaceAll("__PLATES__", "file://" + path.join(HERE, "plates")).replaceAll("__LOGO__", "file://" + path.join(ROOT, "assets/brand/lejiend-main-profile-transparent-for-dark-1200.png"));
+  .replaceAll("__PLATES__", "file://" + path.join(HERE, "plates")).replaceAll("__LOGO__", "file://" + path.join(ROOT, "assets/brand/your-logo-for-dark.png"));
 const tmp = path.join(HERE, "work/_scene.html"); fs.writeFileSync(tmp, html);
 const b = await chromium.launch({ executablePath: path.join(cache, dd, "chrome-headless-shell-mac-arm64/chrome-headless-shell") });
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });

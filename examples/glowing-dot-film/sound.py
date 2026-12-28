@@ -21,12 +21,12 @@ def fade(x,a,z):
 def verb(d,sec,lo=250,hi=5200):
     n=int(sec*SR);t=np.arange(n)/SR;ir=filt(rng.standard_normal((n,2))*np.exp(-t*6.9/sec)[:,None],lo,hi);ir/=np.sqrt((ir**2).sum(0));L=len(d)+n
     return np.fft.irfft(np.fft.rfft(d,L,axis=0)*np.fft.rfft(ir,L,axis=0),L,axis=0)[:len(d)]
-# ---- voice: take s1, played 3% slower and lower (closer to his everyday voice)
+# ---- voice: take s1, played 3% slower and lower (closer to an everyday voice)
 R=.97;V=pit(load('voice/s1.mp3'),R);P=T['pills'];rm=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 LN=[('This little dot is you',0.16,2.06,.40,.3),('You feel small',2.82,3.72,3.92,.5),("But that's how it begins",4.56,5.93,6.10,.35),('So you learn',6.42,7.12,8.42,.3),
  ('SQL',7.78,8.39,P[0]-.05,.3),('Data',8.86,9.28,P[1]-.05,.3),('Cloud',9.81,10.31,P[2]-.05,.3),('Code',10.74,11.19,P[3]-.05,.3),('AI',11.66,12.45,P[4]-.05,.35),
  ('Start small',12.96,13.78,T['g1'],.35),('Learn fast',14.14,15.02,T['g2'],.35),('Go far',15.36,16.01,T['g3'][0],.45),('I want to build an app',16.5,17.61,19.84,.25),('Your app',17.98,18.71,22.72,.4),
- ('Live',19.11,19.59,T['live'],.5),('What if I break it?',20.01,21.2,26.14,.3),('We fix it together',21.53,22.64,28.84,.3),('Still feel small?',24.27,25.2,32.72,.7),('LEJIEND.link',26.31,27.51,35.28,.45),('Start small',27.87,28.65,36.98,.4)]
+ ('Live',19.11,19.59,T['live'],.5),('What if I break it?',20.01,21.2,26.14,.3),('We fix it together',21.53,22.64,28.84,.3),('Still feel small?',24.27,25.2,32.72,.7),('BRAND.com',26.31,27.51,35.28,.45),('Start small',27.87,28.65,36.98,.4)]
 vo=np.zeros((N,2));vs=np.zeros((N,2));cues=[]
 for w,a,b,t,s in LN:
     x=fade(V[int((a/R-.05)*SR):int((b/R+.10)*SR)],.02,.09);x=filt(x,70);x=x+.18*filt(x,4500);act=x[np.abs(x).max(1)>.02];x*=db(-18.5-rm(act))
@@ -39,7 +39,7 @@ def cut(M,src,dst,d,g,lo=None,hi=None,a=.004,z=.04):
     x=M[int(src*SR):int((src+d+z)*SR)];x=filt(x,lo,hi) if lo or hi else x;add(mus,fade(x,a,z),dst,g)
 W=T['zoom'][1]
 cut(m2,0,.35,5.45,1,hi=2600,z=.18)                     # a few notes in the dark
-cut(m1,0,W,8.42-W+1.0,0,z=.03)                         # the gold world: groove in
+cut(m1,0,W,8.42-W+1.0,0,z=.03)                         # the accent world: groove in
 cut(m1,3.4,W+3.4,T['leave'][1]-W-3.4,-.5)              # keeps going under the subjects and the curve
 cut(m1,13.6,W+13.6,T['send1']-W-13.6,-2.5,hi=900)      # typing: the groove goes behind a door
 cut(m1,T['send1']-W,T['send1'],23.38-T['send1'],.5,z=.05) # the build, then 0.4 s of nothing

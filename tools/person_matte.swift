@@ -1,4 +1,4 @@
-// Person cut-out (matte) for every frame of a video, with Apple's Vision framework. Runs on this Mac only.
+// Person cut-out (matte) for every frame of a video, with Apple's Vision framework. Runs on a Mac only.
 // Build once:  swiftc -O person_matte.swift -o person_matte
 // Use:         ./person_matte in.mp4 START END [fg] |   (fg = person plus chair / held objects)
 //              ./person_matte in.mp4 START END | ffmpeg -f rawvideo -pix_fmt gray -s WxH -r FPS -i - matte.mp4

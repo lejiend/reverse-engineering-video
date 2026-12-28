@@ -3,7 +3,7 @@ import { spawn } from "node:child_process"; import fs from "node:fs"; import os 
 import { chromium } from "playwright-core";
 const ROOT = (process.env.REV_VIDEO_HOME || process.cwd()), HERE = path.dirname(new URL(import.meta.url).pathname), FPS = 60, END = 44.8, WORKERS = 4, [, , mode, a1, a2] = process.argv, cache = path.join(os.homedir(), "Library/Caches/ms-playwright");
 const FD = `${(process.env.REV_VIDEO_SKILL || path.join(os.homedir(), ".claude/skills/reverse-engineering-video"))}/fonts/node_modules/@fontsource/outfit/files/outfit-latin-`;
-const MAP = { "/sf.ttf": "/System/Library/Fonts/SFNS.ttf", "/out500.woff2": FD + "500-normal.woff2", "/out600.woff2": FD + "600-normal.woff2", "/bathulah.png": ROOT + "/assets/brand/people/bathulah-wave.png" };
+const MAP = { "/sf.ttf": "/System/Library/Fonts/SFNS.ttf", "/out500.woff2": FD + "500-normal.woff2", "/out600.woff2": FD + "600-normal.woff2", "/presenter.png": ROOT + "/assets/brand/presenter.png" };
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url), f = MAP[u] || path.join(HERE, path.normalize(u)); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": u.endsWith("html") ? "text/html" : u.endsWith("webp") ? "image/webp" : u.endsWith("png") ? "image/png" : "application/octet-stream" }); r.end(d); }); }).listen(0, "127.0.0.1"); await new Promise(r => srv.once("listening", r));
 const dd = fs.readdirSync(cache).filter(x => /^chromium_headless_shell-\d+$/.test(x)).sort((a, b) => +b.split("-")[1] - +a.split("-")[1])[0];
 const b = await chromium.launch({ executablePath: path.join(cache, dd, "chrome-headless-shell-mac-arm64/chrome-headless-shell"), args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });

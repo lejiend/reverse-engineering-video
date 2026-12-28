@@ -1,7 +1,7 @@
 # One-card product film: "Make your own film" (36 s, 16:9, no voice, 2026-12-23)
 
 One rounded card is the prompt box, the button, the status pill and then a video player with our own films.
-Use it for any "request, material, wait, result" story: a class, an invoice workflow, a tool.
+Use it for any "request, material, wait, result" story: a service, an invoice workflow, a tool.
 
 Quickest start: `/create-short-video` (style `one-card`). By hand: copy the folder, then:
 1. `service.json` = all the wording and the three clips (pick moments without subtitles and without a cut inside), then `python3 clips.py`. All three
@@ -15,8 +15,8 @@ Quickest start: `/create-short-video` (style `one-card`). By hand: copy the fold
 `LET` = the full wordmark and `tile()` = the E icon as exact shapes. 16:9 only so far.
 
 Between the sample clips: a hard cut on the beat (the chord changes with it), each shot settles a little closer and drifts in, one
-bar for the one film. The first version pushed them sideways with blur and the owner called it slop (2026-12-23).
+bar for the one film. The first version pushed them sideways with blur and it looked like slop (2026-12-23).
 
 Learned here: the full question must be readable once before typing starts (a close-up cropped it); an effect that starts at a
 time must not draw before that time (rings at time 0 left a dot cluster); draw the arriving scene over the leaving one, and
-let the leaving text go fully before new text arrives; blend navy to gold in under 0.05 s or it looks grey.
+let the leaving text go fully before new text arrives; blend night to accent in under 0.05 s or it looks grey.

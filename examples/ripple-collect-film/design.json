@@ -1,0 +1,34 @@
+{
+ "from": "16 full-size frames in work/look/full_*.png and 22 colour samples (work/more.py)",
+ "canvas": {"size": [1080, 1080], "fps": 30, "why": "Same square shape and frame rate as the reference"},
+ "worlds": {
+  "peek": {"where": "0.0-4.0 s", "page": "#1c1a1d to #fcfcfc in 0.7 s", "glows": "blue #2098d3 bottom left, teal #29d3cf bottom right, very soft"},
+  "sky": {"where": "4.0-12.5 s", "plate": "our own picture: tall cream clouds #d0c0af, shade #c3b6a3, dark blue sky #345e76, green-gold field #646635 with limestone hills, printed-photo grain", "foreground": "blurred blue curve #2098d3 over white, bottom 25%"},
+  "ask": {"where": "12.5-16.0 s", "page": "#fcfcfc falling to #09060a"},
+  "dark": {"where": "16.0-18.5 s", "page": "#09060a", "glow": "blue #0a6cff turning white"}
+ },
+ "type": {
+  "reference": "rounded system sans, semi-bold, one family throughout",
+  "ours": "Inter Tight 600 for lines, 500 in pills and labels (already in fonts/)",
+  "sizes_px": {"line": "88 to 108", "name": 148, "pill": 50, "tile label": 38, "ask": 104},
+  "arrival": "cyan #00d4ff or blue #4aa3ff, blurred, to final black or white in about 0.4 s; the sky lines get a soft dark shadow so they read on cloud"
+ },
+ "components": {
+  "hero": "school bag made as pictures (closed and open, one shared canvas): blue gradient #00a8fc to #0b6291, thick white outline, front pocket and zip. No face with bar eyes (that belongs to the reference); it is alive through squash, tilt and a zip that opens",
+  "side items": "a pencil and an open book in pale blue #cbedfa with line #3895c5 (the reference has small stars)",
+  "pill": "black gradient #757376 to #050306, thin blue line, grows to fit its words",
+  "tiles": "white-edged rounded stickers, tilted, own colours #0150fc #0090db #8800fd #047690, simple own icons (table grid, stacked boxes, cloud, chat spark) and a white label strip; no product logos",
+  "bag in the sky": "darker blue #005682 with back #004166 and near-black edges #00101a, thin light line on the rim; tiles drop between back and front",
+  "sparkles": "two white four-point sparkles, once per landing",
+  "ring": "noise-edged ring with a fine dot grid, fill #c4d4fb, cyan edge glow"
+ },
+ "motion": {
+  "ring": "0.6 s; radius to 0.45 of the width; bends and RGB-splits what it touches; world swap is one frame, negative colours to 0 in 6 frames; second ring removes background, then bag 0.17 s later",
+  "springs": "overshoot about 8%, settle in 0.5 s",
+  "tiles": "pop in 0.13 s apart; fall 0.3 s with motion blur, one per 0.5 s",
+  "camera": "sky 1 to 1.03, bag 1 to 1.2 while the payoff line is up",
+  "holds": "slow drift only; last 1.2 s still"
+ },
+ "ending": "BRAND wordmark as exact shapes (rebuild/logo.js, white and accent), appearing letter by letter, yourbrand.com under it",
+ "ours_not_theirs": {"star with eyes": "school bag", "folder": "same bag, opened", "sound tiles": "topic tiles", "their sky": "our sky with a field and hills", "pixel blocks": "left out", "comment keyword": "address on screen", "name card": "BRAND wordmark"}
+}

@@ -79,8 +79,8 @@ analyze as a senior motion designer / video editor, and teach us the language).
 ## Learned from videos
 | Term | Plain meaning | First seen in |
 |---|---|---|
-| Word-by-word captions | Subtitles shown two or three words at a time with the spoken word highlighted. | sql-hook-take-10 |
-| SFX tied to motion | Short sounds on things that move: typing clicks and whooshes. | sql-hook-take-10 |
+| Word-by-word captions | Subtitles shown two or three words at a time with the spoken word highlighted. | question-answer-hook |
+| SFX tied to motion | Short sounds on things that move: typing clicks and whooshes. | question-answer-hook |
 | Eased scroll | The page scroll speeds up and slows down smoothly instead of jerking. | chat-fakeout-showcase |
 | Music dip and return | The music gets quieter during the wait and full again on the cut to the reveal. | chat-fakeout-showcase |
 | Blur-in (focus pull) | Text or a card arrives out of focus and sharpens, like a camera finding focus. | kinetic-explainer |
@@ -119,3 +119,4 @@ analyze as a senior motion designer / video editor, and teach us the language).
 | Dive-in transition | the camera goes into an object and comes out in a new place | glowing-dot-film |
 | Rim light | light on the edge of a shape | glowing-dot-film |
 | Drop-out | the music stops just before a big moment | glowing-dot-film |
+| Displacement ring (shockwave transition) | A growing ring that bends the picture it passes over, like a ripple in water, and hides the change to the next scene. | ripple-collect-film |

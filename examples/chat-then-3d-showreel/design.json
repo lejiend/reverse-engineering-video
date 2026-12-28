@@ -1,6 +1,6 @@
 {
  "chat": {
-  "note": "Owner: keep the WhatsApp text colour and box as in the reference",
+  "note": "Keep the WhatsApp text colour and box as in the reference",
   "background": "#1f272c with line drawings #2a3338",
   "sent": "#015e4d",
   "preview_box": "#014f40",
@@ -10,7 +10,7 @@
   "ticks_read": "#6ccff0",
   "radius": 48,
   "tail": "top corner, 66 x 112",
-  "font": "Apple system sans (on this Mac)"
+  "font": "Apple system sans (on a Mac)"
  },
  "rooms": {
   "A": "White wall, sun through blinds, terracotta desk on white drawer units, ultrawide screen, laptop, blue desk mat, white mesh chair, black shelf with books, monstera, round rug, armchair",
@@ -35,7 +35,7 @@
   "black and ember",
   "amber",
   "burnt orange and cream",
-  "black with white and gold logo"
+  "black with white and accent logo"
  ],
  "motion": {
   "chat_camera": "measured keys",

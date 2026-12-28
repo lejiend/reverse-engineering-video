@@ -8,18 +8,18 @@
 Render 3D again only when a room, a poster, a screen or the keyboard words change (delete that folder in `seq/`, then the matching line of `long3d.sh`).
 
 **Two cuts.** `scene.html` + `sound.py` = the calm cut to copy: chat, then 13 pictures with one sentence each, about 2.1 s per sentence, 112 bpm.
-`scene-v1.html` + `sound-v1.py` = the first cut at the reference's speed (25 shots in 16 s): the owner could not follow the story. Keep it only for a pure showreel.
+`scene-v1.html` + `sound-v1.py` = the first cut at the reference's speed (25 shots in 16 s): nobody could follow the story. Keep it only for a pure showreel.
 Calm cut: write the sentences first (`CAP(u,'...')` in `SH`), `at0(n)` = bar n, `CM` = the chat's clock. `bash long3d.sh` renders the slow 3D moves into `seq/<name>L`
 (needs `all3d.sh` first for the small objects). `python3 check.py film.mp4 calm` = technical checks. Processor cores as a second Blender worker made it slower.
 
 ## First cut and tools
 
 12 s of a staged WhatsApp-style chat makes the viewer wait for an honest opinion. The reply lands, the music opens, and 25 very fast
-shots show the work, starting with 3D desk rooms. Use it to show range: services, class results, a year of work.
+shots show the work, starting with 3D desk rooms. Use it to show range: services, finished projects, a year of work.
 
 1. **3D first (slow part).** `node tex.mjs` and `python3 clouds.py` make the pictures on screens, posters and keys. `bash all3d.sh` renders
    every 3D shot with Blender (free app, Cycles on the graphics chip) into `seq/<name>/`, one scene at a time; it skips frames that
-   exist, so it can be stopped and started. About 5 to 9 s per room frame on this Mac (close OBS, plug in the charger), about 30 minutes for everything. Rows hidden by the black bars are not rendered (`bar` in `kit.py`). Two scenes at once is not faster: the graphics chip is the limit.
+   exist, so it can be stopped and started. About 5 to 9 s per room frame on a laptop (close OBS, plug in the charger), about 30 minutes for everything. Rows hidden by the black bars are not rendered (`bar` in `kit.py`). Two scenes at once is not faster: the graphics chip is the limit.
    `t.sh <file.py> <scene> <frames> [percent]` = quick test frames. `b3d/kit.py` = desk, drawers, chairs, screens, shelves, plants, blinds, lamps,
    rugs, arrow. `b3d/rooms.py` = rooms A (white, sunny), B (wood and stone), C (desk close-up). `b3d/props.py` = keys, suitcase, phone, toys...
 2. **`scene.html`** = the film as `T(t)`. `B` = the bubbles, `CAM*` = camera keys of the chat, `SH` = the shot list `[start, draw]`. Change words there.

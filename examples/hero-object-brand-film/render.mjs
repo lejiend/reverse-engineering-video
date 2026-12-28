@@ -9,7 +9,7 @@ const b64 = f => fs.readFileSync(f).toString("base64");
 const face = (fam, pkg, w, st = "normal") => `@font-face{font-family:"${fam}";font-weight:${w};font-style:${st};src:url(data:font/woff2;base64,${b64(`${FD}/${pkg}/files/${pkg}-latin-${w}-${st}.woff2`)}) format("woff2")}`;
 const FONTS = [face("Inter Tight", "inter-tight", 500), face("Inter Tight", "inter-tight", 600), face("Instrument Serif", "instrument-serif", 400, "italic"), face("Archivo", "archivo", 900)].join("\n");
 const html = fs.readFileSync(path.join(HERE, "scene.html"), "utf8").replace("/*__FONTS__*/", () => FONTS)
-  .replace(/const P=.*?, W=/, `const P=${P}, W=`).replaceAll("__LOGO__", () => "data:image/png;base64," + b64(path.join(ROOT, "assets/brand/lejiend-main-profile-transparent-for-light-1200.png")));
+  .replace(/const P=.*?, W=/, `const P=${P}, W=`).replaceAll("__LOGO__", () => "data:image/png;base64," + b64(path.join(ROOT, "assets/brand/your-logo-for-light.png")));
 fs.mkdirSync(path.join(HERE, "work"), { recursive: true });
 const tmp = path.join(HERE, `work/_scene_${fmt}.html`); fs.writeFileSync(tmp, html);
 const b = await chromium.launch({ executablePath: path.join(cache, dd, "chrome-headless-shell-mac-arm64/chrome-headless-shell"), args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });

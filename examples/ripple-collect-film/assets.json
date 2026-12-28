@@ -1,0 +1,70 @@
+{
+ "style": "Style: one matching set of premium motion-graphics stickers. Big, simple, rounded, friendly shapes with very few details, softly dimensional like a polished 3D app sticker: smooth satin surfaces, clean gradients that run from bright azure blue (#00A8FC) at the top to deep teal-blue (#0B4F78) at the bottom, one soft highlight from the top left, thin bright rim light on edges. A thick, even, pure white die-cut sticker border follows the whole outer outline. Straight front view, eye level, no perspective tilt. One object, centred, nothing cropped. Genuinely transparent background with a real alpha channel, crisp clean edge: no floor, no backdrop, no cast shadow, no glow outside the border. No text, no letters, no numbers, no logo, no brand mark, no face, no watermark.",
+ "pictures": {
+  "bag-closed": {
+   "subject": "a chunky school backpack seen straight from the front, fully closed. Rounded dome top with one thick carry handle loop, a wide curved zip running along the dome close to its top edge with chunky pale-blue teeth and one turquoise zip pull hanging at the right end. One large rounded front pocket on the lower half with its own straight short zip and small turquoise pull. A padded shoulder strap peeks out on the left and on the right side. Plain fabric with a few neat stitches, no badge and no emblem. Perfectly upright and left-right symmetrical, filling about 85% of the frame height."
+  },
+  "bag-open": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag, CLOSED. Edit it: show this very same bag OPEN. Keep the same canvas proportions, the same size and position in the frame, the same outer outline, carry handle, side straps, front pocket, pocket zip, stitches, colours, light and white sticker border. Only the top changes.",
+   "subject": "the same school backpack with its big curved zip fully undone. The back panel with the carry handle stays standing exactly where it is. The upper part of the front panel is lowered, so its top edge is now a smooth, wide, shallow curve dipping in the middle, just above the front pocket. Between the standing back panel and the lowered front edge is one large, empty, roomy, very dark blue, almost black opening, wide enough to drop big things in. Chunky pale-blue zip teeth follow both the inner edge of the back panel and the top edge of the front panel, and the turquoise zip pull hangs at the right end of the opening. A thin bright rim light runs along the top edge of the front panel. The bag is empty."
+  },
+  "pencil": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag. Match its material, light, roundness and white sticker border exactly, but do not show the bag.",
+   "subject": "one short, chubby pencil standing upright with its point at the bottom, in pale ice blue (#CBEDFA) with a mid-blue (#3895C5) outline-like darker edge, a turquoise (#29CFCA) rounded eraser at the top with a white band under it, a cream-white sharpened cone and a deep blue tip."
+  },
+  "book": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag. Match its material, light, roundness and white sticker border exactly, but do not show the bag.",
+   "subject": "one open book seen from the front, two thick softly curved pages spread like a butterfly. The pages are a clearly visible light ice blue (#BFE6F8), a little lighter at the top left, never plain white, with three plain mid-blue lines on each page instead of writing. A mid-blue (#3895C5) rounded cover shows all around the edge, and the white sticker border runs outside the cover. The whole book, pages included, is completely solid and opaque: only the area outside the white border is transparent."
+  },
+  "tile-1": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag. Match its material, light, roundness and white sticker border exactly, but do not show the bag.",
+   "subject": "one rounded-square app tile, seen flat from the front, royal blue (#1F6BFF at the top to #0036C9) with one softly curved darker blue wave filling its lower third. In the upper middle one large, bold, simple white symbol for a data table: a rounded table grid with a solid header row and two rows of three cells."
+  },
+  "tile-2": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag. Match its material, light, roundness and white sticker border exactly, but do not show the bag.",
+   "subject": "one rounded-square app tile, seen flat from the front, bright sky blue (#17A7F0 at the top to #0072B4) with one softly curved darker blue wave filling its lower third. In the upper middle one large, bold, simple white symbol: three plain shipping containers stacked as a pyramid, two below and one on top, each a rounded box with three vertical ribs. No animal, no whale, no ship."
+  },
+  "tile-3": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag. Match its material, light, roundness and white sticker border exactly, but do not show the bag.",
+   "subject": "one rounded-square app tile, seen flat from the front, teal (#0BB0B4 at the top to #04667F) with one softly curved bright turquoise wave filling its lower third. In the upper middle one large, bold, simple, puffy white cloud symbol."
+  },
+  "tile-4": {
+   "refs": [
+    "cut/bag-closed.png"
+   ],
+   "ref_note": "The attached picture is our own finished school bag. Match its material, light, roundness and white sticker border exactly, but do not show the bag.",
+   "subject": "one rounded-square app tile, seen flat from the front, vivid violet (#A03BFF at the top to #6A00D4) with one softly curved darker violet wave filling its lower third. In the upper middle one large, bold, simple white symbol: a rounded speech bubble with one big and one small four-point sparkle cut out of it in violet."
+  },
+  "sparkle": {
+   "subject": "one single four-point sparkle star, tall and slim with smoothly curved-in sides and slightly soft points, perfectly upright and symmetrical.",
+   "style": "Style: polished motion-graphics sparkle, pure bright white with only a very faint ice-blue shade on the lower right edges, softly dimensional, satin. One object, centred, filling about 85% of the frame, nothing cropped. Genuinely transparent background with a real alpha channel, crisp clean edge: no glow, no border, no backdrop, no shadow. No text, no letters, no logo, no watermark."
+  },
+  "front-wave": {
+   "subject": "a foreground shape for the bottom of a square picture: one broad band of smooth azure blue satin (#2098D3, a little lighter along its top edge, a little deeper below) that runs the full width from the left edge to the right edge. Its top edge is one wide, calm curve like a shallow bowl: high at the left and right sides (about 45% of the way down the picture), lowest in the middle (about 60% down). In the bottom left and bottom middle, below the blue band, lies a second plain soft white satin wave that also touches the left and bottom edges.",
+   "style": "Style: very simple, big and calm, smooth satin gradients like a polished 3D app background, almost no detail, no folds. Square picture. The shape touches the left, right and bottom edges of the picture. Everything above its top edge is genuinely transparent with a real alpha channel and a clean smooth edge. No outline, no border, no shadow, no text, no letters, no logo, no watermark."
+  },
+  "sky": {
+   "solid": true,
+   "subject": "Square landscape for a motion graphics background. Very tall cream-coloured cumulus clouds filling the middle, dark teal-blue sky above, a green-yellow field along the bottom quarter with small hills far away on the right.",
+   "style": "Style: an old printed travel photograph, realistic, soft film grain, slightly faded warm highlights, calm and uncluttered in the centre. Square, the scene fills the whole frame edge to edge, no border, no frame, fully opaque. No people, no buildings, no birds, no text, no letters, no numbers, no logo, no watermark."
+  }
+ }
+}

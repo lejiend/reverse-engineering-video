@@ -1,7 +1,7 @@
 # Glowing dot film: "The little dot" (40.6 s, 16:9, 60 fps, 2026-12-27)
 
 One glowing dot carries the whole film: it lights words, writes, places i-dots, splits a bar into pills, rides a curve, types
-messages, brings a card to life, and ends as the dot of LEJIEND.link. Design follows a studio Reel; words, voice, sound and code are ours.
+messages, brings a card to life, and ends as the dot of BRAND.com. Design follows a studio Reel; words, voice, sound and code are ours.
 
 Copy the folder to `<slug>/rebuild/`, make `work/`, `voice/`, `music/`, `sfx/`, then:
 1. `script.md`: 10 to 12 short lines joined by but / so / then. Decide what the dot does in each line.

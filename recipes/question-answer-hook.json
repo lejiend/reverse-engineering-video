@@ -1,6 +1,6 @@
 {
  "name": "Question, ranked answer, one reason, follow",
- "from": "sql-hook-take-10",
+ "from": "question-answer-hook",
  "fits": "A 25-35 s talking-head hook that corrects where a beginner should start.",
  "build_with": "tiktok-hook-video",
  "length_s": [25, 35],

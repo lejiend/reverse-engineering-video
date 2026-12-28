@@ -1,7 +1,7 @@
 {
  "name": "Chat wait, then the work",
  "from": "chat-then-3d-showreel",
- "fits": "A 25 to 32 s film without a voice that shows a lot of finished work: showreel, services, class results. 16:9.",
+ "fits": "A 25 to 32 s film without a voice that shows a lot of finished work: showreel, services, finished projects. 16:9.",
  "build_with": "reverse-engineering-video",
  "build_example": "chat-then-3d-showreel",
  "length_s": [

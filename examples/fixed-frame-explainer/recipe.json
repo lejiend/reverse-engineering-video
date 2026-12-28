@@ -1,7 +1,7 @@
 {
   "name": "One worked example in a fixed frame: gap, fix steps, one-tap payoff, save",
   "from": "fixed-frame-explainer",
-  "fits": "A 40-60 s faceless how-to that teaches one small fix through one made-up business, with real screen steps in the middle. Good for our SQL, data and AI tips where a single query or prompt is the lesson. Needs a recorded or approved voice and one screen recording.",
+  "fits": "A 40-60 s faceless how-to that teaches one small fix through one made-up business, with real screen steps in the middle. Good for any tip where a single action is the lesson. Needs a recorded or approved voice and one screen recording.",
   "build_with": "reverse-engineering-video",
   "length_s": [
     40,

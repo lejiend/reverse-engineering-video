@@ -43,7 +43,7 @@ if S=='keys':
     tray(x0,-.14,W*2+.05,'#e07be0')
     for i,c in enumerate('TO'):key(x0+.025+W*(i+.5),-.14,'#cf5fe0',c)
     xx=x0+W*2+.06;ww=x0+.28+w-xx;tray(xx,-.14,ww,'#1f63e0');k=(ww-.03)/7
-    for i,c in enumerate('LEJIEND'):e=key(xx+.015+k*(i+.5),-.14,'#f2ac12',c);e.scale=(k/W,1,1)
+    for i,c in enumerate('MYBRAND'):e=key(xx+.015+k*(i+.5),-.14,'#f2ac12',c);e.scale=(k/W,1,1)
     def cable(P,c):tube(P,.011,mat('cb'+c,c,.6,bump=(260,1)));
     cable([(x0-.02,.17,.05),(x0-.35,.2,.03),(x0-.8,.12,.03),(x0-2,.16,.03)],'#a21caf');R1=x0+.28+w
     cable([(R1+.02,-.02+.06,.05),(R1+.4,.06,.03),(R1+1.4,.1,.03)],'#c9921a');cable([(R1+.02,-.06,.05),(R1+.4,-.02,.03),(R1+1.4,-.07,.03)],'#2741b8')
@@ -126,7 +126,7 @@ elif S=='bits':
             sph(.045,(x,y-.09,z),mat('ey','#ffcf33',.5),par=e,seg=12)
         else:
             o_=leaf('plain',.32,(x,y,z),(q.uniform(-1.6,1.4),q.uniform(-1,1),a),leafmat('gr1','#4d9a2c','#8fcf55'));o_.parent=e
-    e=g();hg=mat('bag','#f05ad0',.35,coat=.5);box((1,.34,.8),(0,0,-.15),hg,.12,par=e,seg=8);tube([(-.3,0,.22),(-.26,0,.62),(.26,0,.62),(.3,0,.22)],.045,mat('bh','#2a62e8',.3),par=e);box((1.02,.36,.3),(0,-.01,.12),mat('bf','#c93ab0',.4),.1,par=e,seg=6);cyl(.1,.06,(0,-.2,-.02),mat('gold','#ffc93a',.2,.9),rot=(PI/2,0,0),par=e,bev=.02);e.rotation_euler=(.1,.1,-.45)
+    e=g();hg=mat('bag','#f05ad0',.35,coat=.5);box((1,.34,.8),(0,0,-.15),hg,.12,par=e,seg=8);tube([(-.3,0,.22),(-.26,0,.62),(.26,0,.62),(.3,0,.22)],.045,mat('bh','#2a62e8',.3),par=e);box((1.02,.36,.3),(0,-.01,.12),mat('bf','#c93ab0',.4),.1,par=e,seg=6);cyl(.1,.06,(0,-.2,-.02),mat('accent','#ffc93a',.2,.9),rot=(PI/2,0,0),par=e,bev=.02);e.rotation_euler=(.1,.1,-.45)
     e=g();cg=mat('cac','#3c9a4f',.6,bump=(30,.4));cyl(.2,1.1,(0,0,-.02),cg,par=e,bev=.02);sph(.2,(0,0,.53),cg,par=e)
     for s,h_ in((1,.05),(-1,-.15)):tube([(s*.1,0,h_),(s*.42,0,h_+.02),(s*.45,0,h_+.4)],.1,cg,par=e);sph(.1,(s*.45,0,h_+.4),cg,par=e)
     cyl(.24,.36,(0,0,-.68),mat('pt','#e8573a',.6),r2=.31,par=e,bev=.03);e.rotation_euler=(.15,.1,.2)
@@ -163,7 +163,7 @@ elif S=='cafe':
     for s in(1,-1):box((.6,1.7,1.25),(s*1.5,.15,.75),v,.27,seg=10)
     cp=mat('cup','#ffffff',.04,trans=1);cyl(.5,1.9,(0,-.05,1.85),mat('cof','#8a4a22',.25,coat=1),r2=.68,bev=.05,seg=72);cyl(.72,.16,(0,-.05,2.86),mat('lidw','#ffffff',.25),bev=.05,seg=72);cyl(.55,.14,(0,-.05,2.96),mat('lidw'),bev=.05,seg=72)
     cyl(.545,1.02,(0,-.05,1.72),mat('slv','#ff7a1c',.6,bump=(200,.2)),r2=.645,bev=.01,seg=72);tube([(.1,-.05,2.9),(.22,-.05,3.75),(.55,-.05,3.95)],.05,mat('stw','#ff3ea5',.35))
-    text('kopi',.42,.004,mat('lidw'),(0,-.655,1.75),(PI/2-.095,0,0))
+    text('cafe',.42,.004,mat('lidw'),(0,-.655,1.75),(PI/2-.095,0,0))
     for s,x in((-1,-.38),(1,.38)):torus(.2,.035,(x*.62,-.66,2.35),mat('gl','#141414',.2,coat=1),(PI/2,0,0));cyl(.19,.02,(x*.62,-.665,2.35),mat('gls','#26262c',.1,coat=1),rot=(PI/2,0,0))
     tube([(-.06,-.67,2.38),(.06,-.67,2.38)],.02,mat('gl'),bez=False)
     cs=mat('crs','#e89a3a',.5,bump=(14,.5))

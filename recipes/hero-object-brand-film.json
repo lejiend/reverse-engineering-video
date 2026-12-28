@@ -1,7 +1,7 @@
 {
  "name": "One hero object, one word, many moods",
  "from": "hero-object-brand-film",
- "fits": "A 20 to 25 s brand or product film, 16:9 or 9:16, that shows one ability (a tool, a class, a service) without a face and with very few words.",
+ "fits": "A 20 to 25 s brand or product film, 16:9 or 9:16, that shows one ability (a tool, an app, a service) without a face and with very few words.",
  "build_with": "reverse-engineering-video",
  "build_example": "hero-object-brand-film",
  "length_s": [

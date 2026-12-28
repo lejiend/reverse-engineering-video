@@ -20,10 +20,10 @@ def verb(d,sec,hp=250,lp=6000):
     return np.fft.irfft(np.fft.rfft(d,L,axis=0)*np.fft.rfft(ir,L,axis=0),L,axis=0)[:len(d)]
 # ---- voice: one performance (take s1), each line on its scene
 V=load('voice/s1.mp3',1)[:,0]
-LN=[('Stuck?',.20,.77,.30,-20,.35),('You want to learn',2.60,3.87,1.75,-19,.3),('AI.',4.66,5.31,4.07,-18,.3),('Data.',6.10,6.55,5.61,-18,.3),('Cloud.',7.26,7.84,7.11,-18.5,.3),
+LN=[('Stuck?',.20,.77,.30,-20,.35),('You want to build',2.60,3.87,1.75,-19,.3),('AI.',4.66,5.31,4.07,-18,.3),('Data.',6.10,6.55,5.61,-18,.3),('Cloud.',7.26,7.84,7.11,-18.5,.3),
  ('But it feels too big.',8.49,10.24,8.80,-20,.45),("I can't.",11.02,11.83,11.15,-24.5,.7),('So, start.',12.58,13.74,12.72,-18.5,.3),('Small.',14.37,14.93,14.84,-21,.3),
  ('One step.',15.69,16.43,16.55,-18.5,.3),('Then the next.',17.04,17.85,17.85,-18.5,.3),('Can I?',18.38,18.79,19.37,-19,.45),('I can!',19.38,20.26,20.47,-16.5,.8),
- ('Because we learn together.',20.76,22.34,23.40,-18,.3),('Free and paid classes.',22.92,24.60,25.50,-18,.3),('Lejiend.',25.10,25.79,28.16,-17.5,.55),('Start at lejiend.link',26.54,28.34,29.30,-18,.3)]
+ ('Because we build together.',20.76,22.34,23.40,-18,.3),('Clear and simple steps.',22.92,24.60,25.50,-18,.3),('Your Brand.',25.10,25.79,28.16,-17.5,.55),('Start at yourbrand.com',26.54,28.34,29.30,-18,.3)]
 dry=np.zeros((N,2));wet=np.zeros((N,2));cues=[]
 for w,a,b,t,lv,rv in LN:
     x=V[int((a-.05)*SR):int((b+.14)*SR)].copy();n=int(.02*SR);x[:n]*=np.linspace(0,1,n);n=int(.09*SR);x[-n:]*=np.linspace(1,0,n)
@@ -31,7 +31,7 @@ for w,a,b,t,lv,rv in LN:
     add(dry,x,t-.05);add(wet,x,t-.05,20*np.log10(rv)-13);cues.append(dict(line=w,start=t,end=round(t+b-a,2)))
 voice=dry+verb(wet,1.5)
 # ---- music: recut on the beat grid (track is 120 BPM, its beats sit 0.045 s early)
-M=np.concatenate([np.zeros((SR,2)),load('music/gold-bar-bed.mp3')]);mus=np.zeros((N,2));OFF=1-.045
+M=np.concatenate([np.zeros((SR,2)),load('music/accent-bar-bed.mp3')]);mus=np.zeros((N,2));OFF=1-.045
 def cut(src,dst,d,g0,g1=None,lo=None,hi=None,fi=.02,fo=.03):
     g1=g0 if g1 is None else g1;x=M[int((src+OFF)*SR):int((src+OFF+d+fo)*SR)].copy();x=filt(x,lo,hi) if lo or hi else x
     n=len(x);e=np.array([db(v) for v in np.linspace(g0,g1,n)]);a=int(fi*SR);z=int(fo*SR);e[:a]*=np.linspace(0,1,a);e[-z:]*=np.linspace(1,0,z);add(mus,x*e[:,None],dst)
@@ -45,7 +45,7 @@ cut(2.5,18.9,1.47,-6,1,hi=1800,fi=.15,fo=.05)           # held back: can I
 cut(13.5,20.5,1.42,1,1)                                 # full: I can
 cut(15,22,1.4,-4,-2,lo=90,fi=.05,fo=.1)                 # the breath
 cut(17,23.5,2.95,-7,-7,hi=5200,fi=.08,fo=.08)           # learn together
-cut(17.5,26.5,1.3,-7,-8,hi=5200,fi=.05,fo=.2)           # free and paid classes
+cut(17.5,26.5,1.3,-7,-8,hi=5200,fi=.05,fo=.2)           # clear and simple steps
 cut(22,28.0,.42,-2,-2,fo=.3)
 T=np.arange(N)/SR;hz=lambda m:440*2**((m-69)/12)
 def chord(notes,d,att,bright):
@@ -75,7 +75,7 @@ def ev(t,x,g,why,pan=0):add(B,x,t,g,pan);EV.append(dict(t=round(t,2),db=g,why=wh
 ev(.0,sweep(.36,False,400,5000,.7),-23,'lines pull into the bar')
 for i in range(6):ev(.21+i*.053,tick(1500+i*70,.05),-31,'typing',-.3+i*.12)
 for t in(.74,1.04):ev(t,impact(.3,170,85),-25,'the bar pushes and is held back',.35)
-W=[(1.40,.55,'white opens',.4),(3.81,.5,'navy opens',-.5),(5.33,.5,'coral opens',0),(6.83,.5,'sand opens',.2),(8.45,.5,'black closes in',0),(12.45,.55,'white opens again',.2),(18.89,.62,'three rings',.4),(21.89,.5,'black through the !',.5),(23.37,.45,'white from the ring',0)]
+W=[(1.40,.55,'white opens',.4),(3.81,.5,'night opens',-.5),(5.33,.5,'coral opens',0),(6.83,.5,'sand opens',.2),(8.45,.5,'black closes in',0),(12.45,.55,'white opens again',.2),(18.89,.62,'three rings',.4),(21.89,.5,'black through the !',.5),(23.37,.45,'white from the ring',0)]
 for t,d,w,p in W:ev(t,sweep(d+.2),-20,w,p)
 for t,m,w,p in[(2.24,74,'underlines learn',.2),(3.01,71,'under Data',0),(3.58,74,'underline slides to AI',-.4),(4.17,74,'the I',.2),(5.71,78,'first column',-.6),(7.19,81,'top server',0),(8.95,62,'small and alone',0),(11.13,62,'apostrophe',.2),(12.86,71,'underlines So',0),(13.40,74,'cross of the t',-.1),(14.92,69,'the l',.3),(16.46,69,'step 1',-.6),(17.38,71,'step 2',-.3),(18.10,74,'step 3',0),(18.40,76,'step 4',.3),(18.70,81,'step 5',.6),(19.37,79,'the I leans',.2),(25.84,81,'underlines free',-.3),(26.62,83,'underlines paid',.35)]:ev(t-.01,bell(m,.9),-25,'bar lands: '+w,p)
 for t in(3.75,5.30,6.80):ev(t,click(),-20,'mouse click')

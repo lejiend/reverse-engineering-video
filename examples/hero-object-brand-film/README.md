@@ -1,8 +1,10 @@
-# Hero-object brand film: "The gold bar" (33 s, 16:9 + 9:16, 2026-12-23)
+# Hero-object brand film: "The accent bar" (33 s, 16:9 + 9:16, 2026-12-23)
 
-One object from the logo (the gold bar on the first E) plays a different part in every word: caret, cross of the t,
+One object from the logo (the accent bar on the first E) plays a different part in every word: caret, cross of the t,
 the l, underline, the I, a chart column, a server, an apostrophe, the !, a line of light, an underline, then it lands
-on the logo. No cuts, no camera footage, 38 spoken words that tell one story (the first 25 s version was a list of words: the owner called it disconnected). Films in the study folder's `rebuild/`.
+on the logo. No cuts, no camera footage, 38 spoken words that tell one story (the first 25 s version was a list of words: it felt disconnected). Films in the study folder's `rebuild/`.
+
+The topics in it (AI, Data, Cloud) are only a sample: use three words of your own and redraw the letters the object replaces.
 
 Copy the folder to `<slug>/rebuild/`, then:
 1. `script.md`: 10 to 14 short rows joined by but / so / then / because (column "Why it follows"; read the voice alone first). For every row write what the hero object IS in that word.

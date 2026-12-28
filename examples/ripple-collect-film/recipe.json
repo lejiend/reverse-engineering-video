@@ -1,0 +1,101 @@
+{
+ "name": "Peek, ripple, collect, ask",
+ "from": "ripple-collect-film",
+ "fits": "An 8 to 18 s film with no voice that offers one collection of things (a library, a pack, a set of services) and asks for one action. Square or 9:16.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "ripple-collect-film",
+ "length_s": [
+  8,
+  18
+ ],
+ "beats": [
+  {
+   "role": "hook: character",
+   "share": 0.11,
+   "does": "Something alive arrives before any word",
+   "picture": "Main object peeks up from the bottom edge as the page turns from dark to light"
+  },
+  {
+   "role": "offer",
+   "share": 0.1,
+   "does": "Name the wish or the offer in one short line plus a pill",
+   "picture": "Words drop in above the object, then rest"
+  },
+  {
+   "role": "way into the new world",
+   "share": 0.08,
+   "does": "Open the second world with an event",
+   "picture": "Rippling ring from the middle; new scene arrives as a negative and calms down"
+  },
+  {
+   "role": "what you get",
+   "share": 0.13,
+   "does": "Show the loose pieces, one label each",
+   "picture": "Tilted sticker tiles floating in front of a photo-like landscape"
+  },
+  {
+   "role": "collect",
+   "share": 0.1,
+   "does": "Bring the pieces together",
+   "picture": "Tiles fall one by one into one container; small sparkle on landing"
+  },
+  {
+   "role": "payoff",
+   "share": 0.13,
+   "does": "Say what the container means",
+   "picture": "Container comes closer, words stand on it"
+  },
+  {
+   "role": "way out",
+   "share": 0.08,
+   "does": "Clear the frame",
+   "picture": "Same ring; background leaves first, container a moment later"
+  },
+  {
+   "role": "call to action",
+   "share": 0.06,
+   "does": "One ask, alone",
+   "picture": "One line on an empty page while the light goes down"
+  },
+  {
+   "role": "end card",
+   "share": 0.21,
+   "does": "Say who made it and rest",
+   "picture": "Name glows on black, letter by letter, then still"
+  }
+ ],
+ "pacing": {
+  "worlds": 4,
+  "signature_transitions": 2,
+  "ring_length_s": [
+   0.6,
+   0.7
+  ],
+  "world_swap_frames": 1,
+  "negative_flash_s": 0.17,
+  "tile_gap_s": 0.2,
+  "tile_fall_s": 0.15,
+  "pulse_s": 0.47,
+  "first_text_s": 1.0,
+  "fps": 30,
+  "note": "The source holds each text for 0.5 s or less. For an offer people do not know yet, hold every text at least 2 s and make the film longer."
+ },
+ "captions": "No subtitles. At most one line and one pill per scene; every text arrives tinted and settles to its final colour",
+ "sound": "No voice. No low end until the first ring, then a steady pulse of about 0.47 s; strongest hit as the page goes dark; fade under the name",
+ "moves": [
+  "Rippling ring that bends the picture and hides a one-frame scene change",
+  "New world starts as a colour negative",
+  "Blurred foreground shape keeps one colour across worlds",
+  "Flat stickers in front of a photo-like landscape",
+  "Items fall between the back and front of one container",
+  "Tinted text that cools to its final colour",
+  "Page light as opening and closing curtain"
+ ],
+ "do_not_copy": [
+  "The star character and its face",
+  "The folder drawing, the tile artwork and the labels",
+  "The background picture, the objects and the props: make your own, all as pictures in one shared style, the hero object first and then attached as reference for the rest",
+  "All wording, the offer and the comment keyword",
+  "The maker's name card and the music"
+ ]
+}

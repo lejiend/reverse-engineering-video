@@ -11,4 +11,4 @@ fc=(f"[0:a]atrim=0:{RB0},asetpts=PTS-STARTPTS[a];[0:a]atrim={RB0}:{RC0r},asetpts
  f"[2:a]aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=9,aformat=channel_layouts=stereo,atrim=0:8.85,adelay={d(RB0+3.95)}:all=1[an];"
  f"[l3]atrim=11.97:15.84,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,adelay={d(RC0+.15)}:all=1[cc];"
  f"[base][q][an][cc]amix=inputs=4:normalize=0:duration=first[out]")
-subprocess.run(['ffmpeg','-v','error','-y','-i','work/voice.wav','-i','voice/leo_b.mp3','-i','voice/leo_ans_a.mp3','-filter_complex',fc,'-map','[out]','-ar','48000','work/mix.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','work/voice.wav','-i','voice/mascot_b.mp3','-i','voice/mascot_ans_a.mp3','-filter_complex',fc,'-map','[out]','-ar','48000','work/mix.wav'],check=True)

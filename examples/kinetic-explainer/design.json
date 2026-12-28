@@ -33,5 +33,5 @@
  ],
  "depth": ["plate drifts slowly (2-3 % scale over the scene)", "props at three depths: far blurred, mid sharp, near large and blurred", "soft coloured shadow under every card, never black on the pastel worlds"],
  "motion": ["blur-in for words (16 px to 0, 0.3 s)", "labels swap in place with a quick wipe, text typed", "rows stagger 0.05-0.08 s", "cards scale from 0.9 with slight overshoot", "transitions inside a chapter: push / zoom through; between chapters: hard cut", "guide lines draw across before the handles pop"],
- "ours_not_theirs": ["our own plates (generated for this video, 2026-12-17)", "open-licence fonts", "our own icons drawn as SVG", "no product logos of other AI tools, no 'Clauding' pill, none of their words", "LEJIEND wordmark on the last frame"]
+ "ours_not_theirs": ["our own plates (generated for this video, 2026-12-17)", "open-licence fonts", "our own icons drawn as SVG", "no product logos of other AI tools, no 'Clauding' pill, none of their words", "BRAND wordmark on the last frame"]
 }

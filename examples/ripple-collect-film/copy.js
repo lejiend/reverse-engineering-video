@@ -1,0 +1,2 @@
+// All the words of the film. Swap them for your own subject; the scene places and times them.
+const COPY={line1:'Your question here?',pill1:'the problem in a few words',line2:'So many things.',tiles:['One','Two','Three','Four'],line3:'So we put them in one.',line4a:'Name.',line4b:'What it is, in one line.',pill2:'your offer',ask1:'Like to know more?',ask2a:'Visit',ask2b:'yourbrand.com',link:'yourbrand.com'};

@@ -1,4 +1,4 @@
-// Full-page capture of our own live class page, for the showcase panel.
+// Full-page capture of our own live page, for the showcase panel.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { chromium } from "playwright-core";
 const cache = path.join(os.homedir(), "Library/Caches/ms-playwright");

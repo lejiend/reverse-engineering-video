@@ -61,10 +61,10 @@ tr.am.on td:first-child,tr.am.on td:last-child{color:#cdbb8c}
 <div id="stage">
 <!-- 1 hook -->
 <div class="sc" data-a="0" data-b="5.6">
-  <div class="e card ncard" data-in="-0.2" data-fx="left" data-r="-4" style="left:86px;top:548px"><div class="mono">REPORT AWAK</div><div class="num">1,240</div></div>
-  <div class="e card ncard" data-in="2.65" data-fx="right" data-r="3" style="left:528px;top:650px"><div class="mono">NOMBOR BOSS</div><div class="num">310</div></div>
+  <div class="e card ncard" data-in="-0.2" data-fx="left" data-r="-4" style="left:86px;top:548px"><div class="mono">YOUR REPORT</div><div class="num">1,240</div></div>
+  <div class="e card ncard" data-in="2.65" data-fx="right" data-r="3" style="left:528px;top:650px"><div class="mono">BOSS'S NUMBER</div><div class="num">310</div></div>
   <div class="e badge" data-in="3.1" style="left:441px;top:690px">≠</div>
-  <div class="e tag" data-in="3.72" data-r="-2" style="left:206px;top:996px">1 benda nak check dulu</div>
+  <div class="e tag" data-in="3.72" data-r="-2" style="left:206px;top:996px">1 thing to check first</div>
 </div>
 <!-- 2 example: the shop -->
 <div class="sc" data-a="5.6" data-b="8.75">
@@ -76,8 +76,8 @@ tr.am.on td:first-child,tr.am.on td:last-child{color:#cdbb8c}
   <div class="sheet" style="left:128px;top:596px;width:760px;height:400px;transform:rotate(2.5deg)"></div>
   <div class="sheet" style="left:118px;top:586px;width:760px;height:400px;transform:rotate(.8deg)"></div>
   <div class="abs card" style="left:106px;top:566px;width:760px;height:400px;transform:rotate(-1.5deg);padding:46px 52px">
-    <div class="mono" style="font-size:26px;font-weight:700">BOSS TANYA:</div>
-    <div style="font:800 74px/1.18 Urbanist;margin-top:26px;letter-spacing:-1px">Berapa ramai <span class="hl" data-in="10.5">customer</span> kita bulan ni?</div>
+    <div class="mono" style="font-size:26px;font-weight:700">BOSS ASKS:</div>
+    <div style="font:800 74px/1.18 Urbanist;margin-top:26px;letter-spacing:-1px">How many <span class="hl" data-in="10.5">customers</span> this month?</div>
   </div>
 </div>
 <!-- 4 the query -->
@@ -88,7 +88,7 @@ tr.am.on td:first-child,tr.am.on td:last-child{color:#cdbb8c}
 <span class="ty" data-in="13.7" data-dur="0.9" data-t="FROM orders"></span>
 <span class="ty" data-in="14.6" data-dur="0.4" data-t="WHERE order_date >= '2026-12-01';" style="font-size:28px;color:#b9aa82"></span></div>
     <div style="display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:200px">
-      <div class="e mono" data-in="15.04" data-fx="fade" style="position:static;font-size:30px;font-weight:700">JAWAPAN<br><span style="font-weight:400;color:#666">count</span></div>
+      <div class="e mono" data-in="15.04" data-fx="fade" style="position:static;font-size:30px;font-weight:700">ANSWER<br><span style="font-weight:400;color:#666">count</span></div>
       <div class="e num" data-in="15.97" style="position:static;font-size:150px">1,240</div>
     </div>
   </div>
@@ -96,26 +96,26 @@ tr.am.on td:first-child,tr.am.on td:last-child{color:#cdbb8c}
 <!-- 5 the cost -->
 <div class="sc" data-a="17.7" data-b="21.95">
   <div class="abs" style="left:330px;top:520px;width:340px"><img src="__PLATES__/shop1_a.png" style="width:340px;display:block"><div style="height:5px;background:var(--ink);margin:-6px -230px 0"></div></div>
-  <div class="e pill" data-in="19.0" data-r="-6" style="left:52px;top:596px">kedai kecil je</div>
+  <div class="e pill" data-in="19.0" data-r="-6" style="left:52px;top:596px">just a small shop</div>
   <div class="e badge" data-in="18.25" data-r="10" style="left:706px;top:560px;width:96px;height:96px;font-size:66px">?</div>
   <div class="e badge" data-in="18.5" data-r="-8" style="left:800px;top:680px;width:76px;height:76px;font-size:50px">?</div>
-  <div class="e tag" data-in="20.84" data-r="-2" style="left:248px;top:992px;font-size:64px">1,240 orang?</div>
+  <div class="e tag" data-in="20.84" data-r="-2" style="left:248px;top:992px;font-size:64px">1,240 people?</div>
 </div>
 <!-- 6 why -->
 <div class="sc" data-a="21.95" data-b="27.2">
   <div class="abs card" style="left:100px;top:500px;width:800px;height:482px;overflow:hidden">
-    <table><tr><th>order_id</th><th>customer</th><th>tarikh</th></tr>
-    <tr class="am" data-in="23.18"><td>1001</td><td>Kak Aminah</td><td>01 Dis</td></tr>
-    <tr><td>1002</td><td>Encik Lim</td><td>01 Dis</td></tr>
-    <tr class="am" data-in="23.4"><td>1003</td><td>Kak Aminah</td><td>02 Dis</td></tr>
-    <tr class="am" data-in="23.62"><td>1004</td><td>Kak Aminah</td><td>03 Dis</td></tr>
-    <tr><td>1005</td><td>Ravi</td><td>03 Dis</td></tr>
-    <tr class="am" data-in="23.84"><td>1006</td><td>Kak Aminah</td><td>05 Dis</td></tr>
-    <tr class="am" data-in="24.06"><td>1007</td><td>Kak Aminah</td><td>06 Dis</td></tr>
-    <tr><td>1008</td><td>Siti</td><td>06 Dis</td></tr></table>
+    <table><tr><th>order_id</th><th>customer</th><th>date</th></tr>
+    <tr class="am" data-in="23.18"><td>1001</td><td>Anna</td><td>01 Dec</td></tr>
+    <tr><td>1002</td><td>Ben</td><td>01 Dec</td></tr>
+    <tr class="am" data-in="23.4"><td>1003</td><td>Anna</td><td>02 Dec</td></tr>
+    <tr class="am" data-in="23.62"><td>1004</td><td>Anna</td><td>03 Dec</td></tr>
+    <tr><td>1005</td><td>Ravi</td><td>03 Dec</td></tr>
+    <tr class="am" data-in="23.84"><td>1006</td><td>Anna</td><td>05 Dec</td></tr>
+    <tr class="am" data-in="24.06"><td>1007</td><td>Anna</td><td>06 Dec</td></tr>
+    <tr><td>1008</td><td>Sara</td><td>06 Dec</td></tr></table>
   </div>
   <div class="e badge" data-in="23.74" data-r="8" style="left:806px;top:440px;width:150px;height:150px;font-size:66px;padding-bottom:6px">×12</div>
-  <div class="e tag" data-in="25.62" data-r="-2" style="left:246px;top:1000px">dikira 12 kali</div>
+  <div class="e tag" data-in="25.62" data-r="-2" style="left:246px;top:1000px">counted 12 times</div>
 </div>
 <!-- 7 the change -->
 <div class="sc" data-a="27.2" data-b="31.15">
@@ -125,40 +125,40 @@ tr.am.on td:first-child,tr.am.on td:last-child{color:#cdbb8c}
 FROM orders
 <span style="font-size:28px;color:#b9aa82">WHERE order_date >= '2026-12-01';</span></div>
   </div>
-  <div class="e pill" data-in="27.7" data-r="-3" style="left:120px;top:984px">tukar 1 benda je</div>
+  <div class="e pill" data-in="27.7" data-r="-3" style="left:120px;top:984px">change just 1 thing</div>
 </div>
 <!-- 8 + 9 choose, then the answer -->
 <div class="sc" data-a="31.15" data-b="43.45">
   <div class="abs card ncard" id="cA" style="left:76px;top:540px;width:410px;height:320px;transform:rotate(-2deg)"><div class="mono">COUNT(*)</div><div class="e num" data-in="32.96" style="position:static">1,240</div></div>
   <div class="abs card ncard" style="left:516px;top:560px;width:410px;height:320px;transform:rotate(2deg)"><div class="mono" style="font-size:21px;letter-spacing:1px">COUNT(DISTINCT customer_id)</div><div class="e num" data-in="34.87" style="position:static;margin-top:47px">310</div></div>
-  <div class="e pill" data-in="39.06" data-r="-2" style="left:96px;top:880px">jumlah <b style="background:var(--ink);color:var(--lite);border-radius:8px;padding:0 10px">order</b></div>
-  <div class="e pill" data-in="40.71" data-r="2" style="left:540px;top:896px">jumlah <b style="background:var(--ink);color:var(--lite);border-radius:8px;padding:0 10px">customer</b></div>
-  <div class="e card" data-in="42.08" data-fx="up" data-r="-1.5" style="left:150px;top:1004px;padding:8px 30px 12px;font:800 42px Urbanist;border-radius:14px;box-shadow:7px 7px 0 var(--ink);white-space:nowrap"><span class="mono" style="font-size:22px;font-weight:700;margin-right:14px">BOSS TANYA:</span>berapa ramai <span class="hl" data-in="42.77">customer</span>?</div>
+  <div class="e pill" data-in="39.06" data-r="-2" style="left:96px;top:880px">total <b style="background:var(--ink);color:var(--lite);border-radius:8px;padding:0 10px">orders</b></div>
+  <div class="e pill" data-in="40.71" data-r="2" style="left:540px;top:896px">total <b style="background:var(--ink);color:var(--lite);border-radius:8px;padding:0 10px">customers</b></div>
+  <div class="e card" data-in="42.08" data-fx="up" data-r="-1.5" style="left:150px;top:1004px;padding:8px 30px 12px;font:800 42px Urbanist;border-radius:14px;box-shadow:7px 7px 0 var(--ink);white-space:nowrap"><span class="mono" style="font-size:22px;font-weight:700;margin-right:14px">BOSS ASKS:</span>how many <span class="hl" data-in="42.77">customers</span>?</div>
   <div class="e badge" data-in="42.77" style="left:414px;top:506px;width:92px;height:92px;font-size:60px;padding-bottom:8px">×</div>
   <div class="e badge" data-in="42.95" style="left:862px;top:524px;width:92px;height:92px;font-size:54px;padding-bottom:2px">✓</div>
 </div>
 <!-- 10 payoff (same layout as the hook) -->
 <div class="sc" data-a="43.45" data-b="47.4">
-  <div class="abs card ncard" style="left:86px;top:548px;transform:rotate(-4deg)"><div class="mono">REPORT AWAK</div><div class="num" id="swap">1,240</div></div>
-  <div class="abs card ncard" style="left:528px;top:650px;transform:rotate(3deg)"><div class="mono">NOMBOR BOSS</div><div class="num">310</div></div>
+  <div class="abs card ncard" style="left:86px;top:548px;transform:rotate(-4deg)"><div class="mono">YOUR REPORT</div><div class="num" id="swap">1,240</div></div>
+  <div class="abs card ncard" style="left:528px;top:650px;transform:rotate(3deg)"><div class="mono">BOSS'S NUMBER</div><div class="num">310</div></div>
   <div class="e badge" data-in="45.9" style="left:441px;top:690px">=</div>
-  <div class="e tag" data-in="46.2" data-r="-2" style="left:300px;top:996px">sama dengan boss ✓</div>
+  <div class="e tag" data-in="46.2" data-r="-2" style="left:300px;top:996px">same as the boss ✓</div>
 </div>
 <!-- 11 save -->
 <div class="sc" data-a="47.4" data-b="99">
   <div class="sheet" style="left:112px;top:522px;width:780px;height:466px;transform:rotate(1.6deg)"></div>
   <div class="abs card" style="left:100px;top:510px;width:780px;height:466px;padding:40px 46px;transform:rotate(-1deg)">
     <div class="e" data-in="49.3" data-fx="up" style="position:static;display:flex;align-items:center;gap:26px;font:800 68px Urbanist">
-      <svg width="70" height="88" viewBox="0 0 70 88"><path id="bm" d="M8 6h54v76L35 60 8 82z" fill="#fff" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></svg>Save video ni</div>
-    <div class="e mono" data-in="50.33" data-fx="fade" style="position:static;font-size:25px;font-weight:700;margin-top:34px">CUBA PADA TABLE AWAK:</div>
+      <svg width="70" height="88" viewBox="0 0 70 88"><path id="bm" d="M8 6h54v76L35 60 8 82z" fill="#fff" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></svg>Save this video</div>
+    <div class="e mono" data-in="50.33" data-fx="fade" style="position:static;font-size:25px;font-weight:700;margin-top:34px">TRY IT ON YOUR TABLE:</div>
     <div class="e ed" data-in="50.33" data-fx="fade" style="position:static;margin-top:16px;font-size:29px;height:150px;padding:22px 26px"><span class="ty k" data-in="50.6" data-dur="1.0" data-t="SELECT COUNT(DISTINCT customer_id)"></span>
 <span class="ty" data-in="51.6" data-dur="0.4" data-t="FROM orders;"></span></div>
   </div>
-  <div class="e tag" data-in="52.4" style="left:100px;top:1004px;width:800px;text-align:center;font-size:46px;border-radius:44px;padding:14px 0 18px">Kelas SQL free: link kat caption</div>
+  <div class="e tag" data-in="52.4" style="left:100px;top:1004px;width:800px;text-align:center;font-size:46px;border-radius:44px;padding:14px 0 18px">Full guide: link in the caption</div>
 </div>
 </div>
 
-<div id="head"><b><img src="__LOGO__">LEJIEND</b><span>CONTOH: KEDAI KOPI</span></div>
+<div id="head"><b><img src="__LOGO__">BRAND</b><span>EXAMPLE: COFFEE SHOP</span></div>
 <div id="label"><span></span></div>
 <svg id="mas" viewBox="0 0 120 120"><g id="masg">
   <line x1="60" y1="26" x2="60" y2="8" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="7" fill="#d9574a" stroke="#141414" stroke-width="4"/>
@@ -175,14 +175,14 @@ FROM orders
 const END=56, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cl=x=>Math.max(0,Math.min(1,x)), eo=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, back=p=>1+2.4*Math.pow(p-1,3)+1.4*Math.pow(p-1,2);
 const W=/*__WORDS__*/[];
-const LAB=[[0,"Report awak…"],[2.4,"Lain dari boss?"],[5.6,"Katakan…"],[7.35,"Kedai kopi, Penang"],[8.75,"Soalan boss"],[11.65,"Query awak"],[15.97,"Jawapan: 1,240"],[17.7,"Boss pelik"],[21.95,"1 orang, 12 baris"],[27.2,"Tukar satu benda"],[31.15,"Dua nombor"],[36.2,"Yang mana?"],[37.95,"Order vs customer"],[43.45,"Sama dengan boss"],[47.4,"Save, cuba sendiri"],[52.4,"Kelas SQL free"]];
-const CH=[[0,"SOALAN"],[11.65,"QUERY"],[21.95,"SEBAB"],[27.2,"BAIKI"],[31.15,"PILIH"],[43.45,"SIAP"],[47.4,"SIMPAN"]];
+const LAB=[[0,"Your report…"],[2.4,"Not the same?"],[5.6,"Say…"],[7.35,"A coffee shop"],[8.75,"The question"],[11.65,"Your query"],[15.97,"Answer: 1,240"],[17.7,"Boss is puzzled"],[21.95,"1 person, 12 rows"],[27.2,"Change one thing"],[31.15,"Two numbers"],[36.2,"Which one?"],[37.95,"Order vs customer"],[43.45,"Same as the boss"],[47.4,"Save, try it"],[52.4,"Full guide"]];
+const CH=[[0,"QUESTION"],[11.65,"QUERY"],[21.95,"REASON"],[27.2,"FIX"],[31.15,"CHOOSE"],[43.45,"DONE"],[47.4,"SAVE"]];
 const MAS=[[0,700,570],[2.65,470,585],[5.6,760,600],[7.5,250,545],[8.75,850,560],[11.65,860,470],[17.7,760,600],[20.8,800,960],[21.95,130,448],[27.2,850,530],[28.97,850,1010],[31.15,500,525],[34.87,720,522],[39.06,280,502],[40.71,720,522],[43.45,500,535],[47.4,850,480]];
 const CUR=[[14.3,620,1150],[14.95,826,548],[15.6,826,548],[36.1,500,1000],[36.6,300,800],[37.2,720,820],[37.9,500,900],[49.4,400,760],[49.85,186,596],[50.4,186,596]];
 const CURON=[[14.3,15.7],[36.1,38.0],[49.4,50.5]];
 // caption groups: up to 3 words, break after punctuation
 const G=[];{let g=[];W.forEach((w,i)=>{g.push(i);if(g.length==3||/[.,?:!]$/.test(w[1])){G.push(g);g=[]}});if(g.length)G.push(g)}
-const tapeTxt=Array(40).fill("PENANG ✦ GEORGE TOWN ✦").join("   ");$$('.tape span').forEach(s=>s.textContent=tapeTxt);
+const tapeTxt=Array(40).fill("YOUR CITY ✦ YOUR SHOP ✦").join("   ");$$('.tape span').forEach(s=>s.textContent=tapeTxt);
 CH.forEach((c,i)=>{const f=document.createElement('div');f.className='flag';f.dataset.t=c[0];f.style.left=(c[0]/END*100)+'%';$('#line').appendChild(f)});
 const scs=$$('.sc'), es=$$('.e'), tys=$$('.ty'), hls=$$('.hl,tr.am');
 let gi=-1;

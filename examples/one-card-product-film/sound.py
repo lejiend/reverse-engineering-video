@@ -82,7 +82,7 @@ ev(2.18,impact(1.4,120,36),-10,'dark world opens');ev(2.1,sweep(.6,True,300,6000
 ev(3.78,sweep(.6,True,250,8000,.75),-18,'particles burst');ev(4.3,impact(.9,115,42),-13,'the card')
 SV=json.load(open('service.json'));LA=len(SV['answer']);LW=len(SV['address'])
 for i in range(LA):ev(5.55+i*min(.055,1/LA),tick(1500+(i*37)%5*90),-30,'key',-.2+.5*i/LA)
-ev(6.86,click(),-17,'send pressed',.3);ev(6.95,sweep(.35,True,400,5000,.6),-22,'gold floods the card');ev(7.2,bell(74,.9),-25,'button')
+ev(6.86,click(),-17,'send pressed',.3);ev(6.95,sweep(.35,True,400,5000,.6),-22,'accent floods the card');ev(7.2,bell(74,.9),-25,'button')
 ev(7.2,sweep(.45,True,500,4500,.6),-25,'the note comes in',.5);ev(8.16,impact(.45,180,80),-17,'the note is dropped');ev(8.15,paper(),-20,'paper')
 ev(8.3,sweep(.4,False,300,5000,.4),-23,'card shrinks to the pill');ev(8.72,bell(78,.8),-26,'pill')
 ev(8.5,sweep(2.1,True,200,7500,.96),-19,'rising swell under the wait');ev(10.5,click(),-26,'flip');ev(10.62,sweep(.3,True,500,8000,.8),-19,'pill flips into the player')

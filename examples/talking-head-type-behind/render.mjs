@@ -10,7 +10,7 @@ const FONTS = [face("Archivo", "archivo", 300, "italic"), face("Archivo", "archi
   face("Inter Tight", "inter-tight", 300), face("Inter Tight", "inter-tight", 800)].join("\n");
 const clips = fs.readFileSync(path.join(HERE, "work/clips.json"), "utf8").trim(), nf = fs.readdirSync(path.join(HERE, "footage/p")).filter(x => x.endsWith(".webp")).length;
 const html = fs.readFileSync(path.join(HERE, "scene.html"), "utf8").replace("/*__FONTS__*/", FONTS).replace(/\/\*__CLIPS__\*\/\[\[.*?\]\];/s, clips + ";").replace(/\/\*__NF__\*\/\d+/, String(nf))
-  .replaceAll("__FOOT__", "file://" + path.join(HERE, "footage")).replaceAll("__PLATES__", "file://" + path.join(HERE, "plates")).replaceAll("__LOGO__", "file://" + path.join(ROOT, "assets/brand/lejiend-main-profile-transparent-for-dark-1200.png"));
+  .replaceAll("__FOOT__", "file://" + path.join(HERE, "footage")).replaceAll("__PLATES__", "file://" + path.join(HERE, "plates")).replaceAll("__LOGO__", "file://" + path.join(ROOT, "assets/brand/your-logo-for-dark.png"));
 const tmp = path.join(HERE, "work/_scene.html"); fs.writeFileSync(tmp, html);
 const b = await chromium.launch({ executablePath: path.join(cache, dd, "chrome-headless-shell-mac-arm64/chrome-headless-shell") });
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });

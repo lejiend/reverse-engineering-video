@@ -1,7 +1,7 @@
 {
  "name": "Accusation hook, problem, named fix, before/after, comment ask",
  "from": "kinetic-explainer",
- "fits": "A 35-45 s faceless explainer with a fast voiceover that sells one free resource (a guide, a class, a template) by first showing what the viewer does wrong. Needs a recorded or approved voice.",
+ "fits": "A 35-45 s faceless explainer with a fast voiceover that sells one free resource (a guide, a tool, a template) by first showing what the viewer does wrong. Needs a recorded or approved voice.",
  "build_with": "video-generation-promo",
  "length_s": [35, 45],
  "beats": [
