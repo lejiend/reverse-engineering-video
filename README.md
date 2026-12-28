@@ -53,9 +53,9 @@ Links that need a sign-in fail on purpose. Save the video yourself and give the 
 | Folder | Contents |
 |---|---|
 | `SKILL.md` | The steps Claude follows |
-| `LESSONS.md` | Lessons from the first 12 videos studied |
+| `LESSONS.md` | Lessons from the first 14 videos studied |
 | `tools/` | Download, measure, notes, report and check |
-| `recipes/` | 12 reusable video structures |
+| `recipes/` | 14 reusable video structures |
 | `examples/` | Scene code from finished rebuilds, with placeholder words, colours and logo |
 | `references/` | Motion design and editing terms in plain words, the breakdown shape and a script template |
 | `scripts/`, `templates/` | A lighter version that needs only ffmpeg and Python |

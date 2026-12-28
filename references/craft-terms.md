@@ -120,3 +120,6 @@ analyze as a senior motion designer / video editor, and teach us the language).
 | Rim light | light on the edge of a shape | glowing-dot-film |
 | Drop-out | the music stops just before a big moment | glowing-dot-film |
 | Displacement ring (shockwave transition) | A growing ring that bends the picture it passes over, like a ripple in water, and hides the change to the next scene. | ripple-collect-film |
+| Particle burst (pixel wave) | Many small squares light up in a ring that grows out of one point. | chain-of-shapes-interface-film |
+| Low-pass drop | The high part of the music is taken away for a moment, as if a door closes. | chain-of-shapes-interface-film |
+| Exposure flash | The picture jumps bright and settles back. | two-angle-podcast-clip |

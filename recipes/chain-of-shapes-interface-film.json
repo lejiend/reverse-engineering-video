@@ -1,0 +1,49 @@
+{
+ "name": "Chain of shapes: chart, score, turn, controls, name",
+ "from": "chain-of-shapes-interface-film",
+ "fits": "A 12 to 15 s film without a voice that shows what a tool, a class or a service does as one unbroken chain: effort, result, turning point, what you get, action, name. 16:9.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "none yet: scene driven by beats.json (all positions as a function of time); the rebuild becomes the example",
+ "length_s": [12, 15],
+ "beats": [
+  {"role": "hook: the chart builds", "share": 0.08, "does": "Show the effort as a picture that builds itself", "picture": "Tilted dark panel, bars rising one after another, camera pulling away"},
+  {"role": "one part is chosen", "share": 0.095, "does": "Point at the one thing that matters", "picture": "Camera pushes in and the panel turns flat; one bar fills with glowing colour, then flashes white"},
+  {"role": "it becomes one score", "share": 0.083, "does": "Turn the picture into a number with a name", "picture": "The bar shrinks to a dot; the dot opens into a pill with icon, counter, light line and label"},
+  {"role": "one becomes three", "share": 0.086, "does": "Show that the number has company", "picture": "Pill slides aside, two more open the same way"},
+  {"role": "three make one", "share": 0.089, "does": "Add them up", "picture": "Lines join the three; a large number counts up above"},
+  {"role": "the target arrives", "share": 0.083, "does": "Bring in the thing that will change", "picture": "Tile drops into an empty grey room, a small light circles it, waits above, falls"},
+  {"role": "the turn", "share": 0.083, "does": "Change its state in one hit", "picture": "Burst of small squares clears the room; a lock changes state; coloured light spreads"},
+  {"role": "the controls", "share": 0.08, "does": "Show where the thing lives and what else is there", "picture": "Tile shrinks into the first item of a list; headings and a card follow"},
+  {"role": "the action", "share": 0.07, "does": "Offer one button", "picture": "Camera dives at a badge; card stretches into a wide glass button; press"},
+  {"role": "the name", "share": 0.111, "does": "Say who made it possible", "picture": "Button folds and opens as the name; light flares and falls"},
+  {"role": "credit", "share": 0.14, "does": "Sign and rest", "picture": "Small letters rise in a wave, glow, fade to black"}
+ ],
+ "pacing": {
+  "fps": 30,
+  "beat_s": 0.451,
+  "beats_per_minute": 133,
+  "scene_change_frames": 1,
+  "hidden_cuts": 2,
+  "longest_hold_s": 1.2,
+  "new_item_every_s": 0.2,
+  "note": "Words in the middle are on screen for 0.5 to 1 s. Let the pictures carry the story and keep only a few words that must be read; if every word must be read, lengthen the holds, not the moves."
+ },
+ "captions": "No subtitles. Words are parts of the interface, typed on letter by letter; one name, one small line at the end",
+ "sound": "Bed at 133 beats a minute with its beats on the scene changes, quiet for the first second; small dry effects between the beats; high sounds removed for half a second after the turn; deepest hit just before the name; silent end",
+ "moves": [
+  "Every hand-off is one shape that turns into the next",
+  "Tilted panel that turns to face the viewer",
+  "New things arrive white-hot and cool down",
+  "A bright line draws rings, brackets and outlines",
+  "A small light rises, waits, falls and causes the turn",
+  "Ring of small squares wipes the room",
+  "One light from above that follows the story"
+ ],
+ "do_not_copy": [
+  "The product, its name, its interface wording and its numbers",
+  "The studio's name and credit line",
+  "The app tile, which imitates a known app, and its pink and teal colours",
+  "The icons (moon, hourglass, tree, calendar, shield): make your own set",
+  "The music and every sound recording"
+ ]
+}

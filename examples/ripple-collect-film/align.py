@@ -4,6 +4,8 @@
 import cv2
 import numpy as np
 from clean import D, clean
+OUT = D.parent / "assets/cut"
+OUT.mkdir(parents=True, exist_ok=True)
 
 A, O = clean("bag-closed", 20, hole=True), clean("bag-open", 20, hole=True)
 g = [cv2.cvtColor(x[..., :3], cv2.COLOR_BGR2GRAY) for x in (A, O)]
@@ -25,6 +27,29 @@ y0 = int(h * .53)                                                       # seam: 
 print("difference below the seam", round(float(np.abs(Ap[y0 + 60:] - Op[y0 + 60:]).mean()), 2), "of 255")
 f = np.clip((np.arange(h) - y0) / 50., 0, 1)[:, None, None]
 P = Ap * f + Op * (1 - f)
+# one zip pull. The pull is lifted off both pictures; the bag under it is the bag's own other side, mirrored.
+def mirror(img, y1, y2, x1, name):
+    a = img[..., 3]
+    row = [np.nonzero(a[y] > 128)[0][[0, -1]] for y in range(int(h * .24), int(h * .32))]
+    ax = np.median([r.mean() for r in row])                              # the bag's middle, above the pull
+    best = min(((np.abs(img[y1 - 90:y1 - 10, x1:w - 12].astype(np.float32) - cv2.warpAffine(img, np.float32([[-1, 0, 2 * ax + dx], [0, 1, dy]]), (w, h))[y1 - 90:y1 - 10, x1:w - 12]).mean(), dx, dy) for dx in range(-14, 15, 2) for dy in range(-10, 11, 2)))
+    mir = cv2.warpAffine(img, np.float32([[-1, 0, 2 * ax + best[1]], [0, 1, best[2]]]), (w, h))
+    k = np.zeros((h, w), np.float32); k[y1:y2, x1:] = 1; k = cv2.GaussianBlur(k, (0, 0), 7)
+    if name == 'closed':                                                # wide, slow join on the smooth cloth, so no line shows
+        r2 = np.zeros((h, w), np.float32); r2[y1:y2] = 1; k = cv2.GaussianBlur(r2, (0, 0), 7) * np.clip((np.arange(w) - (x1 - 85)) / 95., 0, 1)[None, :]
+    k = k[..., None]
+    print(name, "mirror axis %.0f, best fit %.1f of 255 at shift %s" % (ax, best[0], best[1:]))
+    return img * (1 - k) + mir * k
+hsv = cv2.cvtColor(A[..., :3], cv2.COLOR_BGR2HSV)
+teal = ((hsv[..., 0] > 78) & (hsv[..., 0] < 94) & (hsv[..., 1] > 120) & (hsv[..., 2] > 120)).astype(np.uint8); teal[:int(h * .3)] = 0; teal[int(h * .55):] = 0; teal[:, :int(w * .7)] = 0
+kk, ll, ss, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(teal, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), connectivity=8)
+j = 1 + int(np.argmax(ss[1:, cv2.CC_STAT_AREA])); tx, ty, tw, th = ss[j, :4]; print("closed pull", tx, ty, tw, th)
+tealo = lambda x: cv2.inRange(cv2.cvtColor(x[..., :3].clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV), (78, 120, 120), (94, 255, 255))
+to = tealo(P); to[:int(h * .3)] = 0; to[int(h * .55):] = 0; to[:, :int(w * .7)] = 0
+kk, lo, so, _ = cv2.connectedComponentsWithStats(to, connectivity=8); jo = 1 + int(np.argmax(so[1:, cv2.CC_STAT_AREA])); ox, oy = so[jo, :2]; print("open pull", so[jo])
+Aold = Ap.copy()
+Ap = mirror(Ap, ty - 62, ty + th + 26, int(w * .74), "closed"); P = mirror(P, oy - 50, oy + so[jo, 3] + 12, int(w * .74), "open")
+PULL = (Aold, tx, ty, tw, th, ox - tx, oy + so[jo, 3] - ty - th)
 dark = ((P[..., :3].max(2) < 100) & (P[..., 3] > 250)).astype(np.uint8)
 dark[y0:] = 0
 k, lab, st, _ = cv2.connectedComponentsWithStats(dark, connectivity=4)
@@ -58,5 +83,25 @@ for name, img in (("bag-closed", Ap), ("bag-open-back", P), ("bag-open-front", P
     a = img[..., 3:]
     out = np.dstack([np.where(a > 0, img[..., :3] / np.maximum(a / 255., 1e-3), 0).clip(0, 255), a]).round().astype(np.uint8)
     c = cv2.copyMakeBorder(out, 0, 0, 200, 200, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))[b[1]:b[3], b[0] + 200:b[2] + 200]
-    cv2.imwrite(str(D / "cut" / f"{name}.png"), c)
+    cv2.imwrite(str(OUT / f"{name}.png"), c)
 print("shared size", c.shape[1], c.shape[0], "travel of the rim", int(smooth[mid] - np.nonzero(mouth[:, mid])[0].min()))
+np.save(OUT.parent / "pull.npy", np.array([tx, ty, tw, th, PULL[5], PULL[6], b[0], b[1]]))
+cv2.imwrite(str(OUT.parent / "pull-area.png"), cv2.copyMakeBorder(Aold.clip(0,255).astype(np.uint8), 0, 0, 200, 200, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))[ty - 90:ty + th + 40, tx - 70 + 200:tx + tw + 70 + 200])
+# the pull itself: slider and tag, with the sticker's white edge as a second picture that goes behind the bag
+q = Aold[ty - 90:ty + th + 40, tx - 70:tx + tw + 70]
+m = teal[ty - 90:ty + th + 40, tx - 70:tx + tw + 70].copy()
+con, _ = cv2.findContours(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+m[:] = 0; cv2.drawContours(m, [max(con, key=cv2.contourArea)], -1, 1, -1)
+m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+g3 = q[..., :3].clip(0, 255).astype(np.uint8); gc = np.full(m.shape, cv2.GC_BGD, np.uint8)
+poly = np.array([(58, 66), (72, 54), (92, 55), (106, 74), (118, 94), (118, 122), (96, 130), (74, 128), (62, 108)], np.int32)
+cv2.fillPoly(gc, [poly], cv2.GC_PR_FGD); core = np.array([(70, 70), (84, 64), (98, 80), (108, 100), (104, 112), (78, 112)], np.int32); cv2.fillPoly(gc, [core], cv2.GC_FGD)
+cv2.grabCut(g3, gc, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
+m = np.maximum(m, ((gc == 1) | (gc == 3)).astype(np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8)[..., None] * 255
+cv2.imwrite(str(OUT / "zip-pull.png"), np.dstack([q[..., :3].clip(0, 255), a]).round().astype(np.uint8))
+e = cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))).astype(np.float32), (0, 0), .9)[..., None] * 255
+cv2.imwrite(str(OUT / "zip-pull-edge.png"), np.dstack([e * 0 + 255, e * 0 + 255, e * 0 + 255, e]).round().astype(np.uint8))
+print("PULL x,y,w,h on the shared canvas:", tx - 70 - b[0], ty - 90 - b[1], q.shape[1], q.shape[0], "travels", PULL[5:])
+bg = np.full((q.shape[0], q.shape[1], 3), (60, 60, 200), np.float32); t = np.hstack([bg * (1 - a / 255) + q[..., :3] * (a / 255), bg * (1 - e / 255) + e])
+cv2.imwrite(str(OUT.parent / "pull-check.png"), cv2.resize(t, None, fx=3, fy=3))

@@ -1,0 +1,65 @@
+{
+ "name": "Two-angle podcast clip with words behind the speaker",
+ "from": "two-angle-podcast-clip",
+ "fits": "A 25-35 s single-speaker opinion or lesson, real or AI-made footage, with one plain coloured wall.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "talking-head-type-behind",
+ "length_s": [
+  25,
+  35
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.18,
+   "does": "State the price of something the viewer wants",
+   "picture": "Main camera, medium, words behind the head"
+  },
+  {
+   "role": "warning",
+   "share": 0.11,
+   "does": "Say what happens to people who refuse",
+   "picture": "Second camera, tighter, slow push-in, single light words"
+  },
+  {
+   "role": "story start",
+   "share": 0.08,
+   "does": "Begin the example",
+   "picture": "Main camera punched in, exposure flash on the cut"
+  },
+  {
+   "role": "proof",
+   "share": 0.53,
+   "does": "Give the rule and show it getting harder",
+   "picture": "Main camera held; hands and stacked words carry the movement"
+  },
+  {
+   "role": "payoff",
+   "share": 0.1,
+   "does": "Land the line and stop",
+   "picture": "Eased punch-in, largest word"
+  }
+ ],
+ "pacing": {
+  "hard_cuts": 2,
+  "zooms": 2,
+  "zoom_s": 0.25,
+  "first_sound_by_s": 0.4,
+  "words_per_minute": "source 255; ours slower"
+ },
+ "captions": "Two levels: stacked bold for strong phrases, one small light word otherwise",
+ "sound": "Voice forward, a bed that follows the mood, a light swish as stacked words arrive",
+ "moves": [
+  "Second angle used once",
+  "Eased punch-in on the last line",
+  "Flash on the return cut",
+  "Words behind the head",
+  "Two caption levels",
+  "One wall colour family"
+ ],
+ "do_not_copy": [
+  "The sentences and the personal story",
+  "The speaker's face, voice, clothes",
+  "Footage, music and any brand mark on the microphone"
+ ]
+}

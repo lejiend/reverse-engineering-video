@@ -1,6 +1,6 @@
 # Lessons so far (read this before every new video)
 
-What the author learned from the first 12 videos. Lessons from your own videos go to `MY_LESSONS.md`,
+What the author learned from the first 14 videos. Lessons from your own videos go to `MY_LESSONS.md`,
 which `tools/report.py` rebuilds by itself.
 
 ## How to analyze better (method)
@@ -119,6 +119,21 @@ which `tools/report.py` rebuilds by itself.
 - A longer label needs time as well as space: two words more in a pill meant starting it a quarter of a second earlier, so it stays sharp for about 1.85 s before the next transition bends it. _(ripple-collect-film)_
 - Write the sound plan as a table before pricing: cue, length used, length to ask for, level against the music and one specific prompt per item. Four landings asked for in one recording give natural variation for the price of one item. _(ripple-collect-film)_
 - Before updating a skill from a staged copy, compare it with the live files again: two of them had been edited in the meantime, and copying the old folder over them would have erased a new section. _(ripple-collect-film)_
+- Compare a colour effect by numbers: share of each colour, amount of fine texture, patch size and hard edges, on the same frame of both films. Our second version had 7% violet where the reference had 30%, which the eye only called 'harsh'. _(ripple-collect-film)_
+- Soft hair or fur in a shader: average fine noise along short curved lines, then colour big soft patches with it. Straight rays from the middle always look like hard streaks. _(ripple-collect-film)_
+- Let an effect leave by brightness: the bright parts of the new picture come through first. A plain fade shows two pictures on top of each other. _(ripple-collect-film)_
+- One moving part, one picture. Two pictures of the same bag each had their own zip pull, so both showed during the change. Lift the part off both, repair the place under it from the object's other side, and move one copy. _(ripple-collect-film)_
+- Fix weak text contrast on a photo with a wide soft dark glow behind the line that comes in together with the words; earlier than the words it looks like a smudge. _(ripple-collect-film)_
+- A generated music track does not follow exact seconds: the deep part came at 8 s instead of 4 s. Measure the file and cut it on its own beat grid; that needed no second paid take. _(ripple-collect-film)_
+- Ask for fewer hits per recording than you think you need: four landings came back as two, each with a bounce, and the bounces were cut out as the missing two. _(ripple-collect-film)_
+- Self-check of version 3: 2 cuts and 3 shots like the reference, 5 soft changes against 2, -15.0 LUFS, true peak -2.1 dBFS. _(ripple-collect-film)_
+- The tool reported 0 cuts and 1 shot. There are two real one-frame scene changes (frames 62 and 155); both hide on a carried shape or inside a fast move. In a film made of hand-offs, look for frames where the background colour jumps. _(chain-of-shapes-interface-film)_
+- The file says 12.12 s, but the picture has exactly 360 frames (12.0 s); the rest is padding that the sound format adds. Count frames with ffprobe before planning a frame-exact study. _(chain-of-shapes-interface-film)_
+- Splitting the film by frame ranges between several readers worked because each border had 8 shared frames and all wrote the same shape of data; decide the data shape first. _(chain-of-shapes-interface-film)_
+- Ask for sound times as frames on the beat grid: it showed that the edit was cut to the music, which the loudness curve alone does not show. _(chain-of-shapes-interface-film)_
+- The tool counted 3 shots and missed both eased zooms (11.3 and 27.8 s). For a talking head, make a frame-by-frame strip wherever the head size changes between one-per-second frames. _(two-angle-podcast-clip)_
+- The wall colour read at 9.1 s was a flash, not the grade: sample a colour at several moments and drop the outlier. _(two-angle-podcast-clip)_
+- macOS has no timeout command: a call that starts with it fails at once and nothing runs. _(two-angle-podcast-clip)_
 
 ## What works in videos
 
@@ -231,6 +246,26 @@ which `tools/report.py` rebuilds by itself.
 - The offer, the ask and the post caption all use so few words that one replay covers what was missed.
 - The effect can stay fast while the reading time grows: the rings kept the reference's length, and every line of words got about 2 s.
 - Hero objects and props come from the image route by default; code moves them. With objects drawn in code the first version looked hand-coded and had to be made again.
+- Give the one big colour moment the reference's own mix of colours, measured, not guessed: the share of pink, violet, blue, cyan and white decides whether it feels soft or harsh.
+- The container has to look big enough to hold everything: once it filled more than half the width, the promise 'all in one' was easier to see.
+
+### A graph becomes a score, a score becomes controls: a 12 s interface film
+
+- Plan a film as a chain of shapes: write what each thing turns into before writing what it looks like.
+- Hide a scene change on the frame where only one bright shape is visible; nobody sees a cut there.
+- Put the scene changes on the beat and the small effects between beats: here the four big changes sit within a frame of a beat.
+- Take the high sounds out of the music for half a second after the turning point; the quiet makes the moment heavy without a louder hit.
+- Give the room one light and let it answer the story: off for the threat, back for the controls, brightest for the name.
+- Move the camera all the time, but slow it down to almost nothing whenever something must be read.
+- Repeat one entrance for the same kind of thing (dot, pill, icon, number, line, label): the second and third time need no explaining.
+
+### Podcast clip on a burnt-orange wall, two cameras, big words behind the speaker
+
+- Two angles are enough for 31 s when the second one is used once and the main one is re-framed by eased zooms.
+- A plain wall with one strong colour makes ordinary footage look designed; the wall needs a lit side and a darker side.
+- Save big stacked type for the strong phrases and use one small word at a time between them, so the eye gets a rest.
+- An off-camera look turns a statement into something overheard; keep it through the whole clip.
+- Start and end on the strongest sentence, with no greeting and no goodbye.
 
 ## Recipes we have
 
@@ -246,3 +281,5 @@ which `tools/report.py` rebuilds by itself.
 - `recipes/glowing-dot-film.json`: **One light that never leaves**. A 25 to 45 s brand or product film with a voice, few words and one small object that can stand for the viewer or the brand Build with `reverse-engineering-video`.
 - `recipes/violet-cutout-worlds.json`: **Relit talking head with cut-out worlds**. A 15-35 s talking clip shot in an ordinary room that names things that can be pictured. Build with `reverse-engineering-video`.
 - `recipes/ripple-collect-film.json`: **Peek, ripple, collect, ask**. An 8 to 18 s film with no voice that offers one collection of things (a library, a pack, a set of services) and asks for one action. Square or 9:16. Build with `reverse-engineering-video`.
+- `recipes/chain-of-shapes-interface-film.json`: **Chain of shapes: chart, score, turn, controls, name**. A 12 to 15 s film without a voice that shows what a tool, a class or a service does as one unbroken chain: effort, result, turning point, what you get, action, name. 16:9. Build with `reverse-engineering-video`.
+- `recipes/two-angle-podcast-clip.json`: **Two-angle podcast clip with words behind the speaker**. A 25-35 s single-speaker opinion or lesson, real or AI-made footage, with one plain coloured wall. Build with `reverse-engineering-video`.

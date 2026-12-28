@@ -14,7 +14,7 @@ const wob=(t,a,f=2.6,k=6)=>t<=a?0:Math.exp(-(t-a)*k)*Math.sin((t-a)*f*2*Math.PI)
 const hx=h=>h[0]==='#'?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):h.match(/\d+/g).map(Number),col=(a,b,p)=>{const x=hx(a),y=hx(b);return`rgb(${x.map((v,i)=>Math.round(mix(v,y[i],p))).join(',')})`};
 const mk=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;return[o,o.getContext('2d')]};
 const[Bc,B]=mk(),[Gc,G]=mk(),[Fc,F]=mk(),out=document.getElementById('c').getContext('2d');
-const IMGS=['sky','bag-closed','bag-open-back','bag-open-front','bag-below','bag-rim','bag-zone','pencil','book','tile-1','tile-2','tile-3','tile-4','sparkle','front-wave'],IM={};
+const IMGS=['sky','bag-closed','bag-open-back','bag-open-front','bag-below','bag-rim','bag-zone','zip-pull','zip-pull-edge','pencil','book','tile-1','tile-2','tile-3','tile-4','sparkle','front-wave'],IM={};
 const sky=IM.sky=new Image();
 // ---------- type
 const font=(c,w,s)=>{c.font=`${w} ${s}px "Inter Tight"`;c.letterSpacing=(-s*(w>550?.028:.012)).toFixed(2)+'px'};
@@ -39,8 +39,11 @@ function pic(c,n,x,y,w,r=0,sh=0){const m=IM[n],h=w*m.height/m.width;c.save();c.t
 // the bag: three pictures cut on one shared canvas (align.py), so closed and open sit in exactly the same place. (0,0) = bottom centre. o = how far it is open
 const BW=640;const bagPic=(c,n)=>{const m=IM[n],h=BW*m.height/m.width;c.drawImage(m,-BW/2,-h+10,BW,h)};
 const[Mc,M]=mk(),RIM=372;
-function bagBack(c,o){if(o>0)bagPic(c,'bag-open-back')}
-function bagFront(c,o){if(o>0)bagPic(c,'bag-open-front');if(o<1){
+// the zip pull is its own picture, drawn once, so there is one pull in every frame; its white sticker edge goes behind the bag
+function pull(c,n,o){const k=BW/IM['bag-closed'].width,m=IM[n];c.drawImage(m,-BW/2+(886+3*o)*k,-IM['bag-closed'].height*k+10+(373+59*o)*k,m.width*k,m.height*k)}
+function bagBack(c,o){pull(c,'zip-pull-edge',o);if(o>0)bagPic(c,'bag-open-back')}
+function bagFront(c,o){bagCloth(c,o);pull(c,'zip-pull',o)}
+function bagCloth(c,o){if(o>0)bagPic(c,'bag-open-front');if(o<1){
   if(o<=0){bagPic(c,'bag-closed');return}
   // opening: the front rim with its zip teeth travels down from the top of the mouth; above it the inside shows, below it the closed cloth
   const m=IM['bag-closed'],h=BW*m.height/m.width,x=540-BW/2,y=1000-h,d=(1-o)*RIM*BW/m.width,put=(n,dy,op)=>{M.globalCompositeOperation=op;M.drawImage(IM[n],x,y+dy,BW,h)};
@@ -59,27 +62,29 @@ function tile(c,i,t){const o=TL[i],a=TM.tiles+i*.13,f=TM.falls[i];if(t<a)return;
   const s2=38,w=wide(c,600,s2,COPY.tiles[i])+34;c.save();c.translate(o.lx,o.ly);c.rotate(-o.r*.55);c.shadowColor='rgba(8,28,48,.3)';c.shadowBlur=12;c.shadowOffsetY=5;c.fillStyle='#fff';c.beginPath();c.roundRect(-w/2,-29,w,58,13);c.fill();c.shadowColor='transparent';c.fillStyle='#0c2440';font(c,600,s2);c.textAlign='center';c.fillText(COPY.tiles[i],0,s2*.36);c.restore();c.restore()}
 // ---------- the bag's path in each world
 const BAG1=t=>{const e=spr(t,.02,1.35,5.2),lean=wob(t,TM.line1+.1,1.5,3.4),l2=wob(t,TM.pill1+.05,1.8,4.5);return{x:528,y:mix(1512,1266,e)+l2*12+Math.sin(t*1.5)*4,s:.94,r:mix(.3,-.045,spr(t,.02,1.15,4.6))-lean*.07+Math.sin(t*1.2)*.008,sx:1+l2*.02,sy:1-lean*.035-l2*.03}};
-const BAG2=t=>{const up=spr(t,TM.line3-.05,1.0,5.5),near=io(ln(t,TM.zip,TM.zip+.75)),w=TM.falls.reduce((a,f)=>a+wob(t,f,2.5,8),0),z=wob(t,TM.zip+.42,2.6,7),sl=ln(t,TM.zip+.75,TM.ring2+.4);return{x:540,y:mix(mix(1500,1452,ou(ln(t,TM.world,TM.line3))),1238,up)+near*92+w*9,s:mix(.98,1.1,near)+sl*.025,r:wob(t,TM.falls[1],1.6,5)*.02-wob(t,TM.falls[2],1.6,5)*.02+z*.02,sx:1+w*.035+z*.02,sy:1-w*.05-z*.03}};
+const BAG2=t=>{const up=spr(t,TM.line3-.05,1.0,5.5),near=io(ln(t,TM.zip,TM.zip+.75)),w=TM.falls.reduce((a,f)=>a+wob(t,f,2.5,8),0),z=wob(t,TM.zip+.42,2.6,7),sl=ln(t,TM.zip+.75,TM.ring2+.4);return{x:540,y:mix(mix(1625,1565,ou(ln(t,TM.world,TM.line3))),1392,up)+near*95+w*9,s:mix(mix(1.16,1.22,up),1.42,near)+sl*.025,r:wob(t,TM.falls[1],1.6,5)*.02-wob(t,TM.falls[2],1.6,5)*.02+z*.02,sx:1+w*.035+z*.02,sy:1-w*.05-z*.03}};
 const openAt=t=>io(ln(t,TM.line3-.1,TM.line3+.4))*(1-io(ln(t,TM.zip,TM.zip+.5)));
 // ---------- worlds
 function glow(c,x,y,r,k,a){const g=c.createRadialGradient(x,y,0,x,y,r),h=hx(k).join(',');for(let i=0;i<=16;i++){const q=i/16;g.addColorStop(q,`rgba(${h},${(a*Math.pow(1-q*q,2.4)).toFixed(4)})`)}c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
 let FGimg;function fgShape(){const[o,c]=mk();c.filter='blur(30px)';c.drawImage(IM['front-wave'],FW.x,FW.y,FW.w,FW.h);return o} // out of focus, as something close to the lens
-const FW={x:-90,y:512,w:1260,h:640};
+const FW={x:-90,y:655,w:1260,h:520};
+// the bag gets darker towards the bright foreground, so the two never melt into one blue
+function shaded(b,f){F.setTransform(1,0,0,1,0,0);F.globalCompositeOperation='source-over';F.clearRect(0,0,W,H);at(F,b,f);F.globalCompositeOperation='source-atop';const g=F.createLinearGradient(0,740,0,1035);g.addColorStop(0,'rgba(2,34,70,0)');g.addColorStop(.55,'rgba(2,34,70,.22)');g.addColorStop(1,'rgba(2,26,58,.66)');F.fillStyle=g;F.fillRect(0,0,W,H);G.drawImage(Fc,0,0)}
 function peek(t){const l=io(ln(t,0,.66));B.fillStyle=col('#1c1a1d','#fcfcfc',l);B.fillRect(0,0,W,H);glow(B,110,1010,mix(560,430,l),'#2098d3',.95);glow(B,970,mix(760,960,ou(ln(t,0,.8))),mix(430,400,l),'#29d3cf',.95);if(t<.75)glow(B,520,mix(840,1100,ou(ln(t,.1,.75))),420,'#2098d3',1-ln(t,.35,.75));
   const e=spr(t,.02,1.5,5),e2=spr(t,.14,1.5,5);pic(G,'pencil',mix(120,170,e)+Math.sin(t*1.3)*6,mix(930,684,e)+Math.cos(t*1.6)*8,104,.42+wob(t,.1,1.2,3)*.6+Math.sin(t*1.1)*.05);pic(G,'book',mix(1060,916,e2)+Math.cos(t*1.2)*6,mix(1040,716,e2)+Math.sin(t*1.5)*8,226,.2-wob(t,.2,1.2,3)*.5+Math.cos(t*1.2)*.05);
-  const b=BAG1(t),bl=(1-ln(t,.0,.28))*13;G.save();if(bl>.4)G.filter=`blur(${bl.toFixed(1)}px)`;at(G,b,()=>{bagFront(G,0)});G.restore();
+  const b=BAG1(t),bl=(1-ln(t,.0,.28))*13;G.save();if(bl>.4)G.filter=`blur(${bl.toFixed(1)}px)`;at(G,b,()=>{bagBack(G,0);bagFront(G,0)});G.restore();
   line(G,{text:COPY.line1,x:540,y:382,s:108,t0:TM.line1,gap:.11,glow:.95},t);pill(G,{text:COPY.pill1,x:540,y:496,s:49,t0:TM.pill1},t)}
-function skyBg(t){const z=1.045+.05*ln(t,TM.world,TM.ring2+.3),s=W*z;B.drawImage(sky,(W-s)/2+mix(10,-10,ln(t,4,12.6)),(H-s)*.5+mix(8,-8,ln(t,4,12.6)),s,s);const g=B.createLinearGradient(0,0,0,430);g.addColorStop(0,'rgba(10,38,58,.74)');g.addColorStop(.6,'rgba(12,42,62,.46)');g.addColorStop(1,'rgba(14,44,64,0)');B.fillStyle=g;B.fillRect(0,0,W,430)}
+function skyBg(t){const z=1.045+.05*ln(t,TM.world,TM.ring2+.3),s=W*z;B.drawImage(sky,(W-s)/2+mix(10,-10,ln(t,4,12.6)),(H-s)*.5+mix(8,-8,ln(t,4,12.6)),s,s);const g=B.createLinearGradient(0,0,0,430);g.addColorStop(0,'rgba(10,38,58,.74)');g.addColorStop(.6,'rgba(12,42,62,.46)');g.addColorStop(1,'rgba(14,44,64,0)');B.fillStyle=g;B.fillRect(0,0,W,430);const q=io(ln(t,TM.line4+.2,TM.line4+.75));if(q>0){B.save();B.translate(540,268);B.scale(1,.3);glow(B,0,0,600,'#06202f',.80*q);B.restore()}}
 function sparkle(c,x,y,r,t,a){const q=ln(t,a,a+.5);if(q<=0||q>=1)return;const s=Math.sin(q*Math.PI)**.7;c.save();c.translate(x,y);c.rotate(q*.7);c.shadowColor='rgba(190,235,255,.9)';c.shadowBlur=18;const m=IM.sparkle,h=2.1*r*s,w=h*m.width/m.height;if(h>1)c.drawImage(m,-w/2,-h/2,w,h);c.restore()}
 function skyFg(t){const o=openAt(t),b=BAG2(t);
   if(o>.02){G.save();G.globalAlpha=o*.55;G.globalCompositeOperation='screen';at(G,b,()=>{const p=TM.falls.reduce((a,f)=>a+Math.max(0,wob(t,f,.9,3)),0);G.filter='blur(15px)';for(const[r,l]of[[-.46,250],[0,330],[.46,250]]){G.save();G.translate(0,-470);G.rotate(r);G.beginPath();G.moveTo(-24,0);G.lineTo(-54,-l*(1+p*.35));G.lineTo(54,-l*(1+p*.35));G.lineTo(24,0);G.fillStyle=lg(G,0,-l*1.2,'rgba(70,170,255,.95)','rgba(110,200,255,0)');G.fill();G.restore()}G.filter='none'});G.restore()}
-  const wait=()=>{for(const i of[0,2,1,3])if(t<TM.falls[i]-.42)tile(G,i,t)};at(G,b,()=>bagBack(G,o));if(o>.5)wait();for(const i of[0,2,1,3])if(t>=TM.falls[i]-.42)tile(G,i,t);
-  at(G,b,()=>bagFront(G,o));if(o<=.5)wait();
+  const wait=()=>{for(const i of[0,2,1,3])if(t<TM.falls[i]-.42)tile(G,i,t)};shaded(b,()=>bagBack(F,o));if(o>.5)wait();for(const i of[0,2,1,3])if(t>=TM.falls[i]-.42)tile(G,i,t);
+  shaded(b,()=>bagFront(F,o));if(o<=.5)wait();
   TM.falls.forEach((f,i)=>{const x=b.x+(DROP[i]+(i%2?66:-66))*b.s,y=b.y-392*b.s;sparkle(G,x,y,38,t,f+.02);sparkle(G,x+(i%2?58:-58),y+26,24,t,f+.1)});sparkle(G,b.x+226*b.s,b.y-470*b.s,46,t,TM.zip+.46);
   G.drawImage(FGimg,0,mix(0,34,io(ln(t,TM.zip,TM.zip+.8))));
   const L={x:540,ink:'#ffffff',tint:'#58b4ff',shade:.75};
   line(G,{...L,text:COPY.line2,y:196,s:94,t0:TM.line2,gap:.07,from:-50,t1:TM.line3-.14},t);line(G,{...L,text:COPY.line3,y:196,s:88,t0:TM.line3,gap:.065,from:-50,t1:TM.zip+.08},t);
-  line(G,{...L,text:COPY.line4a,y:196,s:148,t0:TM.line4,by:'char',gap:.03,from:70},t);line(G,{...L,text:COPY.line4b,y:292,s:70,t0:TM.line4+.24,by:'char',gap:.014,from:46},t);pill(G,{text:COPY.pill2,x:540,y:384,s:50,t0:TM.pill2},t)}
+  line(G,{...L,text:COPY.line4a,y:196,s:148,t0:TM.line4,by:'char',gap:.03,from:70},t);line(G,{...L,text:COPY.line4b,y:292,s:70,t0:TM.line4+.24,by:'char',gap:.014,from:46,shade:.95},t);pill(G,{text:COPY.pill2,x:540,y:384,s:50,t0:TM.pill2},t)}
 const dimAt=t=>io(ln(t,TM.dim,TM.dark));
 function askBg(t){const d=dimAt(t);B.fillStyle=col('#fcfcfc','#09060a',d);B.fillRect(0,0,W,H);if(t<16.6)glow(B,540,560,mix(620,520,d),'#35b9ee',mix(.13,.34,d)*(1-ln(t,TM.dark,TM.dark+.35)))}
 function ask(t){const d=dimAt(t),q=ln(t,TM.dark-.02,TM.dark+.2);if(q>=1)return;const ink=col('#111214','#f6fbff',d),bl=col('#0a86d8','#59d2ff',d);G.save();G.translate(540,560);G.scale(1+q*.06,1-inn(q)*.85);G.translate(-540,-560);G.globalAlpha=1-q;
@@ -92,9 +97,11 @@ function end(t){if(t<TM.logo)return;const k=.76,x0=540-600*k,y0=520-611*k,wh=ln(
   line(G,{text:COPY.link,x:540,y:680,s:54,w:500,t0:TM.logo+.6,gap:.014,by:'char',from:26,tint:'#4fc3ff',ink:'#e8f1fa'},t)}
 // ---------- the pass that bends the picture
 const gl=Fc2().gl;function Fc2(){const o=document.createElement('canvas');o.width=W;o.height=H;return window.GLC={o,gl:o.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:false})}}
-const FS=`precision highp float;uniform sampler2D b,g;uniform float t,r,ra,inv,st,bend,seed;varying vec2 v;
+const FS=`precision highp float;uniform sampler2D b,g;uniform float t,r,ra,age,bend,seed;varying vec2 v;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.6+n(p*2.3+7.)*.28+n(p*5.1+3.)*.12;}
+vec2 fl(vec2 p){vec2 d=p-.5,u=d/(length(d)+1e-4);float a=(n(p*3.6+seed)-.5)*2.6+(n(p*9.+seed*2.)-.5)*1.9;return u*cos(a)+vec2(-u.y,u.x)*sin(a);}
 vec4 G(vec2 p){return texture2D(g,clamp(p,0.,1.));}vec3 B(vec2 p){return texture2D(b,clamp(p,0.,1.)).rgb;}
 void main(){vec2 p=v,c=vec2(.5,.5),d=p-c;float L=length(d)+1e-5;vec2 u=d/L;
  float w1=n(u*1.7+vec2(seed,t*2.2))-.5,w2=n(u*3.6+vec2(t*2.9,seed*3.))-.5,R=r*(1.+.42*w1+.2*w2),Ri=R*(.56+.22*(n(u*2.1+vec2(seed*5.,t*1.7))-.5)*2.*.6)*smoothstep(.03,.16,r);
@@ -103,9 +110,13 @@ void main(){vec2 p=v,c=vec2(.5,.5),d=p-c;float L=length(d)+1e-5;vec2 u=d/L;
  vec2 bw=vec2(sin(p.y*9.+t*13.+seed),cos(p.x*8.-t*11.))*bend;q+=bw*.026;q+=d*bend*.05;
  float ca=(near*.0085+bend*.0075);vec2 cd=u*ca+vec2(ca*.6,0.);
  vec3 bg=vec3(B(q+cd).r,B(q).g,B(q-cd).b);
- if(st>.001){vec3 s=vec3(0.);float k=st*(.16+.30*n(u*8.+seed));vec2 z=q+vec2(-u.y,u.x)*st*.03*sin(L*30.+n(u*5.)*9.);for(int i=0;i<20;i++){s+=B(z-d*k*(float(i)/19.));}bg=mix(bg,s/20.,min(1.,st*3.));}
- if(inv>.001){float s1=n(u*9.+d*3.+seed),s2=n(u*24.+d*5.-seed),s3=n(u*52.+d*7.);float sk=s1*.5+s2*.32+s3*.18;vec3 x=1.-bg;float y=smoothstep(.15,.85,dot(x,vec3(.3,.55,.15)));
-  float hue=smoothstep(.40,.60,n(d*4.2+u*1.3+seed*1.7)+(sk-.5)*.95);vec3 e=mix(vec3(.13,.24,1.),vec3(1.,.20,.97),hue);e=mix(e,vec3(.30,.80,1.),smoothstep(.52,.70,sk+(y-.5)*.35));e=mix(e,vec3(.97,.99,1.),smoothstep(.56,.74,n(d*5.5-seed)*.6+s2*.4+(.5-y)*.25));bg=mix(bg,e,inv);}
+ // the burst: colour patches and fine noise pulled along curved lines, which gives soft hair instead of hard streaks; bright parts of the sky come through first
+ if(age<1.){vec2 a=q,z=q;float hair=0.,A=0.,C=0.,E=0.;vec3 S=vec3(0.);float len=(.0014+.0066*L)*(1.-.75*age);
+  for(int i=0;i<18;i++){a+=fl(a)*len;z-=fl(z)*len;hair+=n(a*88.)+n(z*88.);A+=fb(a*11.+seed)+fb(z*11.+seed);C+=fb(a*13.-seed)+fb(z*13.-seed);E+=fb(a*11.5+seed*3.)+fb(z*11.5+seed*3.);S+=B(a)+B(z);}
+  hair=clamp((hair/36.-.5)*3.1+.5,0.,1.);A/=36.;C/=36.;E/=36.;S/=36.;float hs=hair-.5,y=dot(S,vec3(.3,.55,.15));
+  float mg=smoothstep(.29,.60,A+hs*.30)*(1.-smoothstep(.10,.75,age)*.85);vec3 e=mix(vec3(.29,.42,.98),vec3(.93,.17,.97),mg);
+  e=mix(e,vec3(.33,.80,1.),smoothstep(.41,.68,C+hs*.36)*.82);e=mix(e,vec3(.97,.98,1.),smoothstep(.52,.71,E+hs*.18+age*.13));e*=1.+hs*.10;
+  bg=mix(bg,S,min(1.,(1.-age)*2.5));float K=(1.-smoothstep(.12,.78,y))*.62+hair*.22+A*.3,T=age*1.32-.18;bg=mix(bg,e,smoothstep(T-.13,T+.13,K));}
  vec4 f=G(q),f1=G(q+cd),f2=G(q-cd);f=vec4(f1.r,f.g,f2.b,1.)*1.;vec3 al=vec3(f1.a,G(q).a,f2.a);vec3 k=bg*(1.-al)+f.rgb;
  vec2 m=p*118.+vec2(n(p*5.+seed+t*1.4),n(p*5.+9.-t*1.2))*20.*(1.+near);float dots=smoothstep(.1,.75,sin(m.x*3.1416)*sin(m.y*3.1416)*.5+.5);
  float gr=smoothstep(Ri,R,L);vec3 rc=mix(vec3(.62,.80,1.),vec3(.80,.85,1.),gr);rc=mix(rc,vec3(1.),dots*.78);rc=mix(vec3(.38,.82,1.),rc,smoothstep(0.,.03,min(R-L,L-Ri+.006)));
@@ -119,9 +130,9 @@ const up=(i,c)=>{gl.activeTexture(gl.TEXTURE0+i);gl.pixelStorei(gl.UNPACK_PREMUL
 function ringAt(t){for(const[a,s]of[[TM.ring1,2.3],[TM.ring2,7.1]]){const x=t-a;if(x>0&&x<.92)return{r:.47*(1-Math.pow(1-cl(x/.72),2.1)),ra:cl(x/.05)*(1-io(ln(x,.44,.9))),seed:s}}return{r:0,ra:0,seed:0}}
 function sub(t){for(const c of[B,G]){c.setTransform(1,0,0,1,0,0);c.filter='none';c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H)}
   if(t<TM.world)peek(t);else if(t<TM.fgOut){t<TM.bgOut?skyBg(t):askBg(t);skyFg(t)}else{askBg(t);ask(t);end(t)}
-  up(0,Bc);up(1,Gc);const k=ringAt(t),w=t-TM.world,iv=w>=0&&w<.24?1-ou(w/.24):0,sr=w>=0&&w<.34?1-ou(w/.34):0;
+  up(0,Bc);up(1,Gc);const k=ringAt(t),w=t-TM.world,age=w>=0&&w<.255?w/.255:1;
   const bd=.8*(1-ln(t,0,.3))*(t<.3?1:0)+Math.sin(ln(t,TM.line1-.08,TM.line1+.46)*Math.PI)*.62+Math.sin(ln(t,TM.logo-.05,TM.logo+.4)*Math.PI)*.25;
-  const S=(n,x)=>gl.uniform1f(gl.getUniformLocation(PR,n),x);S('t',t);S('r',k.r);S('ra',k.ra);S('seed',k.seed);S('inv',iv);S('st',sr);S('bend',bd);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish()}
+  const S=(n,x)=>gl.uniform1f(gl.getUniformLocation(PR,n),x);S('t',t);S('r',k.r);S('ra',k.ra);S('seed',k.seed);S('age',age);S('bend',bd);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish()}
 // motion blur: several moments inside one frame, only where something is fast
 const FAST=[[0,.5],[TM.tiles,TM.tiles+.55],...TM.falls.map(f=>[f-.32,f+.12]),[TM.line3-.1,TM.line3+.35]];
 window.T=t=>{const n=TM.falls.some(f=>t>=f-.32&&t<f+.06)?20:FAST.some(([a,b])=>t>=a&&t<b)?8:1;for(let i=0;i<n;i++){let s=t+(n>1?(i/(n-1)-.5)*.018:0);s=Math.max(0,s);sub(s);out.globalAlpha=1/(i+1);out.drawImage(window.GLC.o,0,0)}out.globalAlpha=1};

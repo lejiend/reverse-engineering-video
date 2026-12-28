@@ -79,8 +79,8 @@ Everything lives in `.claude/skills/reverse-engineering-video/`:
   desk or product shot. Read its `README.md` first.
 - `examples/ripple-collect-film/`: an 18.5 s square film without a voice (2026-12-29): a made object (picture) peeks up, a rippling ring (WebGL bend, colour
   negative) opens a second world, tiles fall into the object, a second ring clears the page for the ask. Start from it for one offer that holds many
-  things, and for the picture route (one style line, hero first, two states of one object). Words in `copy.js`, logo in `logo.js`; `sound-plan.md` shows how to
-  plan effects and music before pricing them. Read its `README.md` first.
+  things, and for the picture route (one style line, hero first, two states of one object, one moving part as its own picture). Words in `copy.js`, logo in
+  `logo.js`; `sound-plan.md` shows effects and music planned, priced and as they came back, `sound-mix.py` how they were cut. Read its `README.md` first.
 - `references/craft-terms.md`: the motion design and editing vocabulary, each term with its plain meaning.
 - `references/README.md`: where the hook, structure and edit-style vocabulary comes from.
 
@@ -116,6 +116,10 @@ What the numbers mean, and their limits:
 - **Dark videos:** a sudden scene change between two dark pictures scores low and shows up as a small soft change or not at
   all (2026-12-23, 4.0 s of the one-card film). Check every soft change in a dark video at 15 frames a second.
 - **Interface films** (one card or screen that changes state): add one frame per state yourself (`frames/x_<ms>.jpg`).
+- **Films made of hand-offs** (one shape turns into the next): a scene change can hide on the frame where only the carried shape is bright, and the tool reports 0 cuts.
+  Compare the background colour in the corners from frame to frame: a jump there is a cut (2026-12-29, frames 62 and 155 of a 12 s film).
+- **Frame-exact study** (the owner asks for a near match): export every frame once, decide one data shape for a beat, give each reader a range with 8 shared frames at the
+  borders, join the parts into `beats.json` with one source per frame, and compare the shared frames before trusting it. Per-frame values win over fitted curves.
 - **Phrases** = whisper (base model, language auto) with starts moved to where the sound really starts.
   Times are good to about 0.25 s. Spelling is not, especially when languages are mixed: correct the lines from the
   captions you can read in the frames, and from context.
@@ -296,6 +300,8 @@ own approval step, never to this one.
 - **Never clone a voice** from a reference or anyone else. A cloned voice needs that person's own yes.
 - **Plan and price first:** list every item with its time, length and prompt (`examples/ripple-collect-film/sound-plan.md`), price it, and put the total beside
   the script, so one approval covers both. Generate once per item; no paid retry beyond the approved total without a new yes.
+- **Measure what came back, then cut:** a prompt does not control exact seconds. Find the loudest moment, the low end and the beat in the file, cut the music on its
+  own beat grid and put each effect's peak on its picture (`examples/ripple-collect-film/sound-mix.py`). That is free; a second take is not.
 - **Fallback, when no sound tool fits, is connected or has enough credits:** make effects and music in code (`sfx.py`, `bed.py`, `sound.py` in the
   examples). Code cannot speak a natural voice: use the owner's recording, or make the film work with on-screen words. Never a robotic system voice.
 - **Report** what made each sound, what it cost, and every fallback with its reason.

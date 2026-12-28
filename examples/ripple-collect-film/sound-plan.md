@@ -1,7 +1,7 @@
 # Sound plan
 
-**Status:** plan only. Nothing has been generated, priced or spent. The film keeps its present sound, made in code, until the owner says yes.
-**Route:** ElevenLabs first, one take per item. An item that has no good result falls back to the code version we already have (`sound.py`), item by item.
+**Status:** made and used. Priced first, approved as one total of 854 credits, one take per item, 854 credits charged.
+**Route:** ElevenLabs first, one take per item. An item with no good result falls back to the code version (`sound.py`), item by item. All six were usable, so no fallback was needed.
 **Voice:** none. The film has no speaker, same as the reference.
 
 ## What the sound has to do
@@ -41,8 +41,7 @@ first landing), and the logo letters. The deep note as the page goes dark at 16.
 > pad, sparse piano and one soft kick per bar. At 16 seconds one long, deep, warm final chord that rings out and fades to silence. Close, natural, small-room
 > sound. No vocals, no claps, no risers, no cymbal crashes, no synth lead, no corporate ukulele.
 
-Generated music may come back flat or miss these exact seconds. Then it is cut on the half-second grid: silent from 3.72 to 4.0 s and from 12.35 to 12.5 s,
-full from 4.0 s, thinner from 12.5 s, final chord on 16.0 s.
+It did miss these seconds: the deep hits came at 8 s, not 4 s, and not on every beat. It was cut on its own half-second grid instead of bought again (see "What came back").
 
 **2. Bag peeks up** (sound effects tool, 1 s)
 
@@ -69,29 +68,36 @@ One recording gives four natural variations for the price of one item. Each land
 
 **6. Second ripple clears the page** (sound effects tool, 1.5 s)
 
-> The same underwater swell of a still pond, smaller and lighter, drawing outward for a quarter of a second and leaving clean quiet air, as if a page has just been wiped
+> A soft underwater swell of a still pond, small and light, drawing outward for a quarter of a second and leaving clean quiet air, as if a page has just been wiped
 > blank. Soft, round, no splash, no electronic sweep, no boom, no music.
 
 ## Choosing and mixing
 
 - Judge each item against its picture. A thin, sharp, clicky or "stock whoosh" result is rejected and that item uses the code version.
 - Put the loudest moment of items 3 and 6 on the frame where the world changes (4.0 s and 12.5 s). Find it by measuring the file, not from its label.
-- Finished film: about -16 LUFS, peak about -2.6 dBFS in the mix, the same as now. The reference is -13.9 LUFS.
+- Finished film: about -15 LUFS, peak about -2 dBFS. The first sound, made in code, was -16.0 LUFS; the reference is about -14.
 - Someone has to listen before it is posted: Claude can only measure sound.
 
-## Next step: the price
+## What came back
 
-1. Ask the tools for a price only (`estimate_only` where they have it), for 1 music item and 5 effects, one take each. Check the shortest and longest
-   length each tool accepts at the same time; the lengths above are what the film needs, not confirmed tool limits.
-2. Put the total here and show the owner.
-3. Generate only after the owner's yes to that total. No paid second try without a new yes.
+Models: `eleven_music_v2_5` (instrumental) for the music, `eleven_text_to_sound_v3` for the effects (prompt influence at its default, loop off). Only the prompts were sent.
+"Charged" adds up to the 854 credits the tool took for the six items.
 
-| # | Item | Price in credits |
-|---|---|---|
-| 1 | Music bed | not priced yet |
-| 2 | Bag peeks up | not priced yet |
-| 3 | First ripple | not priced yet |
-| 4 | Four landings | not priced yet |
-| 5 | Zip closes | not priced yet |
-| 6 | Second ripple | not priced yet |
-| | **Total** | not priced yet |
+| # | Item | Charged | Result | How it is used |
+|---|---|---|---|---|
+| 1 | Music bed | 764 | used | Soft for 8 s, then deep hits, last chord at 16 s. Cut on its half-second grid: film 0 to 3.7 s = music 0 to 3.7; 4 to 12.35 = music 8 to 16, then its 12 s hit; 12.5 to 16 = music 4.5 to 8 (soft); 16 to the end = music 16 on |
+| 2 | Bag peeks up | 10 | used | Bump on 0.30 s, -27 dB |
+| 3 | First ripple | 15 | used | Loudest on 4.0 s, -20 dB. Airy, with almost nothing below 120 Hz, so the music carries the deep arrival |
+| 4 | Four landings | 40 | used | Came back as two landings, each with a second bounce. Cut into four pieces for 7.5, 8.0, 8.5 and 9.0 s, about -19 dB, the last one louder |
+| 5 | Zip closes | 10 | used | From 9.34 s, -23 dB |
+| 6 | Second ripple | 15 | used | Loudest on 12.5 s, -23 dB |
+| | **Total** | **854** | 6 used, 0 rejected | |
+
+Placing, cutting and levels: `sound-mix.py`. Nobody has listened yet: every choice above comes from measuring the files.
+
+## What to do next time
+
+- A music prompt does not control exact seconds. Ask for a piece with a clear soft part and a clear full part, then cut on its beat.
+- Measure each file before placing it: loudest moment, length, how much is below 120 Hz. The label says what was asked for, not what came back.
+- Several hits in one recording may come back fewer than asked, with bounces. Leave room to cut the bounces out as hits of their own.
+- Price by the item before asking for the yes; the music was about nine tenths of the total here.

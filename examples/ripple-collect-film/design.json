@@ -14,7 +14,7 @@
   "arrival": "cyan #00d4ff or blue #4aa3ff, blurred, to final black or white in about 0.4 s; the sky lines get a soft dark shadow so they read on cloud"
  },
  "components": {
-  "hero": "school bag made as pictures (closed and open, one shared canvas): blue gradient #00a8fc to #0b6291, thick white outline, front pocket and zip. No face with bar eyes (that belongs to the reference); it is alive through squash, tilt and a zip that opens",
+  "hero": "school bag made as pictures (closed and open, one shared canvas): blue gradient #00a8fc to #0b6291, thick white outline, front pocket and zip. No face with bar eyes (that belongs to the reference); it is alive through squash, tilt and a zip that opens; the zip pull is one separate picture",
   "side items": "a pencil and an open book in pale blue #cbedfa with line #3895c5 (the reference has small stars)",
   "pill": "black gradient #757376 to #050306, thin blue line, grows to fit its words",
   "tiles": "white-edged rounded stickers, tilted, own colours #0150fc #0090db #8800fd #047690, simple own icons (table grid, stacked boxes, cloud, chat spark) and a white label strip; no product logos",
@@ -23,10 +23,10 @@
   "ring": "noise-edged ring with a fine dot grid, fill #c4d4fb, cyan edge glow"
  },
  "motion": {
-  "ring": "0.6 s; radius to 0.45 of the width; bends and RGB-splits what it touches; world swap is one frame, negative colours to 0 in 6 frames; second ring removes background, then bag 0.17 s later",
+  "ring": "0.6 s; radius to 0.45 of the width; bends and RGB-splits what it touches; world swap is one frame, under a soft hair-like burst of violet, blue, cyan, white and some pink that clears by brightness in 0.26 s; second ring removes background, then bag 0.17 s later",
   "springs": "overshoot about 8%, settle in 0.5 s",
   "tiles": "pop in 0.13 s apart; fall 0.3 s with motion blur, one per 0.5 s",
-  "camera": "sky 1 to 1.03, bag 1 to 1.2 while the payoff line is up",
+  "camera": "sky 1 to 1.03, bag 1.22 to 1.42 as it closes, so it fills about 61% of the width under the payoff line",
   "holds": "slow drift only; last 1.2 s still"
  },
  "ending": "BRAND wordmark as exact shapes (rebuild/logo.js, white and accent), appearing letter by letter, yourbrand.com under it",
