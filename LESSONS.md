@@ -1,6 +1,6 @@
 # Lessons so far (read this before every new video)
 
-What the author learned from the first 14 videos. Lessons from your own videos go to `MY_LESSONS.md`,
+What the author learned from the first 15 videos. Lessons from your own videos go to `MY_LESSONS.md`,
 which `tools/report.py` rebuilds by itself.
 
 ## How to analyze better (method)
@@ -127,13 +127,34 @@ which `tools/report.py` rebuilds by itself.
 - A generated music track does not follow exact seconds: the deep part came at 8 s instead of 4 s. Measure the file and cut it on its own beat grid; that needed no second paid take. _(ripple-collect-film)_
 - Ask for fewer hits per recording than you think you need: four landings came back as two, each with a bounce, and the bounces were cut out as the missing two. _(ripple-collect-film)_
 - Self-check of version 3: 2 cuts and 3 shots like the reference, 5 soft changes against 2, -15.0 LUFS, true peak -2.1 dBFS. _(ripple-collect-film)_
+- Before giving words to slots, measure how long each slot is really readable. A counter badge with five steps looked right for five names, but each step lasts 1 to 3 frames; names belong in the slots that hold still. _(chain-of-shapes-interface-film)_
+- When the topic changes, ask again what each borrowed object means. The lock was right for a story about access and wrong for one about ability; a switch in the same place and frames kept the measured motion and told the new story. _(chain-of-shapes-interface-film)_
+- Choose example numbers from the picture backwards: read the drawn bar on its new scale, then split that value over the rings. Everything then adds up and the rings stay close to the measured ones. _(chain-of-shapes-interface-film)_
+- Rebuild a few stills from the measured data before trusting it: laid beside the reference, one still showed at once that a card has its own slide on top of the camera zoom, which the camera fit had hidden (up to about 90 px on its first frames). _(chain-of-shapes-interface-film)_
 - The tool reported 0 cuts and 1 shot. There are two real one-frame scene changes (frames 62 and 155); both hide on a carried shape or inside a fast move. In a film made of hand-offs, look for frames where the background colour jumps. _(chain-of-shapes-interface-film)_
 - The file says 12.12 s, but the picture has exactly 360 frames (12.0 s); the rest is padding that the sound format adds. Count frames with ffprobe before planning a frame-exact study. _(chain-of-shapes-interface-film)_
 - Splitting the film by frame ranges between several readers worked because each border had 8 shared frames and all wrote the same shape of data; decide the data shape first. _(chain-of-shapes-interface-film)_
 - Ask for sound times as frames on the beat grid: it showed that the edit was cut to the music, which the loudness curve alone does not show. _(chain-of-shapes-interface-film)_
+- Look at a cut-out on a dark background before judging it. A viewer that ignores transparency shows leftover colour under clear pixels as a glow or crumbs; a good icon sheet was rejected for a glow that was not there. _(chain-of-shapes-interface-film)_
+- When the compare tool says the whole film is a little darker, test the tool's own reader first with a plain white file at both sizes. The fast shrink from 1080p read white as 253; accurate rounding fixed it. _(chain-of-shapes-interface-film)_
+- Joining rendered parts can leave uneven time stamps, so a 30 fps film reads as 30.0016. Round the time stamps when joining and read the frame rate from the finished file. _(chain-of-shapes-interface-film)_
+- After a fix, look at the fixed frames in the finished film. One re-rendered part was saved in the wrong folder, the old part was joined again and the score did not change; the same byte count gave it away. _(chain-of-shapes-interface-film)_
+- When a borrowed counter gets a new meaning, its bar must mean the same as its words. The bar was copied at two thirds full beside 'last of five'; both blind judges saw it. _(chain-of-shapes-interface-film)_
+- A close match also copies the reference's weak points: dim labels, a flat halo and short holds. Tell the owner before the build which ones they get with a 95 % match. _(chain-of-shapes-interface-film)_
+- Check that finished sounds can be downloaded before paying for them. Ten paid items were made but the download needed an approval that nobody could give in that run. _(chain-of-shapes-interface-film)_
+- Measure a generated sound before planning round it: tempo, onsets, noise floor and where the energy sits. A music track asked for with a beat came back as two struck chords that die away, and a switch click came back as rumble with no click. _(chain-of-shapes-interface-film)_
+- Decide each sound by itself: of ten generated files six were used, one was used in part and three were replaced by sounds made in code. A steady tone became a falling one by changing its playing speed along a curve, and two single hits served as many small ones at different speeds. _(chain-of-shapes-interface-film)_
+- Rings in a dark gradient come from rounding to whole grey levels, and the encoder keeps them. A still dither in the last picture step plus finer encoder settings softens them; judge it on a brightened frame and by the local mean, never by neighbouring pixels. _(chain-of-shapes-interface-film)_
+- Ask the owner which address the ending must show before the build, as its own question. An address that stood in an approved script was still changed after the owner watched the finished film. _(chain-of-shapes-interface-film)_
 - The tool counted 3 shots and missed both eased zooms (11.3 and 27.8 s). For a talking head, make a frame-by-frame strip wherever the head size changes between one-per-second frames. _(two-angle-podcast-clip)_
 - The wall colour read at 9.1 s was a flash, not the grade: sample a colour at several moments and drop the outlier. _(two-angle-podcast-clip)_
 - macOS has no timeout command: a call that starts with it fails at once and nothing runs. _(two-angle-podcast-clip)_
+- measure.py found no soft changes and nothing about words behind the head: a two-frames-a-second strip of the whole video showed them at once. Make that strip first for every talking video. _(podcast-clip-stacked-words)_
+- The first rebuild copied the caption look from a few stills and missed the movement. Study entry and exit frame by frame before writing any caption code. _(podcast-clip-stacked-words)_
+- The centre / side split shows a music bed under a centred voice, where the loudness curve cannot. _(podcast-clip-stacked-words)_
+- Lip timing of a generated clip must be compared word by word with the real voice: lay the two sound pictures (spectrograms) under each other. _(podcast-clip-stacked-words)_
+- Caption motion: follow the coloured key word by its colour mask on every frame and read the distance left per frame. The first study guessed 0.27 s eases; the real entry has a 17-frame tail, and that tail is what makes it feel like the original. _(podcast-clip-stacked-words)_
+- Save every inline step of a build as a tool and run the whole kit in an empty folder before calling it saved: the test found two missing steps, one missing file and a fixed film length. _(podcast-clip-stacked-words)_
 
 ## What works in videos
 
@@ -267,6 +288,17 @@ which `tools/report.py` rebuilds by itself.
 - An off-camera look turns a statement into something overheard; keep it through the whole clip.
 - Start and end on the strongest sentence, with no greeting and no goodbye.
 
+### Podcast clip: two angles, stacked yellow-orange words, some behind the head
+
+- Bring in a caption line as one block with motion blur; word by word looks like a subtitle tool.
+- Put about one phrase in four or five on the free wall instead of the chest. Behind the head is the source's way; ask the speaker first, because in our rebuild it was turned down: words stay in front and never cover the face.
+- Alternate the key colour between yellow and orange per phrase and vary it per letter.
+- Let the old stack whip out while the new one is already coming in.
+- Get hands into every generated shot: the speaker's hands carry most of the movement in the long last shot.
+- A real room looks real because the light on the wall changes and the wall gives a little of its colour back to dark clothes. Match those two before touching saturation.
+- Skin is not one colour: ears and nose redder, forehead golden, beard area cooler, highlights warm white. Small amounts, tracked on every frame, and nothing is reshaped.
+- Keep a music bed under a talking voice at about 14 LU. At 11.5 and 9 a speech check misheard key words that were clear without music.
+
 ## Recipes we have
 
 - `recipes/question-answer-hook.json`: **Question, ranked answer, one reason, follow**. A 25-35 s talking-head hook that corrects where a beginner should start. Build with `tiktok-hook-video`.
@@ -283,3 +315,4 @@ which `tools/report.py` rebuilds by itself.
 - `recipes/ripple-collect-film.json`: **Peek, ripple, collect, ask**. An 8 to 18 s film with no voice that offers one collection of things (a library, a pack, a set of services) and asks for one action. Square or 9:16. Build with `reverse-engineering-video`.
 - `recipes/chain-of-shapes-interface-film.json`: **Chain of shapes: chart, score, turn, controls, name**. A 12 to 15 s film without a voice that shows what a tool, a class or a service does as one unbroken chain: effort, result, turning point, what you get, action, name. 16:9. Build with `reverse-engineering-video`.
 - `recipes/two-angle-podcast-clip.json`: **Two-angle podcast clip with words behind the speaker**. A 25-35 s single-speaker opinion or lesson, real or AI-made footage, with one plain coloured wall. Build with `reverse-engineering-video`.
+- `recipes/podcast-clip-stacked-words.json`: **Podcast clip with stacked yellow-orange words, some behind the head**. A 30-60 s single-speaker opinion or story with a plain coloured wall, filmed or AI-made, using a real voice recording. Build with `yourbrand-podcast`.

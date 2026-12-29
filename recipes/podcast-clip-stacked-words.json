@@ -1,0 +1,65 @@
+{
+ "name": "Podcast clip with stacked yellow-orange words, some behind the head",
+ "from": "podcast-clip-stacked-words",
+ "fits": "A 30-60 s single-speaker opinion or story with a plain coloured wall, filmed or AI-made, using a real voice recording.",
+ "build_with": "yourbrand-podcast",
+ "length_s": [
+  30,
+  60
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.07,
+   "does": "State the opinion or fear from the first word",
+   "picture": "Closer angle, no greeting"
+  },
+  {
+   "role": "reason",
+   "share": 0.25,
+   "does": "Say why it matters to this kind of person",
+   "picture": "Wider angle, hands start to move"
+  },
+  {
+   "role": "contrast",
+   "share": 0.21,
+   "does": "Say what it is not, then what it is",
+   "picture": "Tighter angle, words on the free wall"
+  },
+  {
+   "role": "benefit",
+   "share": 0.26,
+   "does": "Give the good side and what it brings",
+   "picture": "Wide angle, longest text hold"
+  },
+  {
+   "role": "payoff",
+   "share": 0.21,
+   "does": "Personal reason, end on the last word",
+   "picture": "Same wide angle, shine on the last word, stop"
+  }
+ ],
+ "pacing": {
+  "hard_cuts": 3,
+  "shot_length_median_s": 9.3,
+  "first_sound_by_s": 0.35,
+  "words_per_minute": "source 232; ours follows the speaker",
+  "behind_head": "source: about one phrase in five; optional. In front only is just as good: then use the chest and the free wall, never the face"
+ },
+ "captions": "Three-size stack, whole lines at once, key word yellow or orange. Entry: half the way in the first frame, then a soft tail of about 17 frames, no overshoot. Exit: speeds up for about 9 frames, right and left in turn. Motion blur made of separate copies",
+ "sound": "Clean centred voice and a wide, quiet bed",
+ "moves": [
+  "Three-size word stack",
+  "Stack moves up as each line lands",
+  "Whip out to the right or left",
+  "Words behind the head (optional) or on the free wall",
+  "Letters with their own yellow or orange",
+  "Cut in the middle of a sentence between two angles",
+  "White shine on the last word"
+ ],
+ "do_not_copy": [
+  "The sentences and the story",
+  "The speaker's face, voice and clothes",
+  "Footage and music"
+ ]
+}

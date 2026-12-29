@@ -123,3 +123,8 @@ analyze as a senior motion designer / video editor, and teach us the language).
 | Particle burst (pixel wave) | Many small squares light up in a ring that grows out of one point. | chain-of-shapes-interface-film |
 | Low-pass drop | The high part of the music is taken away for a moment, as if a door closes. | chain-of-shapes-interface-film |
 | Exposure flash | The picture jumps bright and settles back. | two-angle-podcast-clip |
+| Whip out | Something leaves the frame very fast to one side | podcast-clip-stacked-words |
+| Text behind the subject | The words sit between the person and the wall | podcast-clip-stacked-words |
+| Two-camera cut | Switching between two camera angles of the same talk | podcast-clip-stacked-words |
+| Monochrome set | Wall and light stay in one colour family | podcast-clip-stacked-words |
+| Music bed | Quiet sound that runs under the voice | podcast-clip-stacked-words |

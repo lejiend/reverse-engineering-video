@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import APP  # noqa: E402
 from notes import ROOT  # noqa: E402
 
-SKILLS = {"tiktok-hook-video", "video-generation-promo", "youtube-tutorial-make-videos-with-ai",
+SKILLS = {"tiktok-hook-video", "yourbrand-podcast", "video-generation-promo", "youtube-tutorial-make-videos-with-ai",
           "step-by-step-tutorial", "new-shop-opening-video", "reverse-engineering-video", "none yet"}
 fails = 0
 
