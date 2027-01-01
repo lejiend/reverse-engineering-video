@@ -159,6 +159,15 @@ which `tools/report.py` rebuilds by itself.
 - A film made of dives has high picture change for 20 to 40 frames in a row; a cut is high on one frame. Plot change per frame and read its width. _(through-the-object-film)_
 - Reading the low band per quarter second showed two clear drop-outs that the loudness per second only hinted at. _(through-the-object-film)_
 - Read the time each line is complete, not the time its first letter appears: the request looks like 1.3 s on screen but is complete for about half a second. _(through-the-object-film)_
+- Rebuild: too few, too large studio lights burned the glass stone to white. 7 wide dim panels and 19 tiny bright ones gave clean facets. _(through-the-object-film)_
+- Rebuild: put the reference above our frames before the full render. It showed three faults that looked fine alone: opening too close, name too small, rooms in flat colour instead of the page's own scenery. _(through-the-object-film)_
+- Rebuild: compare the mix with the reference by share of energy per frequency band. Ours was nearly all below 120 Hz, which a phone cannot play. _(through-the-object-film)_
+- Rebuild: when several picture jobs run at once they can mix up their results: look at every file under its name. Trace window masks by hand; choosing by colour broke the bars. _(through-the-object-film)_
+- Rebuild, blind judges round one: failed on glass (5.5 against 8.5). Cause: hard bright light panels on black with no grey in between. Fixed with soft-edged panels, a grey body tone and rolled-off highlights. _(through-the-object-film)_
+- Rebuild: opening a glass object as a round hole with a jagged edge reads as torn paper. Opening it facet by facet, the flat top first, puts the next scene inside the stone. _(through-the-object-film)_
+- Blind judging: give the judges a folder whose path does not name the maker. Two judges knew the sides from the folder name. _(through-the-object-film)_
+- Rebuild, blind judges round two: every score 6 or more, glass still 2.5 under the reference. Causes: a sharp title refracted into scribbles, a stone that stood still while opening, even grey facets. Fixed with a blurred read inside the facets, more spin in the dive, deeper blacks and smaller hot lights. _(through-the-object-film)_
+- Rebuild, blind judges round three: scores pass. Glass 6.5 against 8 for both judges (5.5 at first), type 8 to 8.5 against 7, studio side only 57 to 58 percent sure. Still weaker than the reference: window panes look flat, the name is not cut from the glass, and the green dive clears in about two frames. _(through-the-object-film)_
 
 ## What works in videos
 

@@ -1,0 +1,13 @@
+// node shot.mjs <dir> : screenshots of every page, several sizes at once; reports console errors, missing files and sideways scroll
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const require = createRequire('stepbystep/'); const { chromium } = require('playwright-core');
+const out = process.argv[2], root = new URL('../dist/', import.meta.url).pathname, base = process.argv[3]; fs.mkdirSync(out, { recursive: true });
+const T = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml' };
+const srv = http.createServer((q, r) => { let f = path.join(root, decodeURI(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': T[f.split('.').pop()] || '' }); r.end(b); }); }).listen(0);
+const url = base || `http://127.0.0.1:${srv.address().port}`; const cache = path.join(process.env.HOME, 'Library/Caches/ms-playwright'); const dd = fs.readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell')).sort().pop(); const b = await chromium.launch({ executablePath: path.join(cache, dd, 'chrome-headless-shell-mac-arm64/chrome-headless-shell'), args: process.env.IP ? ['--host-resolver-rules=MAP yourbrand-worlds.pages.dev ' + process.env.IP] : [] });
+const jobs = []; for (const p of ['', 'ai/', 'data/', 'cloud/']) for (const [n, w, h, full] of [['hero', 1480, 830], ['full', 1440, 900, 1], ['phone', 390, 844], ['phonefull', 390, 844, 1]]) jobs.push([p, n, w, h, full]);
+await Promise.all(Array.from({ length: 6 }, async () => { for (let j; (j = jobs.shift());) { const [p, n, w, h, full] = j, id = `${p.replace('/', '') || 'home'}-${n}`; const g = await b.newPage({ viewport: { width: w, height: h } });
+  g.on('console', m => m.type() === 'error' && console.log(id, 'console:', m.text())); g.on('pageerror', e => console.log(id, 'error:', e.message)); g.on('response', r => r.status() > 399 && console.log(id, r.status(), r.url()));
+  await g.goto(`${url}/${p}`, { waitUntil: 'networkidle' }); await g.waitForTimeout(1900); if (full) await g.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
+  const o = await g.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) console.log(id, 'sideways scroll', o); await g.screenshot({ path: `${out}/${id}.png`, fullPage: !!full }); await g.close(); } }));
+await b.close(); srv.close(); console.log('shots done');

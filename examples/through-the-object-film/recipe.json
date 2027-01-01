@@ -1,0 +1,123 @@
+{
+ "name": "Through the object: name, request, three worlds, name",
+ "from": "through-the-object-film",
+ "fits": "A 13 to 22 s film without a voice that shows three results of one service, class or tool. 16:9. Needs one object with a strong silhouette and three good pictures.",
+ "build_with": "reverse-engineering-video",
+ "build_example": "none yet: needs a ray-traced cut-stone shader; the rebuild becomes the example",
+ "length_s": [
+  13,
+  22
+ ],
+ "beats": [
+  {
+   "role": "hook: precious object",
+   "share": 0.09,
+   "does": "Stop the viewer with one bright thing",
+   "picture": "Object wider than the frame, tipping over to face us"
+  },
+  {
+   "role": "name inside it",
+   "share": 0.09,
+   "does": "Say who, without a title card",
+   "picture": "Glass letters found in the middle of the object"
+  },
+  {
+   "role": "dot becomes cursor",
+   "share": 0.03,
+   "does": "Lead from the name to the request",
+   "picture": "Accent dot stretches into a cursor in the dark"
+  },
+  {
+   "role": "the request",
+   "share": 0.1,
+   "does": "State the wish in about three words",
+   "picture": "Glass input box forms round typed words, object glowing behind"
+  },
+  {
+   "role": "send",
+   "share": 0.04,
+   "does": "Cause everything that follows",
+   "picture": "Accent button grows, is pressed, object flashes"
+  },
+  {
+   "role": "dive one",
+   "share": 0.06,
+   "does": "Travel to the answer",
+   "picture": "Next scene visible broken inside the facets"
+  },
+  {
+   "role": "result one",
+   "share": 0.14,
+   "does": "Show the best result first",
+   "picture": "Floating card over a glossy floor, object in front of its title"
+  },
+  {
+   "role": "result two",
+   "share": 0.11,
+   "does": "Prove it was not luck",
+   "picture": "Same card in a new colour world, new object with the same silhouette"
+  },
+  {
+   "role": "result three with the promise",
+   "share": 0.06,
+   "does": "Say what the three have in common",
+   "picture": "Same card, third world, two short words either side"
+  },
+  {
+   "role": "dive into light",
+   "share": 0.06,
+   "does": "Clear everything",
+   "picture": "Object fills the frame and burns out to white"
+  },
+  {
+   "role": "breath",
+   "share": 0.055,
+   "does": "Start the closing line",
+   "picture": "Near-empty white picture with a rising coloured edge"
+  },
+  {
+   "role": "flip and name",
+   "share": 0.06,
+   "does": "Land the name",
+   "picture": "Same picture inverted to black, name drops in"
+  },
+  {
+   "role": "hold",
+   "share": 0.105,
+   "does": "Let it be read",
+   "picture": "Accent dot lands and glows, almost still"
+  }
+ ],
+ "pacing": {
+  "fps": 60,
+  "hard_cuts": 1,
+  "dives": 3,
+  "dive_s": [
+   0.25,
+   0.4
+  ],
+  "result_hold_s": [
+   1.0,
+   1.5
+  ],
+  "note": "Reading times are short. When the words must inform, lengthen the request and the result holds to 2 s and keep the dives at the same speed."
+ },
+ "captions": "No subtitles: one typed line, one title per result, one split promise, one closing line",
+ "sound": "Deep hits under the opening, no low end while the request is typed, full low end from the first result, a quarter second without lows before the flip",
+ "moves": [
+  "Enter the object, with the next world visible inside it",
+  "One accent shape with every job",
+  "One silhouette, several objects",
+  "One layout, several colour worlds",
+  "Title between background and object",
+  "Letters that start in the accent colour and cool to white",
+  "One-frame inversion on the same drawing"
+ ],
+ "do_not_copy": [
+  "The studio's name, letters and closing line",
+  "The request wording",
+  "The three brands, their slogans, pages and pictures",
+  "The diamond as a brand sign, unless it means something in our story",
+  "The music and every sound"
+ ]
+}

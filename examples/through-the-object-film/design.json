@@ -1,0 +1,70 @@
+{
+ "read_from": "13 transition strips, 783 frames, full-size frames 392, 482 and 562",
+ "worlds": {
+  "stone": {
+   "bg": "#000000 to #1a120a",
+   "light": "warm white, rainbow edges",
+   "accent": "#f8b854",
+   "used": "0-5 s"
+  },
+  "accent": {
+   "room": "#2a1804 to #7a4a12",
+   "page": "amber, honey, violet and green flares",
+   "text": "#f6f1e9",
+   "button_text": "#6b3413",
+   "type": "narrow high-contrast italic serif",
+   "particles": "pale accent dust"
+  },
+  "green": {
+   "room": "#04120f, #0d5a44, #43207a",
+   "page": "teal, emerald, violet",
+   "text": "#f6f1e9",
+   "button_text": "#123c34",
+   "type": "heavy lower-case neo-grotesque, tight",
+   "particles": "snow and pink specks"
+  },
+  "pink": {
+   "room": "#16060f, #4c0f38, #3a1460",
+   "page": "plum, rose, peach",
+   "text": "#f6f1e9",
+   "button_text": "#5a1a3a",
+   "type": "narrow high-contrast italic serif",
+   "particles": "glass petals"
+  },
+  "sun": {
+   "white": "#ffffff",
+   "sun": "#f8da9e",
+   "edge": "#ec9a3a",
+   "black": "#000000"
+  }
+ },
+ "type_roles": {
+  "serif title": "Instrument Serif Italic",
+  "sans title": "Inter Tight 700, tracking -0.05em",
+  "interface": "Inter Tight 500-600, tracking -0.02em"
+ },
+ "page_layout_at_1480x830": {
+  "corner_radius": 18,
+  "border": "2 px, white at 45%",
+  "small name": "3% from left, 5% from top",
+  "menu": "3 items, right, same line",
+  "title": "52 to 72% of the width, centred, top third",
+  "object": "centred, covers the lower middle of the title",
+  "line": "two lines, bottom left, 32 px semi-bold",
+  "button": "white pill, bottom right"
+ },
+ "room": "page floats 8% above a glossy floor, blurred reflection, slight turn in space, particles in front and behind",
+ "ours": {
+  "names": [
+   "Create",
+   "data",
+   "Cloud"
+  ],
+  "objects": [
+   "clear cut diamond",
+   "gem-shaped glass observatory",
+   "cut-crystal flask with a small cloud"
+  ],
+  "accent": "the accent bar of the BRAND E is the cursor, the button and the last mark"
+ }
+}
