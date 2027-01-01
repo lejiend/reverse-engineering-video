@@ -7,7 +7,7 @@ Order of work:
 1. Real pages first: plain HTML with `site-src/style.css` and `app.js` (hero with plate, title, object, foot; page changes dive through the object). The film shows the pages that exist, so nothing on screen is invented.
 2. `layers.mjs` photographs each page as separate layers (background, title, words, side pictures) at 2x. `panes.py` = hand-traced window mask for the dive through a building.
 3. `film.js`: the whole film as a function of time. `Pstone` traces light through a cut stone (red, green and blue apart) and shows the next world in its facets;
-   `CR` opens the ragged ring. `SAY` + `HOT` = the typed request and where the coloured words start, `TC` = seconds per letter.
+   `CR` opens the stone facet by facet. `SAY` + `HOT` = the typed request and where the coloured words start, `TC` = seconds per letter.
 4. `./still.sh 0,1.2,4.5 3` for stills, `python3 sound.py`, then `caffeinate -i node render.mjs video out.mp4 audio/mix.wav` (frames go straight into ffmpeg, nothing saved on disk).
 5. Put the reference above ours, same moments, before the full render.
 
@@ -22,3 +22,5 @@ Lessons
 - Check the mix by frequency share against the reference: our first mix was nearly all below 120 Hz and would be silent on a phone.
 - Read the next world blurred (`lod`) inside the facets. Sharp, its white title turns into small scribbles that stick to the rim.
 - The stone must keep turning while it opens, or the dive feels like a mask wipe.
+- Vertical version: `python3 tall.py` writes `film-tall.js` and `render-tall.mjs` from the wide film (same width and timing, more room above and below), then
+  `node render-tall.mjs video tall.mp4 audio/mix.wav`. Far better than a wide film between blurred bars.
