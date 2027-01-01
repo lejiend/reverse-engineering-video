@@ -1,6 +1,6 @@
 # Lessons so far (read this before every new video)
 
-What the author learned from the first 15 videos. Lessons from your own videos go to `MY_LESSONS.md`,
+What the author learned from the first 16 videos. Lessons from your own videos go to `MY_LESSONS.md`,
 which `tools/report.py` rebuilds by itself.
 
 ## How to analyze better (method)
@@ -155,6 +155,10 @@ which `tools/report.py` rebuilds by itself.
 - Lip timing of a generated clip must be compared word by word with the real voice: lay the two sound pictures (spectrograms) under each other. _(podcast-clip-stacked-words)_
 - Caption motion: follow the coloured key word by its colour mask on every frame and read the distance left per frame. The first study guessed 0.27 s eases; the real entry has a 17-frame tail, and that tail is what makes it feel like the original. _(podcast-clip-stacked-words)_
 - Save every inline step of a build as a tool and run the whole kit in an empty folder before calling it saved: the test found two missing steps, one missing file and a fixed film length. _(podcast-clip-stacked-words)_
+- The tool listed a cut at 5.23 s that is only bright facets passing during a dive. The one true hard cut is frame 660 (11.0 s), with a picture change of 207 against 20 to 70 in the dives. Compare the size of the jump before naming a cut. _(through-the-object-film)_
+- A film made of dives has high picture change for 20 to 40 frames in a row; a cut is high on one frame. Plot change per frame and read its width. _(through-the-object-film)_
+- Reading the low band per quarter second showed two clear drop-outs that the loudness per second only hinted at. _(through-the-object-film)_
+- Read the time each line is complete, not the time its first letter appears: the request looks like 1.3 s on screen but is complete for about half a second. _(through-the-object-film)_
 
 ## What works in videos
 
@@ -299,6 +303,16 @@ which `tools/report.py` rebuilds by itself.
 - Skin is not one colour: ears and nose redder, forehead golden, beard area cooler, highlights warm white. Small amounts, tracked on every frame, and nothing is reshaped.
 - Keep a music bed under a talking voice at about 14 LU. At 11.5 and 9 a speech check misheard key words that were clear without music.
 
+### Through the diamond: a prompt, three web pages, one name (web studio promo)
+
+- Show the next scene inside the object before entering it: the viewer sees where the camera is going, so a very fast change stays easy to follow.
+- Repeat one layout and change only the world. The second and third result need about a second each because the eye already knows where everything is.
+- Give one small accent shape every job: punctuation, cursor, button and last mark.
+- Keep the request to three words, and let the last word be the promise.
+- Take the deep sound away while something is being typed and give it back on the result.
+- Put one plain, almost empty picture after the richest moment, so the closing words are the only thing to read.
+- A flip from white to black on the same drawing is a strong hit that costs no new picture.
+
 ## Recipes we have
 
 - `recipes/question-answer-hook.json`: **Question, ranked answer, one reason, follow**. A 25-35 s talking-head hook that corrects where a beginner should start. Build with `tiktok-hook-video`.
@@ -316,3 +330,4 @@ which `tools/report.py` rebuilds by itself.
 - `recipes/chain-of-shapes-interface-film.json`: **Chain of shapes: chart, score, turn, controls, name**. A 12 to 15 s film without a voice that shows what a tool, a class or a service does as one unbroken chain: effort, result, turning point, what you get, action, name. 16:9. Build with `reverse-engineering-video`.
 - `recipes/two-angle-podcast-clip.json`: **Two-angle podcast clip with words behind the speaker**. A 25-35 s single-speaker opinion or lesson, real or AI-made footage, with one plain coloured wall. Build with `reverse-engineering-video`.
 - `recipes/podcast-clip-stacked-words.json`: **Podcast clip with stacked yellow-orange words, some behind the head**. A 30-60 s single-speaker opinion or story with a plain coloured wall, filmed or AI-made, using a real voice recording. Build with `yourbrand-podcast`.
+- `recipes/through-the-object-film.json`: **Through the object: name, request, three worlds, name**. A 13 to 22 s film without a voice that shows three results of one service, class or tool. 16:9. Needs one object with a strong silhouette and three good pictures. Build with `reverse-engineering-video`.
