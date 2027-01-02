@@ -73,6 +73,8 @@ Everything lives in `.claude/skills/reverse-engineering-video/`:
   grid, message box, 3D card, blue world, address). Start from it for a dark, glowing brand or invitation film. Read its `README.md` first.
 - `examples/through-the-object-film/`: "Through the diamond" (2027-01-02), a 20 s film without a voice: a light-traced stone the camera dives through, and real website
   pages as worlds. Start from it to show a website or two to four offers. Read its `README.md` first.
+- `examples/bubble-phone-service-film/`: "One job first" (2027-01-02), a 56 s film without a voice, 16:9 and 9:16 from one scene: a phone between soap bubbles, tools raining down, one giant
+  word on the drop, a request typed, sent and corrected, a scan page that becomes a phone. Start from it to present a service, class or studio. Read its `README.md` first.
 - `examples/one-card-product-film/`: voiceless product film (2026-12-23) where one card changes from prompt box to button to
   pill to video player, with finished clips inside and a bed composed for the cut. Start from it for any
   "request, wait, result" story about a tool, product or service (read its README).

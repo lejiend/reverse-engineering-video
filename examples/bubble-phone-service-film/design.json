@@ -1,0 +1,11 @@
+{"read_from":"24 full-size frames (work/look/big0.jpg, big1.jpg), 4 sheets at 3 a second, 6 scene changes at 12 a second",
+"worlds":{
+ "page":{"bg":"#fdfdfe","haze":"soft coloured cloud rising from the bottom edge, never behind the words","text":"#0b1030","new_word":"accent colour, turns dark when the next word comes"},
+ "sky":{"bg":"#eef5fd","haze":"strong colour from the left edge, pale on the right","objects":"clear bubbles with one small object inside each"},
+ "plate":{"bg":"full-frame dark photograph","text":"#ffffff"},
+ "room":{"bg":"flat strong colour with wide slanted light bands","holds":"a screen or a sheet of paper"},
+ "cloud":{"bg":"slow moving colour cloud","text":"#ffffff"}},
+"type":{"family":"Inter Tight","page words":"500, 4.4% of the width, tracking -0.03em","giant word":"500, 15% of the width, letters spaced and dropped one by one","interface":"500-600, 1.1 to 1.7% of the width"},
+"parts":{"phone":"dark rounded body, thin side buttons, black pill at the top","glass card":"white at 65%, radius 18, soft shadow, object left, small label over bold name","chip":"white, radius 12","pill":"1.5 px outline, white text","button":"filled circle with an up arrow"},
+"motion":{"word":"blur 16 to 0 and 24 px rise in 0.35 s","object":"scale with one small overshoot, then a slow float","camera":"one long push through screen, box and button","cuts":"two hard cuts only: same logo on a new page, and the paper"},
+"ours":{"haze":["#2f62ad","#bcd6f3","#f7d486"],"text":"#14161A","new_word":"#b5760a","accent":"#8db8ff","plate":"page-night.png","cloud":"cloud.png","beat":"112 a minute"}}

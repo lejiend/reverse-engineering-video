@@ -1,0 +1,87 @@
+{
+ "style": "Style: one matching set of premium 3D motion-graphics objects. Simple rounded forms, satin material in deep night (#14161A to #1B3A66) with warm accent (#8DB8FF) details, one soft key light from the top left, gentle highlights, clean edges. Straight front view, one object, centred, nothing cropped. Completely solid and opaque object on a genuinely transparent background: no floor, no shadow, no glow. No text, no letters, no numbers, no logo, no brand mark, no watermark.",
+ "pictures": {
+  "camera": {
+   "kind": "hero",
+   "subject": "a small friendly video camera with one large round lens and a accent record button"
+  },
+  "chat": {
+   "kind": "icon tile",
+   "refs": [
+    "cut/camera.png"
+   ],
+   "ref_note": "Match its material, light and roundness exactly, but do not show it.",
+   "subject": "one chunky rounded speech bubble like a solid painted rubber toy, its whole face filled with deep night paint (#14305A), three raised accent dots on it. Every pixel inside its outline is fully opaque paint: not glass, not clear, not frosted. Not any messaging app's symbol, no phone handset"
+  },
+  "megaphone": {
+   "kind": "icon tile",
+   "refs": [
+    "cut/camera.png"
+   ],
+   "ref_note": "Match its material, light and roundness, but do not show it, and do not copy its front view.",
+   "subject": "one short chunky hand megaphone seen from the SIDE, its cone pointing right and slightly up, a small handle below, like a solid painted rubber toy: cone and body filled with deep night paint (#14305A), one accent rim round the wide mouth, accent handle. Every pixel inside its outline is fully opaque paint: not glass, not clear. It must read at once as a megaphone, never as a magnifying glass"
+  },
+  "code": {
+   "kind": "icon tile",
+   "refs": [
+    "cut/camera.png"
+   ],
+   "ref_note": "Match its material, light and roundness exactly, but do not show it.",
+   "subject": "two thick angle brackets facing outwards with a slanted accent bar between them"
+  },
+  "bolt": {
+   "kind": "icon tile",
+   "refs": [
+    "cut/camera.png"
+   ],
+   "ref_note": "Match its material, light and roundness exactly, but do not show it.",
+   "subject": "one thick rounded lightning bolt, night with a accent edge"
+  },
+  "chart": {
+   "kind": "icon tile",
+   "refs": [
+    "cut/camera.png"
+   ],
+   "ref_note": "Match its material, light and roundness exactly, but do not show it.",
+   "subject": "three rounded bars that grow in height, the tallest one accent"
+  },
+  "bubble": {
+   "kind": "effect",
+   "subject": "one clear soap bubble, very thin rim. The only colours in the rim are pale ice blue and a little soft champagne accent; no green, no rainbow, no violet. Two small white highlights. The middle is empty and see-through"
+  },
+  "page-night": {
+   "kind": "background",
+   "solid": true,
+   "style": "Full-frame 16:9 photographic abstract background, edge to edge, no text, no logo.",
+   "subject": "deep night fine woven fabric texture seen from above at an angle, one thin curved line of warm accent light crossing it, calm empty middle"
+  },
+  "cloud": {
+   "kind": "background",
+   "solid": true,
+   "style": "Full-frame 16:9 abstract background, edge to edge, no text, no logo.",
+   "subject": "slow soft clouds of deep night with warm accent light inside them, out of focus, darker in the middle so white words can be read"
+  },
+  "cake-wide": {
+   "kind": "foreground",
+   "solid": true,
+   "style": "Realistic food photograph, soft morning window light, 16:9, no text, no logo.",
+   "subject": "a pandan layer cake with coconut cream on a simple stand, on a small home bakery counter"
+  },
+  "cake-close": {
+   "kind": "foreground",
+   "solid": true,
+   "refs": [
+    "cake-wide.png"
+   ],
+   "ref_note": "The same cake, same light.",
+   "style": "Realistic food photograph, soft morning window light, 16:9, no text, no logo.",
+   "subject": "close view of one slice being lifted from the cake, layers clearly seen"
+  },
+  "baker": {
+   "kind": "foreground",
+   "solid": true,
+   "style": "Realistic photograph, soft morning window light, 16:9, no text, no logo.",
+   "subject": "an invented woman in her thirties wearing a plain headscarf and apron, seen from behind her shoulder, sitting at a laptop on a home bakery counter, the screen out of view"
+  }
+ }
+}

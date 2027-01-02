@@ -173,6 +173,13 @@ which `tools/report.py` rebuilds by itself.
 - Whisper wrote a statement where the typed text shows a question mark; the screen wins. _(bright-bubble-service-film)_
 - measure.py gave -17.5 LUFS and ffmpeg -14.2 on the same file, as noted before: set the final level with ffmpeg. _(bright-bubble-service-film)_
 - Check free disk space before a study: it was 153 MB at the start. _(bright-bubble-service-film)_
+- The voice was dropped halfway: with every word time in one file (words.py) the film moved from voice times to beat times without touching the drawing code. _(bright-bubble-service-film)_
+- Music generators ignore a request for a quiet break in the middle. Ask for a quiet opening and use those bars again as the break; cut 10 ms before the beat with a 12 ms crossfade. _(bright-bubble-service-film)_
+- The track came back at exactly the tempo asked for (112), so film and music share one grid and only whole bars had to move. _(bright-bubble-service-film)_
+- A sheet with one picture every half second found faults the chosen stills missed: a line touching its frame and words that began while cards still covered them. _(bright-bubble-service-film)_
+- Dark objects came back see-through from the picture model twice. Laying them over their own solid colour inside the outline was quicker than a third try. _(bright-bubble-service-film)_
+- Four blind judges, two rounds: the first round scored our consistency 6.5 against 8.5 and 9; after one palette for all cards, a full circle round the scan code and a clean ending it was 6.5 and 7 against 8. Still open: soap bubbles are too flat, and the gold of the words is browner than the gold of the objects. _(bright-bubble-service-film)_
+- Before a sheet of cards made from older films is used, take out every word and pull all of them to one palette. Judges see mixed sources as unrelated clip art. _(bright-bubble-service-film)_
 
 ## What works in videos
 
@@ -335,6 +342,7 @@ which `tools/report.py` rebuilds by itself.
 - Carry one object across each scene change: logo, button, poster.
 - End on a question; put the ask in the post text.
 - Plan the music tempo first: 112 BPM gives a beat every 0.53 s for scene changes to land on.
+- A spoken film can become a music film: keep the sentences, show each word on a beat, hold the full line about a second, and land the turning word on the drop.
 
 ## Recipes we have
 
@@ -354,4 +362,4 @@ which `tools/report.py` rebuilds by itself.
 - `recipes/two-angle-podcast-clip.json`: **Two-angle podcast clip with words behind the speaker**. A 25-35 s single-speaker opinion or lesson, real or AI-made footage, with one plain coloured wall. Build with `reverse-engineering-video`.
 - `recipes/podcast-clip-stacked-words.json`: **Podcast clip with stacked yellow-orange words, some behind the head**. A 30-60 s single-speaker opinion or story with a plain coloured wall, filmed or AI-made, using a real voice recording. Build with `yourbrand-podcast`.
 - `recipes/through-the-object-film.json`: **Through the object: name, request, three worlds, name**. A 13 to 22 s film without a voice that shows three results of one service, class or tool. 16:9. Needs one object with a strong silhouette and three good pictures. Build with `reverse-engineering-video`.
-- `recipes/bright-bubble-service-film.json`: **Bright service film: pile-up, one request, delivered**. A 40 to 60 s voiced film for a service, class or tool that replaces a messy job Build with `none yet`.
+- `recipes/bright-bubble-service-film.json`: **Bright service film: pile-up, one request, delivered**. A 40 to 60 s voiced film for a service, class or tool that replaces a messy job Build with `reverse-engineering-video`.

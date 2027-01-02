@@ -2,7 +2,7 @@
  "name": "Bright service film: pile-up, one request, delivered",
  "from": "bright-bubble-service-film",
  "fits": "A 40 to 60 s voiced film for a service, class or tool that replaces a messy job",
- "build_with": "none yet",
+ "build_with": "reverse-engineering-video",
  "missing": "No saved example has this light bubble world with phones; start from examples/one-card-product-film (request and result) and examples/kinetic-explainer (timed words)",
  "length_s": [
   40,
