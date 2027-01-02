@@ -1,6 +1,6 @@
 # Lessons so far (read this before every new video)
 
-What the author learned from the first 16 videos. Lessons from your own videos go to `MY_LESSONS.md`,
+What the author learned from the first 17 videos. Lessons from your own videos go to `MY_LESSONS.md`,
 which `tools/report.py` rebuilds by itself.
 
 ## How to analyze better (method)
@@ -168,6 +168,11 @@ which `tools/report.py` rebuilds by itself.
 - Blind judging: give the judges a folder whose path does not name the maker. Two judges knew the sides from the folder name. _(through-the-object-film)_
 - Rebuild, blind judges round two: every score 6 or more, glass still 2.5 under the reference. Causes: a sharp title refracted into scribbles, a stone that stood still while opening, even grey facets. Fixed with a blurred read inside the facets, more spin in the dive, deeper blacks and smaller hot lights. _(through-the-object-film)_
 - Rebuild, blind judges round three: scores pass. Glass 6.5 against 8 for both judges (5.5 at first), type 8 to 8.5 against 7, studio side only 57 to 58 percent sure. Still weaker than the reference: window panes look flat, the name is not cut from the glass, and the green dive clears in about two frames. _(through-the-object-film)_
+- The tool found 3 cuts and 19 soft changes. 17.0 and 32.43 s are true cuts; the one at 34.67 s is a poster turning into a phone, not a cut. _(bright-bubble-service-film)_
+- Strips at 3 pictures a second in 6 x 6 sheets made every caption readable in four pictures; the automatic strips were not written for a 47 s film. _(bright-bubble-service-film)_
+- Whisper wrote a statement where the typed text shows a question mark; the screen wins. _(bright-bubble-service-film)_
+- measure.py gave -17.5 LUFS and ffmpeg -14.2 on the same file, as noted before: set the final level with ffmpeg. _(bright-bubble-service-film)_
+- Check free disk space before a study: it was 153 MB at the start. _(bright-bubble-service-film)_
 
 ## What works in videos
 
@@ -322,6 +327,15 @@ which `tools/report.py` rebuilds by itself.
 - Put one plain, almost empty picture after the richest moment, so the closing words are the only thing to read.
 - A flip from white to black on the same drawing is a strong hit that costs no new picture.
 
+### Blue bubbles service film, voiced
+
+- Alternate rich scenes with plain word scenes: the plain ones let a 163 words a minute voice be followed.
+- Every line is joined to the last one: want, obstacle, answer, request, result, doubt, invitation.
+- Show one request from start to finish instead of listing services.
+- Carry one object across each scene change: logo, button, poster.
+- End on a question; put the ask in the post text.
+- Plan the music tempo first: 112 BPM gives a beat every 0.53 s for scene changes to land on.
+
 ## Recipes we have
 
 - `recipes/question-answer-hook.json`: **Question, ranked answer, one reason, follow**. A 25-35 s talking-head hook that corrects where a beginner should start. Build with `tiktok-hook-video`.
@@ -340,3 +354,4 @@ which `tools/report.py` rebuilds by itself.
 - `recipes/two-angle-podcast-clip.json`: **Two-angle podcast clip with words behind the speaker**. A 25-35 s single-speaker opinion or lesson, real or AI-made footage, with one plain coloured wall. Build with `reverse-engineering-video`.
 - `recipes/podcast-clip-stacked-words.json`: **Podcast clip with stacked yellow-orange words, some behind the head**. A 30-60 s single-speaker opinion or story with a plain coloured wall, filmed or AI-made, using a real voice recording. Build with `yourbrand-podcast`.
 - `recipes/through-the-object-film.json`: **Through the object: name, request, three worlds, name**. A 13 to 22 s film without a voice that shows three results of one service, class or tool. 16:9. Needs one object with a strong silhouette and three good pictures. Build with `reverse-engineering-video`.
+- `recipes/bright-bubble-service-film.json`: **Bright service film: pile-up, one request, delivered**. A 40 to 60 s voiced film for a service, class or tool that replaces a messy job Build with `none yet`.

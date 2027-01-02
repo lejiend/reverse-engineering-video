@@ -1,0 +1,133 @@
+{
+ "name": "Bright service film: pile-up, one request, delivered",
+ "from": "bright-bubble-service-film",
+ "fits": "A 40 to 60 s voiced film for a service, class or tool that replaces a messy job",
+ "build_with": "none yet",
+ "missing": "No saved example has this light bubble world with phones; start from examples/one-card-product-film (request and result) and examples/kinetic-explainer (timed words)",
+ "length_s": [
+  40,
+  60
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "share": 0.06,
+   "does": "Ask the viewer about their own day",
+   "picture": "Product object rises into a bright world"
+  },
+  {
+   "role": "problem, named",
+   "share": 0.057,
+   "does": "Name the viewer and say it never stops",
+   "picture": "Words on white"
+  },
+  {
+   "role": "problem, piling up",
+   "share": 0.081,
+   "does": "Pile up three small concrete things",
+   "picture": "One held word, clutter grows around it"
+  },
+  {
+   "role": "feeling",
+   "share": 0.038,
+   "does": "Say how it feels in one line",
+   "picture": "Empty page"
+  },
+  {
+   "role": "want",
+   "share": 0.023,
+   "does": "Say what they really want",
+   "picture": "Good things drift in"
+  },
+  {
+   "role": "obstacle",
+   "share": 0.045,
+   "does": "Name what stands in the way",
+   "picture": "Ring of cards around the line"
+  },
+  {
+   "role": "turn",
+   "share": 0.021,
+   "does": "Two or three words that flip the mood",
+   "picture": "One giant word"
+  },
+  {
+   "role": "brand reveal",
+   "share": 0.043,
+   "does": "Name who helps",
+   "picture": "Logo on light, then on dark in the same place"
+  },
+  {
+   "role": "how it works",
+   "share": 0.057,
+   "does": "What you do, what we do",
+   "picture": "Pull out to a screen"
+  },
+  {
+   "role": "request",
+   "share": 0.102,
+   "does": "One real request, typed",
+   "picture": "Message box, then the button fills the frame"
+  },
+  {
+   "role": "result",
+   "share": 0.075,
+   "does": "The request delivered",
+   "picture": "Device shows finished things"
+  },
+  {
+   "role": "bigger promise",
+   "share": 0.087,
+   "does": "Widen it to any idea",
+   "picture": "Words on white, changing icon"
+  },
+  {
+   "role": "proof of reach",
+   "share": 0.108,
+   "does": "Show how to reach it",
+   "picture": "Scan turns into a phone"
+  },
+  {
+   "role": "objection",
+   "share": 0.057,
+   "does": "Say the doubt and answer it",
+   "picture": "Chat"
+  },
+  {
+   "role": "promise in three steps",
+   "share": 0.059,
+   "does": "Three very short commands",
+   "picture": "Words swap in place"
+  },
+  {
+   "role": "end card",
+   "share": 0.087,
+   "does": "Name and one question",
+   "picture": "Logo on a moving colour field"
+  }
+ ],
+ "pacing": {
+  "words_per_minute": "120 to 140 for ours (source 163)",
+  "hard_cuts": 2,
+  "scene_changes": "about every 3 s, each on a beat",
+  "first_sound_by_s": 0.5,
+  "rest": "a plain word scene after every rich one"
+ },
+ "captions": "Spoken words as the picture in plain scenes; newest word in the accent colour",
+ "sound": "Steady bed near 112 BPM under the voice, thinner for the closing question; few real effects. Export a second copy without music so a cleared trending track can be added in the app",
+ "moves": [
+  "White word scenes between rich scenes",
+  "One word stays while everything else changes",
+  "The send button becomes the next world",
+  "Paper turns into a phone screen",
+  "Ring of work samples around the sentence",
+  "Glass bubbles with a blue 3D icon",
+  "Same logo, same place, new world"
+ ],
+ "do_not_copy": [
+  "Every sentence and on-screen word",
+  "Logo, name, work samples and interface pages",
+  "The music and the voice",
+  "The exact blue: use our own colours"
+ ]
+}
